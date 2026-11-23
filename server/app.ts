@@ -11,11 +11,12 @@ import { versions } from './version';
 // Spread the nested objects into their own columns so the CSVs open cleanly in R, SPSS or Excel.
 function flatten(rows: Record<string, unknown>[]) {
   return rows.map((r) => {
-    const { responses, scores, signals, support, ...rest } = r as Record<string, any>;
+    const { responses, scores, signals, support, isDemo, ...rest } = r as Record<string, any>;
     const prefix = (p: string, o: Record<string, unknown> | undefined) =>
       o ? Object.fromEntries(Object.entries(o).map(([k, v]) => [`${p}${k}`, v])) : {};
     return {
       ...rest,
+      ...(typeof isDemo === 'boolean' ? { response_origin: isDemo ? 'demonstration' : 'study' } : {}),
       ...prefix('signal_', signals),
       ...(support
         ? {

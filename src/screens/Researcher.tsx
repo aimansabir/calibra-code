@@ -169,10 +169,14 @@ export function Researcher() {
             </button>
           </span>
         </label>
-        <label className="check">
-          <input type="checkbox" checked={demo} onChange={(e) => setDemo(e.target.checked)} />
-          <span>Include demo sessions</span>
+        <label className="field">
+          <span>Dataset</span>
+          <select value={demo ? 'all' : 'study'} onChange={(e) => setDemo(e.target.value === 'all')}>
+            <option value="study">Study responses</option>
+            <option value="all">All responses (including demonstrations)</option>
+          </select>
         </label>
+        {demo && <p className="muted small">This view includes demonstration responses, not just participant study data.</p>}
         <ErrorNote error={error} />
         {notice && (
           <p className="flash" role="status">

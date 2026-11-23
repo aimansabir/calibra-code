@@ -155,6 +155,10 @@ describe('study API', () => {
 
     const csv = await fetch(`${base}/api/export/attempts.csv`, { headers: { Authorization: 'Bearer secret' } }).then((r) => r.text());
     expect(csv.split('\n')[0]).toContain('support_level');
+    expect(csv.split('\n')[0]).toContain('response_origin');
+    expect(csv.split('\n')[0]).not.toContain('isDemo');
+    expect(csv).toContain('study');
+    expect(attempts.every((a: any) => typeof a.isDemo === 'boolean')).toBe(true);
   }, 120000);
 
   it('keeps the task condition on events that arrive after the participant has moved on', async () => {
