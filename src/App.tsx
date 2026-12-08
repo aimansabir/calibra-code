@@ -19,7 +19,7 @@ function stepLabel(step: Step, steps: Step[]) {
     case 'proficiency':
       return 'Python questions';
     case 'instructions':
-      return step.part ? `Version ${step.part} · How it works` : 'How it works';
+      return step.part ? `${step.part === 1 ? 'First' : 'Second'} version · How it works` : 'How it works';
     case 'task':
       if (step.role === 'practice') return 'Practice task';
       if (step.role === 'transfer') return 'Final task';
@@ -31,9 +31,9 @@ function stepLabel(step: Step, steps: Step[]) {
     case 'final':
       return 'Final questions';
     case 'ux_intro':
-      return `Version ${step.part} · How it works`;
+      return `${step.part === 1 ? 'First' : 'Second'} version · How it works`;
     case 'ux_feedback':
-      return `Version ${step.part} · Questions`;
+      return `${step.part === 1 ? 'First' : 'Second'} version · Questions`;
     case 'ux_final':
       return 'Final questions';
     case 'debrief':
