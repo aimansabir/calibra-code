@@ -1,0 +1,19 @@
+item,condition,mean
+tlx_mental,Direct AI,50.625
+tlx_physical,Direct AI,12.083333333333334
+tlx_temporal,Direct AI,28.333333333333332
+tlx_performance,Direct AI,50.625
+tlx_effort,Direct AI,35.0
+tlx_frustration,Direct AI,28.958333333333332
+tlx_mental,Always Verify,66.04166666666667
+tlx_physical,Always Verify,7.708333333333333
+tlx_temporal,Always Verify,45.208333333333336
+tlx_performance,Always Verify,39.583333333333336
+tlx_effort,Always Verify,59.791666666666664
+tlx_frustration,Always Verify,50.833333333333336
+tlx_mental,CALIBRA CODE,52.291666666666664
+tlx_physical,CALIBRA CODE,9.166666666666666
+tlx_temporal,CALIBRA CODE,34.791666666666664
+tlx_performance,CALIBRA CODE,35.833333333333336
+tlx_effort,CALIBRA CODE,50.416666666666664
+tlx_frustration,CALIBRA CODE,40.416666666666664

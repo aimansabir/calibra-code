@@ -1,0 +1,8 @@
+role,r_confidence,mean,count
+experimental,1.0,0.0,2
+experimental,2.0,0.1111111111111111,9
+experimental,3.0,0.2727272727272727,11
+experimental,4.0,0.4857142857142857,35
+experimental,5.0,0.6888888888888889,45
+experimental,6.0,0.7916666666666666,24
+experimental,7.0,0.9375,16

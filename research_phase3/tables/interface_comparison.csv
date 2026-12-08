@@ -1,0 +1,10 @@
+dimension,direct,always,adaptive,source
+Minimum required actions per task (scripted demo),7,9,"7 (low) / 9 (medium, strong)",logs/axe/original_interaction_counts.json
+Evidence panel,hidden,open by default,"one click (low) / open (medium, strong)",experimental-plan.md; screenshots
+Patch visible before check,yes,yes,yes except strong,adaptive.ts
+Mean time per task (s),286,379,377,descriptive_statistics.csv
+Raw TLX,34.3,44.9,37.2,descriptive_statistics.csv
+SUS,66.3,60.4,68.9,descriptive_statistics.csv
+Overreliance,60.9%,50.0%,65.2%,descriptive_statistics.csv
+Preferred overall (n of 24),9,2,13,preferences.csv
+Least demanding (n of 24),14,2,8,preferences.csv

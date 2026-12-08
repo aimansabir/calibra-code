@@ -1,0 +1,6 @@
+change,problem_addressed,evidence,expected_effect,risk,effort,implemented,validated
+R1 Label test tables (your code vs AI patch),U2,HE3; SHALLOW_CHECK,Fewer misreadings of all-pass as patch correctness,Low,Low,yes (branch phase-three-ui-refinement),no
+R2 Evidence summary in collapsed header + warnings first,U1,HE2; per-task overreliance pattern,Warning seen without opening panel,May increase alarm on correct patches,Low,yes,no
+R3 'Before you accept' note when visible evidence shows a problem,U3,4/13 gap; HE4,Link evidence to decision; fewer accepts of flagged patches,Could become ignored banner (habituation); only uses visible evidence so never leaks ground truth,Low,yes,no
+R4 'Why this check' explanation,U4,UNPREDICTABLE theme,Better mental model of adaptivity,Could game the score,Low,yes,no
+R5 Accessible name on code editor,U5,axe serious,Screen-reader users can identify the editor,None,Trivial,yes (axe violation cleared),automated only

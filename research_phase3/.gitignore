@@ -1,0 +1,8 @@
+# Participant-level data stays local (never commit). Pseudonymous IDs only, but still raw study data.
+data/
+tables/participant_condition_metrics.csv
+tables/qualitative_coding.csv
+tables/summary.json
+figures/fig01_participant_flow_data.csv
+figures/fig24_paired_participants_data.csv
+logs/ts_analysis/

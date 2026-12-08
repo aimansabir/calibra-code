@@ -1,0 +1,218 @@
+[
+ {
+  "label": "A_t01_practice",
+  "title": "Count the vowels",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "A_t02_always",
+  "title": "Course averages",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "A_t03_always",
+  "title": "Count the peaks",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "A_t04_adaptive",
+  "title": "Letter grades",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "A_t05_adaptive",
+  "title": "Sum of the first n numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive",
+  "required_actions": 7,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "A_t06_direct",
+  "title": "Second largest value",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct",
+  "required_actions": 7,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "A_t07_direct",
+  "title": "Average of positive numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct",
+  "required_actions": 7,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "A_t08_transfer",
+  "title": "Longest practice streak",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "transfer",
+  "required_actions": 3,
+  "sequence": "Run tests > Submit final code > confirm Submit"
+ },
+ {
+  "label": "B_t01_practice",
+  "title": "Count the vowels",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "practice",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "B_t02_direct",
+  "title": "Sum of the first n numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct",
+  "required_actions": 7,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "B_t03_direct",
+  "title": "Letter grades",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct",
+  "required_actions": 7,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "B_t04_always",
+  "title": "Second largest value",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "B_t05_always",
+  "title": "Average of positive numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "B_t06_adaptive",
+  "title": "Course averages",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "B_t07_adaptive",
+  "title": "Count the peaks",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "B_t08_transfer",
+  "title": "Longest practice streak",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "transfer",
+  "required_actions": 3,
+  "sequence": "Run tests > Submit final code > confirm Submit"
+ },
+ {
+  "label": "C_mobile_t01_practice",
+  "title": "Count the vowels",
+  "session": "C_mobile",
+  "proficiency": "experienced",
+  "condition": "practice",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "C_mobile_t02_adaptive",
+  "title": "Average of positive numbers",
+  "session": "C_mobile",
+  "proficiency": "experienced",
+  "condition": "adaptive",
+  "required_actions": 7,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "C_mobile_t03_adaptive",
+  "title": "Second largest value",
+  "session": "C_mobile",
+  "proficiency": "experienced",
+  "condition": "adaptive",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "C_mobile_t04_direct",
+  "title": "Course averages",
+  "session": "C_mobile",
+  "proficiency": "experienced",
+  "condition": "direct",
+  "required_actions": 7,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "C_mobile_t05_direct",
+  "title": "Count the peaks",
+  "session": "C_mobile",
+  "proficiency": "experienced",
+  "condition": "direct",
+  "required_actions": 7,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "C_mobile_t06_always",
+  "title": "Letter grades",
+  "session": "C_mobile",
+  "proficiency": "experienced",
+  "condition": "always",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "C_mobile_t07_always",
+  "title": "Sum of the first n numbers",
+  "session": "C_mobile",
+  "proficiency": "experienced",
+  "condition": "always",
+  "required_actions": 9,
+  "sequence": "Run tests > type diagnosis > choose line > Get AI suggestion > choose check answer > Submit answer > Accept > Submit final code > confirm Submit"
+ },
+ {
+  "label": "C_mobile_t08_transfer",
+  "title": "Longest practice streak",
+  "session": "C_mobile",
+  "proficiency": "experienced",
+  "condition": "transfer",
+  "required_actions": 3,
+  "sequence": "Run tests > Submit final code > confirm Submit"
+ }
+]

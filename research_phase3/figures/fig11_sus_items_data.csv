@@ -1,0 +1,31 @@
+item,text,condition,mean_contribution_0_4
+1,Would use frequently,Direct AI,2.7083333333333335
+2,Unnecessarily complex (−),Direct AI,2.9166666666666665
+3,Easy to use,Direct AI,2.5833333333333335
+4,Need technical support (−),Direct AI,2.7916666666666665
+5,Well integrated,Direct AI,2.4583333333333335
+6,Too much inconsistency (−),Direct AI,2.6666666666666665
+7,Learn quickly,Direct AI,2.6666666666666665
+8,Cumbersome (−),Direct AI,2.625
+9,Felt confident,Direct AI,2.2916666666666665
+10,Needed to learn a lot (−),Direct AI,2.7916666666666665
+1,Would use frequently,Always Verify,2.7083333333333335
+2,Unnecessarily complex (−),Always Verify,2.3333333333333335
+3,Easy to use,Always Verify,2.3333333333333335
+4,Need technical support (−),Always Verify,2.6666666666666665
+5,Well integrated,Always Verify,2.3333333333333335
+6,Too much inconsistency (−),Always Verify,2.3333333333333335
+7,Learn quickly,Always Verify,2.25
+8,Cumbersome (−),Always Verify,2.4166666666666665
+9,Felt confident,Always Verify,2.375
+10,Needed to learn a lot (−),Always Verify,2.4166666666666665
+1,Would use frequently,CALIBRA CODE,2.625
+2,Unnecessarily complex (−),CALIBRA CODE,2.7083333333333335
+3,Easy to use,CALIBRA CODE,2.5
+4,Need technical support (−),CALIBRA CODE,2.9166666666666665
+5,Well integrated,CALIBRA CODE,2.625
+6,Too much inconsistency (−),CALIBRA CODE,2.75
+7,Learn quickly,CALIBRA CODE,2.9583333333333335
+8,Cumbersome (−),CALIBRA CODE,3.0416666666666665
+9,Felt confident,CALIBRA CODE,2.7916666666666665
+10,Needed to learn a lot (−),CALIBRA CODE,2.625

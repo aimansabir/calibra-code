@@ -1,0 +1,30 @@
+{
+  "n_tasks": 142,
+  "spearman_rho_conf_correct": 0.45606039860760234,
+  "p_task_level_not_independent": 1.1727916752713755e-08,
+  "median_conf_correct": 5.0,
+  "median_conf_incorrect": 4.0,
+  "mean_conf_correct": 5.267441860465116,
+  "mean_conf_incorrect": 3.9464285714285716,
+  "overconfident_tasks_conf>=6_but_incorrect": 6,
+  "by_condition": {
+    "adaptive|correct=False": 3.84,
+    "adaptive|correct=True": 5.43,
+    "always|correct=False": 3.94,
+    "always|correct=True": 5.26,
+    "direct|correct=False": 4.05,
+    "direct|correct=True": 5.11
+  },
+  "spearman_trust_vs_over_participant_condition": 0.0409234702564918,
+  "n_trust_over": 70,
+  "helpfulness_mean_by_ai": {
+    "correct": 5.31,
+    "incorrect": 3.03
+  },
+  "helpfulness_mean_by_reliance": {
+    "appropriate": 4.66,
+    "mixed": 4.0,
+    "over": 3.12,
+    "under": 4.17
+  }
+}

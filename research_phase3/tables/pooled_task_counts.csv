@@ -1,0 +1,4 @@
+condition,tasks,participants,appropriate_n,over_n,wrong_ai_n,under_n,mixed_n,correct_ai_n,correct_ai_appropriate_n,wrong_ai_appropriate_n,final_correct_n,accept_n,edit_n,reject_n,edit_unchanged_n,mean_time_min,median_time_min
+Direct AI,47,24,29,14,23,3,1,24,20,9,27,27,12,8,0,4.789650709219858,4.741483333333333
+Always Verify,48,24,33,12,24,2,1,24,21,12,31,26,11,11,0,6.320129513888889,6.356975
+CALIBRA CODE,47,24,31,15,23,1,0,24,23,8,28,28,13,6,1,6.140851063829786,5.5212

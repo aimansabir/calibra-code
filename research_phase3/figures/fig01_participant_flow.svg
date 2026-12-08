@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="526.6925pt" height="233.226458pt" viewBox="0 0 526.6925 233.226458" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T13:51:46.335299</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 233.226458 
+L 526.6925 233.226458 
+L 526.6925 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 16.128 88.456625 
+L 146.829563 88.456625 
+Q 151.829563 88.456625 151.829563 83.456625 
+L 151.829563 59.451937 
+Q 151.829563 54.451937 146.829563 54.451937 
+L 16.128 54.451937 
+Q 11.128 54.451937 11.128 59.451937 
+L 11.128 83.456625 
+Q 11.128 88.456625 16.128 88.456625 
+z
+" style="fill: #f4f6f8; stroke: #9aa5b1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(16.128 68.051352)">Registered and consented</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(16.128 80.053305)">n = 32</text>
+   </g>
+   <g id="text_2">
+    <g id="patch_3">
+     <path d="M 167.904 88.456625 
+L 295.838375 88.456625 
+Q 300.838375 88.456625 300.838375 83.456625 
+L 300.838375 59.451937 
+Q 300.838375 54.451937 295.838375 54.451937 
+L 167.904 54.451937 
+Q 162.904 54.451937 162.904 59.451937 
+L 162.904 83.456625 
+Q 162.904 88.456625 167.904 88.456625 
+z
+" style="fill: #f4f6f8; stroke: #9aa5b1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(167.904 68.051352)">Completed all three parts</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(167.904 80.053305)">n = 24  (75%)</text>
+   </g>
+   <g id="text_3">
+    <g id="patch_4">
+     <path d="M 319.68 94.458383 
+L 519.4925 94.458383 
+Q 524.4925 94.458383 524.4925 89.458383 
+L 524.4925 53.45018 
+Q 524.4925 48.45018 519.4925 48.45018 
+L 319.68 48.45018 
+Q 314.68 48.45018 314.68 53.45018 
+L 314.68 89.458383 
+Q 314.68 94.458383 319.68 94.458383 
+z
+" style="fill: #f4f6f8; stroke: #9aa5b1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(319.68 62.049594)">Primary analysis</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(319.68 74.052328)">24 participants, 142 experimental tasks</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(319.68 86.055063)">(2 tasks excluded: technical issue)</text>
+   </g>
+   <g id="text_4">
+    <g id="patch_5">
+     <path d="M 167.904 230.276458 
+L 336.656891 230.276458 
+Q 340.906891 230.276458 340.906891 226.026458 
+L 340.906891 144.407864 
+Q 340.906891 140.157864 336.656891 140.157864 
+L 167.904 140.157864 
+Q 163.654 140.157864 163.654 144.407864 
+L 163.654 226.026458 
+Q 163.654 230.276458 167.904 230.276458 
+z
+" style="fill: #ffffff; stroke: #c3cad3; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(167.904 151.717366)">Did not finish, n = 8</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(167.904 161.919691)">stopped at transfer task: 2</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(167.904 172.122015)">stopped at part 2: part questionnaire: 1</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(167.904 182.324339)">stopped at part 1: task 1: 1</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(167.904 192.526663)">stopped at part 1: part questionnaire: 1</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(167.904 202.728987)">stopped at part 2: task 1: 1</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(167.904 212.931312)">stopped at final questionnaire: 1</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(167.904 223.133636)">stopped at part 1: task 2: 1</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 120.802588 71.454281 
+Q 141.120678 71.454281 160.320735 71.454281 
+" style="fill: none; stroke: #5f6b7a; stroke-linecap: round"/>
+    <path d="M 156.320735 69.454281 
+L 160.320735 71.454281 
+L 156.320735 73.454281 
+" style="fill: none; stroke: #5f6b7a; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 277.036049 71.454281 
+Q 295.126317 71.454281 312.098552 71.454281 
+" style="fill: none; stroke: #5f6b7a; stroke-linecap: round"/>
+    <path d="M 308.098552 69.454281 
+L 312.098552 71.454281 
+L 308.098552 73.454281 
+" style="fill: none; stroke: #5f6b7a; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 142.045005 91.18927 
+Q 156.744736 119.355851 170.927188 146.531259 
+" style="fill: none; stroke: #5f6b7a; stroke-linecap: round"/>
+    <path d="M 170.849579 142.059797 
+L 170.927188 146.531259 
+L 167.303453 143.910469 
+" style="fill: none; stroke: #5f6b7a; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="7.2" y="15.558281" transform="rotate(-0 7.2 15.558281)">Participant flow</text>
+   </g>
+  </g>
+ </g>
+</svg>

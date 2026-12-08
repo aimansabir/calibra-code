@@ -1,0 +1,8 @@
+rule,points
+static warning,+2
+disagreement,+1
+uncertain,+1
+difficulty,+1/+2
+proficiency,+1/0/−1
+recent uncritical,+2
+thresholds,"medium ≥2, strong ≥4 or failing visible test"

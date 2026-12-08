@@ -1,0 +1,112 @@
+[
+ {
+  "id": "region",
+  "impact": "moderate",
+  "tags": [
+   "cat.keyboard",
+   "best-practice",
+   "RGAAv4",
+   "RGAA-9.2.1"
+  ],
+  "description": "Ensure all page content is contained by landmarks",
+  "help": "All page content should be contained by landmarks",
+  "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+  "nodes": [
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<div class=\"demo-strip\" role=\"note\">Demo mode, not study data · order 2: always → adaptive → direct · proficiency: experienced · this step: always · task 2 of 8</div>",
+    "target": [
+     ".demo-strip"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   }
+  ]
+ },
+ {
+  "id": "scrollable-region-focusable",
+  "impact": "serious",
+  "tags": [
+   "cat.keyboard",
+   "wcag2a",
+   "wcag211",
+   "wcag213",
+   "TTv5",
+   "TT4.a",
+   "EN-301-549",
+   "EN-9.2.1.1",
+   "EN-9.2.1.3",
+   "RGAAv4",
+   "RGAA-7.3.2"
+  ],
+  "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+  "help": "Scrollable region must have keyboard access",
+  "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+  "nodes": [
+   {
+    "any": [
+     {
+      "id": "focusable-content",
+      "data": null,
+      "relatedNodes": [],
+      "impact": "serious",
+      "message": "Element should have focusable content"
+     },
+     {
+      "id": "focusable-element",
+      "data": null,
+      "relatedNodes": [],
+      "impact": "serious",
+      "message": "Element should be focusable"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "serious",
+    "html": "<div tabindex=\"-1\" class=\"cm-scroller\">",
+    "target": [
+     ".cm-scroller"
+    ],
+    "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+   },
+   {
+    "any": [
+     {
+      "id": "focusable-content",
+      "data": null,
+      "relatedNodes": [],
+      "impact": "serious",
+      "message": "Element should have focusable content"
+     },
+     {
+      "id": "focusable-element",
+      "data": null,
+      "relatedNodes": [],
+      "impact": "serious",
+      "message": "Element should be focusable"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "serious",
+    "html": "<div class=\"tab-body\" id=\"output-panel\" role=\"tabpanel\" aria-labelledby=\"tab-tests\" aria-live=\"polite\">",
+    "target": [
+     "#output-panel"
+    ],
+    "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+   }
+  ]
+ }
+]

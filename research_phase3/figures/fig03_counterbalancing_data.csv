@@ -1,0 +1,7 @@
+variable,value,completed_n,all_registered_n
+order,1: Direct AI > Always Verify > CALIBRA CODE,6,8
+order,2: Always Verify > CALIBRA CODE > Direct AI,4,6
+order,3: CALIBRA CODE > Direct AI > Always Verify,5,5
+order,4: Direct AI > CALIBRA CODE > Always Verify,3,5
+order,5: CALIBRA CODE > Always Verify > Direct AI,4,5
+order,6: Always Verify > Direct AI > CALIBRA CODE,2,3

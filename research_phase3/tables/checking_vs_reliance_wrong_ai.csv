@@ -1,0 +1,5 @@
+condition,checked,n,appropriate
+adaptive,True,23,0.34782608695652173
+always,True,24,0.5
+direct,False,13,0.6153846153846154
+direct,True,10,0.1

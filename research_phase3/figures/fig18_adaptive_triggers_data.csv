@@ -1,0 +1,10 @@
+trigger,n_attempts,of
+patch fails a visible test,8,47
+static warning (+2),15,47
+disagreement on line (+1),10,47
+unsure where bug is (+1),11,47
+difficulty 2 (+1),14,47
+difficulty 3 (+2),17,47
+beginner (+1),17,47
+experienced (-1),14,47
+previous accept without checking (+2),5,47

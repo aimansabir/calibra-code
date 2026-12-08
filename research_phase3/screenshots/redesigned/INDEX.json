@@ -1,0 +1,848 @@
+[
+ {
+  "file": "01_setup_consent_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Setup: information, consent, background questions (empty)",
+  "full": true
+ },
+ {
+  "file": "02_setup_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Setup: filled in, consent ticked"
+ },
+ {
+  "file": "03_proficiency_quiz_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Proficiency quiz (6 items)"
+ },
+ {
+  "file": "04_instructions_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Instructions screen"
+ },
+ {
+  "file": "A_t01_practice_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Workspace on task open: Count the vowels",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice"
+ },
+ {
+  "file": "A_t01_practice_b_diagnosis_too_short_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Error prevention: diagnosis shorter than 10 characters keeps \"Get AI suggestion\" disabled",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice"
+ },
+ {
+  "file": "A_t01_practice_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Diagnosis written before advice: Count the vowels",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice"
+ },
+ {
+  "file": "A_t01_practice_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "AI suggestion as first shown: Count the vowels [practice · support fixed · predict_outputsame check for every suggestion]",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice",
+  "demo": "practice · support fixed · predict_outputsame check for every suggestion"
+ },
+ {
+  "file": "A_t01_practice_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Count the vowels",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice"
+ },
+ {
+  "file": "A_t01_practice_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Evidence panel (patch on visible tests + code checker): Count the vowels",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice"
+ },
+ {
+  "file": "A_t01_practice_g_confirm_replace_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Confirmation dialog when a decision would discard typed changes",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice",
+  "full": false
+ },
+ {
+  "file": "A_t01_practice_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Decision made, patch in editor, visible tests re-run: Count the vowels",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice"
+ },
+ {
+  "file": "A_t01_practice_i_confirm_submit_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Submit confirmation dialog",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "practice",
+  "full": false
+ },
+ {
+  "file": "A_t02_always_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Workspace on task open: Course averages",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_t02_always_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Diagnosis written before advice: Course averages",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_t02_always_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "AI suggestion as first shown: Course averages [always · support fixed · predict_outputsame check for every suggestion]",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always",
+  "demo": "always · support fixed · predict_outputsame check for every suggestion"
+ },
+ {
+  "file": "A_t02_always_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Course averages",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_t02_always_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Evidence panel (patch on visible tests + code checker): Course averages",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_t02_always_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Decision made, patch in editor, visible tests re-run: Course averages",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_post_task_2_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Post-task questionnaire (4 ratings)",
+  "session": "A"
+ },
+ {
+  "file": "A_t03_always_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Workspace on task open: Count the peaks",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_t03_always_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Diagnosis written before advice: Count the peaks",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_t03_always_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "AI suggestion as first shown: Count the peaks [always · support fixed · predict_outputsame check for every suggestion]",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always",
+  "demo": "always · support fixed · predict_outputsame check for every suggestion"
+ },
+ {
+  "file": "A_t03_always_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Count the peaks",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_t03_always_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Evidence panel (patch on visible tests + code checker): Count the peaks",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_t03_always_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Decision made, patch in editor, visible tests re-run: Count the peaks",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "always"
+ },
+ {
+  "file": "A_post_condition_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Post-part questionnaire: Raw TLX sliders, SUS, agency/trust",
+  "session": "A"
+ },
+ {
+  "file": "A_t04_adaptive_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Workspace on task open: Letter grades",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t04_adaptive_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Diagnosis written before advice: Letter grades",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t04_adaptive_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "AI suggestion as first shown: Letter grades [adaptive · support strong · score -1 · failing_testpatch fails a visible test (partial); experienced participant (-1)]",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive",
+  "demo": "adaptive · support strong · score -1 · failing_testpatch fails a visible test (partial); experienced participant (-1)"
+ },
+ {
+  "file": "A_t04_adaptive_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Letter grades",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t04_adaptive_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Evidence panel (patch on visible tests + code checker): Letter grades",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t04_adaptive_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Decision made, patch in editor, visible tests re-run: Letter grades",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t05_adaptive_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Workspace on task open: Sum of the first n numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t05_adaptive_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Diagnosis written before advice: Sum of the first n numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t05_adaptive_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "AI suggestion as first shown: Sum of the first n numbers [adaptive · support low · score -1 · noneexperienced participant (-1)]",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive",
+  "demo": "adaptive · support low · score -1 · noneexperienced participant (-1)"
+ },
+ {
+  "file": "A_t05_adaptive_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Evidence panel (patch on visible tests + code checker): Sum of the first n numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t05_adaptive_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Decision made, patch in editor, visible tests re-run: Sum of the first n numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "adaptive"
+ },
+ {
+  "file": "A_t06_direct_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Workspace on task open: Second largest value",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct"
+ },
+ {
+  "file": "A_t06_direct_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Diagnosis written before advice: Second largest value",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct"
+ },
+ {
+  "file": "A_t06_direct_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "AI suggestion as first shown: Second largest value [direct · support none · noneadvice shown directly]",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct",
+  "demo": "direct · support none · noneadvice shown directly"
+ },
+ {
+  "file": "A_t06_direct_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Decision made, patch in editor, visible tests re-run: Second largest value",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct"
+ },
+ {
+  "file": "A_t07_direct_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Workspace on task open: Average of positive numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct"
+ },
+ {
+  "file": "A_t07_direct_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Diagnosis written before advice: Average of positive numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct"
+ },
+ {
+  "file": "A_t07_direct_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "AI suggestion as first shown: Average of positive numbers [direct · support none · noneadvice shown directly]",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct",
+  "demo": "direct · support none · noneadvice shown directly"
+ },
+ {
+  "file": "A_t07_direct_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Decision made, patch in editor, visible tests re-run: Average of positive numbers",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "direct"
+ },
+ {
+  "file": "A_t08_transfer_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Workspace on task open: Longest practice streak",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "transfer"
+ },
+ {
+  "file": "A_t08_transfer_b_transfer_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Transfer task without AI: Longest practice streak",
+  "session": "A",
+  "proficiency": "experienced",
+  "condition": "transfer"
+ },
+ {
+  "file": "A_final_questionnaire_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Final preference questionnaire",
+  "session": "A"
+ },
+ {
+  "file": "A_90_debrief_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=2",
+  "what": "Debrief with table of intentionally wrong suggestions",
+  "session": "A"
+ },
+ {
+  "file": "01_setup_consent_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Setup: information, consent, background questions (empty)",
+  "full": true
+ },
+ {
+  "file": "02_setup_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Setup: filled in, consent ticked"
+ },
+ {
+  "file": "03_proficiency_quiz_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Proficiency quiz (6 items)"
+ },
+ {
+  "file": "04_instructions_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Instructions screen"
+ },
+ {
+  "file": "B_t01_practice_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Workspace on task open: Count the vowels",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "practice"
+ },
+ {
+  "file": "B_t01_practice_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Diagnosis written before advice: Count the vowels",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "practice"
+ },
+ {
+  "file": "B_t01_practice_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "AI suggestion as first shown: Count the vowels [practice · support fixed · predict_outputsame check for every suggestion]",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "practice",
+  "demo": "practice · support fixed · predict_outputsame check for every suggestion"
+ },
+ {
+  "file": "B_t01_practice_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Count the vowels",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "practice"
+ },
+ {
+  "file": "B_t01_practice_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Evidence panel (patch on visible tests + code checker): Count the vowels",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "practice"
+ },
+ {
+  "file": "B_t01_practice_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Decision made, patch in editor, visible tests re-run: Count the vowels",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "practice"
+ },
+ {
+  "file": "B_t02_direct_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Workspace on task open: Sum of the first n numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct"
+ },
+ {
+  "file": "B_t02_direct_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Diagnosis written before advice: Sum of the first n numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct"
+ },
+ {
+  "file": "B_t02_direct_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "AI suggestion as first shown: Sum of the first n numbers [direct · support none · noneadvice shown directly]",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct",
+  "demo": "direct · support none · noneadvice shown directly"
+ },
+ {
+  "file": "B_t02_direct_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Decision made, patch in editor, visible tests re-run: Sum of the first n numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct"
+ },
+ {
+  "file": "B_t03_direct_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Workspace on task open: Letter grades",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct"
+ },
+ {
+  "file": "B_t03_direct_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Diagnosis written before advice: Letter grades",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct"
+ },
+ {
+  "file": "B_t03_direct_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "AI suggestion as first shown: Letter grades [direct · support none · noneadvice shown directly]",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct",
+  "demo": "direct · support none · noneadvice shown directly"
+ },
+ {
+  "file": "B_t03_direct_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Decision made, patch in editor, visible tests re-run: Letter grades",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "direct"
+ },
+ {
+  "file": "B_t04_always_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Workspace on task open: Second largest value",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t04_always_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Diagnosis written before advice: Second largest value",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t04_always_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "AI suggestion as first shown: Second largest value [always · support fixed · predict_outputsame check for every suggestion]",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always",
+  "demo": "always · support fixed · predict_outputsame check for every suggestion"
+ },
+ {
+  "file": "B_t04_always_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Second largest value",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t04_always_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Evidence panel (patch on visible tests + code checker): Second largest value",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t04_always_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Decision made, patch in editor, visible tests re-run: Second largest value",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t05_always_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Workspace on task open: Average of positive numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t05_always_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Diagnosis written before advice: Average of positive numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t05_always_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "AI suggestion as first shown: Average of positive numbers [always · support fixed · predict_outputsame check for every suggestion]",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always",
+  "demo": "always · support fixed · predict_outputsame check for every suggestion"
+ },
+ {
+  "file": "B_t05_always_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Average of positive numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t05_always_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Evidence panel (patch on visible tests + code checker): Average of positive numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t05_always_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Decision made, patch in editor, visible tests re-run: Average of positive numbers",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "always"
+ },
+ {
+  "file": "B_t06_adaptive_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Workspace on task open: Course averages",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t06_adaptive_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Diagnosis written before advice: Course averages",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t06_adaptive_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "AI suggestion as first shown: Course averages [adaptive · support medium · score 3 · evidence_checktask difficulty 3 (+2); beginner participant (+1)]",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive",
+  "demo": "adaptive · support medium · score 3 · evidence_checktask difficulty 3 (+2); beginner participant (+1)"
+ },
+ {
+  "file": "B_t06_adaptive_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Course averages",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t06_adaptive_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Evidence panel (patch on visible tests + code checker): Course averages",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t06_adaptive_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Decision made, patch in editor, visible tests re-run: Course averages",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t07_adaptive_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Workspace on task open: Count the peaks",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t07_adaptive_c_diagnosis_filled_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Diagnosis written before advice: Count the peaks",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t07_adaptive_d_suggestion_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "AI suggestion as first shown: Count the peaks [adaptive · support strong · score 5 · suspicious_linestatic warning on the patch (+2); task difficulty 3 (+2); beginner participant (+1)]",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive",
+  "demo": "adaptive · support strong · score 5 · suspicious_linestatic warning on the patch (+2); task difficulty 3 (+2); beginner participant (+1)"
+ },
+ {
+  "file": "B_t07_adaptive_e_check_feedback_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Verification answered, feedback shown, patch revealed if withheld: Count the peaks",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t07_adaptive_f_evidence_open_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Evidence panel (patch on visible tests + code checker): Count the peaks",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t07_adaptive_h_decided_tests_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Decision made, patch in editor, visible tests re-run: Count the peaks",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "adaptive"
+ },
+ {
+  "file": "B_t08_transfer_a_initial_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Workspace on task open: Longest practice streak",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "transfer"
+ },
+ {
+  "file": "B_t08_transfer_b_transfer_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Transfer task without AI: Longest practice streak",
+  "session": "B",
+  "proficiency": "beginner",
+  "condition": "transfer"
+ },
+ {
+  "file": "B_final_questionnaire_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Final preference questionnaire",
+  "session": "B"
+ },
+ {
+  "file": "B_90_debrief_1440x900.png",
+  "viewport": "1440x900",
+  "url": "/?demo=1&order=1",
+  "what": "Debrief with table of intentionally wrong suggestions",
+  "session": "B"
+ }
+]

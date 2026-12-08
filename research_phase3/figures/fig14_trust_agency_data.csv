@@ -1,0 +1,13 @@
+item,condition,mean
+agency_control,Direct AI,4.541666666666667
+agency_disagree,Direct AI,4.833333333333333
+agency_confidence,Direct AI,4.833333333333333
+trust_ai,Direct AI,3.8333333333333335
+agency_control,Always Verify,4.625
+agency_disagree,Always Verify,5.541666666666667
+agency_confidence,Always Verify,5.041666666666667
+trust_ai,Always Verify,3.4583333333333335
+agency_control,CALIBRA CODE,4.833333333333333
+agency_disagree,CALIBRA CODE,5.25
+agency_confidence,CALIBRA CODE,4.916666666666667
+trust_ai,CALIBRA CODE,4.0

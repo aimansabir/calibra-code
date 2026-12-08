@@ -1,0 +1,62 @@
+dataset,measure,label,tier,n_complete,friedman_chi2,df,p,kendall_W
+"primary: completed participants, technical exclusions applied",appropriate,Appropriate reliance (share of tasks),primary (H3),24,1.1612903225806452,2,0.5595372583118381,0.024193548387096777
+"primary: completed participants, technical exclusions applied",over,Overreliance (share of incorrect suggestions over-relied on),primary (H1),22,1.2000000000000202,2,0.5488116360940208,0.02727272727272773
+"primary: completed participants, technical exclusions applied",under,Underreliance (share of correct suggestions rejected),secondary,24,1.2,2,0.5488116360940265,0.024999999999999998
+"primary: completed participants, technical exclusions applied",correct,Final code fully correct (share of tasks),primary (H3),24,1.7727272727272725,2,0.41215176477207405,0.03693181818181818
+"primary: completed participants, technical exclusions applied",hiddenPassRate,Hidden-test pass rate,secondary,24,1.9310344827586208,2,0.38078619041868866,0.040229885057471264
+"primary: completed participants, technical exclusions applied",timeSec,Completion time per task (s),secondary,24,16.333333333333314,2,0.00028396298390325923,0.3402777777777774
+"primary: completed participants, technical exclusions applied",testRunsAfterAdvice,Test runs after advice,secondary,24,6.873239436619693,2,0.032173256393587354,0.14319248826291028
+"primary: completed participants, technical exclusions applied",evidenceViews,Evidence panel opens,secondary,24,23.615384615384617,2,7.4470520066297216e-06,0.4919871794871795
+"primary: completed participants, technical exclusions applied",rawTlx,Raw NASA-TLX (0-100),primary (H2),24,20.74468085106383,2,3.128598183199922e-05,0.4321808510638298
+"primary: completed participants, technical exclusions applied",sus,SUS (0-100),secondary,24,3.3191489361702127,2,0.19021990752319823,0.06914893617021277
+"primary: completed participants, technical exclusions applied",agency,Agency and trust mean (1-7),secondary,24,2.5952380952380736,2,0.27318145135137806,0.05406746031745987
+"primary: completed participants, technical exclusions applied",confidence,Post-task confidence (1-7),secondary,24,0.1772151898733947,2,0.9152046340536303,0.00369198312236239
+"primary: completed participants, technical exclusions applied",tlx_mental,tlx_mental,exploratory (item level),24,10.239130434782608,2,0.005978621730753216,0.21331521739130432
+"primary: completed participants, technical exclusions applied",tlx_physical,tlx_physical,exploratory (item level),24,1.4647887323943407,2,0.4807565037819469,0.030516431924882098
+"primary: completed participants, technical exclusions applied",tlx_temporal,tlx_temporal,exploratory (item level),24,8.760869565217371,2,0.01251991399667816,0.18251811594202857
+"primary: completed participants, technical exclusions applied",tlx_performance,tlx_performance,exploratory (item level),24,6.1555555555555355,2,0.04606150189423876,0.12824074074074032
+"primary: completed participants, technical exclusions applied",tlx_effort,tlx_effort,exploratory (item level),24,18.93478260869563,2,7.733288252912593e-05,0.394474637681159
+"primary: completed participants, technical exclusions applied",tlx_frustration,tlx_frustration,exploratory (item level),24,15.847826086956522,2,0.00036198309595769765,0.33016304347826086
+"primary: completed participants, technical exclusions applied",agency_control,agency_control,exploratory (item level),24,0.35294117647058826,2,0.838223432423,0.007352941176470589
+"primary: completed participants, technical exclusions applied",agency_disagree,agency_disagree,exploratory (item level),24,3.0,2,0.22313016014842982,0.0625
+"primary: completed participants, technical exclusions applied",agency_confidence,agency_confidence,exploratory (item level),24,0.0,2,1.0,0.0
+"primary: completed participants, technical exclusions applied",trust_ai,trust_ai,exploratory (item level),24,4.394366197183099,2,0.11111571995610275,0.09154929577464789
+sensitivity: no technical exclusions,appropriate,Appropriate reliance (share of tasks),primary (H3),24,1.2000000000000002,2,0.5488116360940265,0.025000000000000005
+sensitivity: no technical exclusions,over,Overreliance (share of incorrect suggestions over-relied on),primary (H1),24,1.411764705882353,2,0.4936727883891303,0.029411764705882356
+sensitivity: no technical exclusions,under,Underreliance (share of correct suggestions rejected),secondary,24,1.2,2,0.5488116360940265,0.024999999999999998
+sensitivity: no technical exclusions,correct,Final code fully correct (share of tasks),primary (H3),24,2.0425531914893615,2,0.36013489991209696,0.0425531914893617
+sensitivity: no technical exclusions,timeSec,Completion time per task (s),secondary,24,16.333333333333314,2,0.00028396298390325923,0.3402777777777774
+sensitivity: no technical exclusions,rawTlx,Raw NASA-TLX (0-100),primary (H2),24,20.74468085106383,2,3.128598183199922e-05,0.4321808510638298
+sensitivity: no technical exclusions,sus,SUS (0-100),secondary,24,3.3191489361702127,2,0.19021990752319823,0.06914893617021277
+sensitivity: no technical exclusions,agency,Agency and trust mean (1-7),secondary,24,2.5952380952380736,2,0.27318145135137806,0.05406746031745987
+sensitivity: excluding 08-Dec friend sessions,appropriate,Appropriate reliance (share of tasks),primary (H3),23,0.7118644067796649,2,0.7005201115142752,0.01547531319086228
+sensitivity: excluding 08-Dec friend sessions,over,Overreliance (share of incorrect suggestions over-relied on),primary (H1),21,1.1999999999999924,2,0.5488116360940285,0.02857142857142839
+sensitivity: excluding 08-Dec friend sessions,under,Underreliance (share of correct suggestions rejected),secondary,23,0.4999999999997536,2,0.7788007830715009,0.010869565217385947
+sensitivity: excluding 08-Dec friend sessions,correct,Final code fully correct (share of tasks),primary (H3),23,1.3170731707316963,2,0.5176082560082033,0.02863202545068905
+sensitivity: excluding 08-Dec friend sessions,hiddenPassRate,Hidden-test pass rate,secondary,23,1.8313253012048412,2,0.4002513114224312,0.03981141959140959
+sensitivity: excluding 08-Dec friend sessions,timeSec,Completion time per task (s),secondary,23,16.782608695652186,2,0.00022683121851132558,0.3648393194706997
+sensitivity: excluding 08-Dec friend sessions,testRunsAfterAdvice,Test runs after advice,secondary,23,6.873239436619696,2,0.03217325639358731,0.1494182486221673
+sensitivity: excluding 08-Dec friend sessions,evidenceViews,Evidence panel opens,secondary,23,23.61538461538458,2,7.44705200662985e-06,0.5133779264214039
+sensitivity: excluding 08-Dec friend sessions,rawTlx,Raw NASA-TLX (0-100),primary (H2),23,19.755555555555567,2,5.130215608220861e-05,0.4294685990338167
+sensitivity: excluding 08-Dec friend sessions,sus,SUS (0-100),secondary,23,4.35555555555554,2,0.11329301336363112,0.09468599033816391
+sensitivity: excluding 08-Dec friend sessions,agency,Agency and trust mean (1-7),secondary,23,1.8749999999999916,2,0.39160562667680066,0.040760869565217205
+sensitivity: excluding 08-Dec friend sessions,confidence,Post-task confidence (1-7),secondary,23,0.17721518987344073,2,0.9152046340536092,0.003852504127683494
+sensitivity: excluding 08-Dec friend sessions,tlx_mental,tlx_mental,exploratory (item level),23,10.931818181818183,2,0.004228495212634151,0.23764822134387356
+sensitivity: excluding 08-Dec friend sessions,tlx_physical,tlx_physical,exploratory (item level),23,1.432835820895519,2,0.4884989727107576,0.0311486048020765
+sensitivity: excluding 08-Dec friend sessions,tlx_temporal,tlx_temporal,exploratory (item level),23,10.404494382022438,2,0.0055041815653133356,0.22618466047874866
+sensitivity: excluding 08-Dec friend sessions,tlx_performance,tlx_performance,exploratory (item level),23,5.126436781609175,2,0.07705634351111597,0.11144427786106902
+sensitivity: excluding 08-Dec friend sessions,tlx_effort,tlx_effort,exploratory (item level),23,17.204545454545457,2,0.00018368784652907511,0.37401185770750994
+sensitivity: excluding 08-Dec friend sessions,tlx_frustration,tlx_frustration,exploratory (item level),23,14.629213483146088,2,0.0006657430707084644,0.31802638006839323
+sensitivity: excluding 08-Dec friend sessions,agency_control,agency_control,exploratory (item level),23,0.6461538461538496,2,0.7239181662133036,0.014046822742474992
+sensitivity: excluding 08-Dec friend sessions,agency_disagree,agency_disagree,exploratory (item level),23,3.126760563380288,2,0.20942695127461536,0.06797305572565844
+sensitivity: excluding 08-Dec friend sessions,agency_confidence,agency_confidence,exploratory (item level),23,0.10126582278480437,2,0.9506275710412055,0.0022014309301044426
+sensitivity: excluding 08-Dec friend sessions,trust_ai,trust_ai,exploratory (item level),23,4.417910447761177,2,0.10981532102648392,0.09604153147306906
+sensitivity: all participants incl. incomplete (available case),appropriate,Appropriate reliance (share of tasks),primary (H3),27,0.19444444444442863,2,0.9073543494279362,0.0036008230452671966
+sensitivity: all participants incl. incomplete (available case),over,Overreliance (share of incorrect suggestions over-relied on),primary (H1),25,0.7777777777778072,2,0.6778095780054404,0.015555555555556145
+sensitivity: all participants incl. incomplete (available case),under,Underreliance (share of correct suggestions rejected),secondary,27,1.3333333333333715,2,0.5134171190325824,0.024691358024692064
+sensitivity: all participants incl. incomplete (available case),correct,Final code fully correct (share of tasks),primary (H3),27,1.0188679245283019,2,0.6008355781872444,0.018867924528301886
+sensitivity: all participants incl. incomplete (available case),timeSec,Completion time per task (s),secondary,27,20.22222222222223,2,4.062564213208221e-05,0.37448559670781906
+sensitivity: all participants incl. incomplete (available case),rawTlx,Raw NASA-TLX (0-100),primary (H2),24,20.74468085106383,2,3.128598183199922e-05,0.4321808510638298
+sensitivity: all participants incl. incomplete (available case),sus,SUS (0-100),secondary,24,3.3191489361702127,2,0.19021990752319823,0.06914893617021277
+sensitivity: all participants incl. incomplete (available case),agency,Agency and trust mean (1-7),secondary,24,2.5952380952380736,2,0.27318145135137806,0.05406746031745987
+sensitivity: Raw TLX as exported (unrestored),rawTlx,Raw NASA-TLX (0-100),primary (H2),24,19.59999999999998,2,5.5451599432177555e-05,0.40833333333333294

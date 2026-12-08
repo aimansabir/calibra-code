@@ -1,0 +1,4 @@
+condition,tasks,mandatory_checks,check_correct,evidence_opened_any,tests_after_advice_any,no_verification_behaviour
+Direct AI,47,0,0,0,17,30
+Always Verify,48,48,26,28,28,0
+CALIBRA CODE,47,35,15,27,27,2

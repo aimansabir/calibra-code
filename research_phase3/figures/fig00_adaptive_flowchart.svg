@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="572.4pt" height="328.134281pt" viewBox="0 0 572.4 328.134281" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T13:51:51.477332</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 328.134281 
+L 572.4 328.134281 
+L 572.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 155.538984 51.964953 
+L 416.861016 51.964953 
+Q 421.811016 51.964953 421.811016 47.014953 
+L 421.811016 38.01425 
+Q 421.811016 33.06425 416.861016 33.06425 
+L 155.538984 33.06425 
+Q 150.588984 33.06425 150.588984 38.01425 
+L 150.588984 47.014953 
+Q 150.588984 51.964953 155.538984 51.964953 
+z
+" style="fill: #f4f6f8; stroke: #9aa5b1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="286.2" y="44.852843" transform="rotate(-0 286.2 44.852843)">Participant writes diagnosis (≥ 10 chars) + suspected line</text>
+   </g>
+   <g id="text_2">
+    <g id="patch_3">
+     <path d="M 102.053672 115.148502 
+L 470.346328 115.148502 
+Q 475.296328 115.148502 475.296328 110.198502 
+L 475.296328 88.59358 
+Q 475.296328 83.64358 470.346328 83.64358 
+L 102.053672 83.64358 
+Q 97.103672 83.64358 97.103672 88.59358 
+L 97.103672 110.198502 
+Q 97.103672 115.148502 102.053672 115.148502 
+z
+" style="fill: #f4f6f8; stroke: #9aa5b1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(136.049062 96.333053)">Risk score = static warning +2 · line disagreement +1 · unsure +1</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(102.053672 107.135514)">· difficulty 2/3: +1/+2 · beginner +1 / experienced −1 · last accept unchecked +2</text>
+   </g>
+   <g id="text_3">
+    <g id="patch_4">
+     <path d="M 211.184297 165.727833 
+L 361.215703 165.727833 
+Q 366.165703 165.727833 366.165703 160.777833 
+L 366.165703 151.77713 
+Q 366.165703 146.82713 361.215703 146.82713 
+L 211.184297 146.82713 
+Q 206.234297 146.82713 206.234297 151.77713 
+L 206.234297 160.777833 
+Q 206.234297 165.727833 211.184297 165.727833 
+z
+" style="fill: #ffffff; stroke: #9aa5b1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="286.2" y="158.615723" transform="rotate(-0 286.2 158.615723)">Does the patch fail a visible test?</text>
+   </g>
+   <g id="text_4">
+    <g id="patch_5">
+     <path d="M 20.167031 248.694772 
+L 161.632969 248.694772 
+Q 166.582969 248.694772 166.582969 243.744772 
+L 166.582969 200.535631 
+Q 166.582969 195.585631 161.632969 195.585631 
+L 20.167031 195.585631 
+Q 15.217031 195.585631 15.217031 200.535631 
+L 15.217031 243.744772 
+Q 15.217031 248.694772 20.167031 248.694772 
+z
+" style="fill: #3e4c5e; stroke: #3e4c5e; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(71.772188 208.2744)">STRONG</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(20.167031 219.076861)">patch withheld until one check:</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(27.004219 229.879322)">failing test · suspicious line ·</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(58.905703 240.681783)">predict output</text>
+   </g>
+   <g id="text_5">
+    <g id="patch_6">
+     <path d="M 238.855078 243.292838 
+L 333.544922 243.292838 
+Q 338.494922 243.292838 338.494922 238.342838 
+L 338.494922 205.937565 
+Q 338.494922 200.987565 333.544922 200.987565 
+L 238.855078 200.987565 
+Q 233.905078 200.987565 233.905078 205.937565 
+L 233.905078 238.342838 
+Q 233.905078 243.292838 238.855078 243.292838 
+z
+" style="fill: #ffffff; stroke: #9aa5b1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(238.855078 213.676334)">score ≥ 4 → STRONG</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(239.376094 224.478092)">score 2–3 → MEDIUM</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(247.644141 235.27985)">score ≤ 1 → LOW</text>
+   </g>
+   <g id="text_6">
+    <g id="patch_7">
+     <path d="M 199.196016 312.736662 
+L 373.203984 312.736662 
+Q 378.153984 312.736662 378.153984 307.786662 
+L 378.153984 286.18174 
+Q 378.153984 281.23174 373.203984 281.23174 
+L 199.196016 281.23174 
+Q 194.246016 281.23174 194.246016 286.18174 
+L 194.246016 307.786662 
+Q 194.246016 312.736662 199.196016 312.736662 
+z
+" style="fill: #8a9bb0; stroke: #8a9bb0; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(212.094141 293.921213)">MEDIUM: diagnoses side by side,</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(199.196016 304.723674)">evidence open, one evidence question</text>
+   </g>
+   <g id="text_7">
+    <g id="patch_8">
+     <path d="M 425.088281 318.137893 
+L 537.911719 318.137893 
+Q 542.861719 318.137893 542.861719 313.187893 
+L 542.861719 280.78051 
+Q 542.861719 275.83051 537.911719 275.83051 
+L 425.088281 275.83051 
+Q 420.138281 275.83051 420.138281 280.78051 
+L 420.138281 313.187893 
+Q 420.138281 318.137893 425.088281 318.137893 
+z
+" style="fill: #c9d3df; stroke: #c9d3df; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(434.039766 288.519983)">LOW: full suggestion,</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(425.088281 299.322443)">evidence one click away,</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(441.004219 310.124904)">no required check</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 286.2 56.488648 
+Q 286.2 69.456971 286.2 81.083653 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 288.2 77.083653 
+L 286.2 81.083653 
+L 284.2 77.083653 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 286.2 116.363848 
+Q 286.2 129.332171 286.2 140.958853 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 288.2 136.958853 
+L 286.2 140.958853 
+L 284.2 136.958853 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 239.656179 165.87162 
+Q 185.760499 183.221161 133.141921 200.15959 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 137.562349 200.837683 
+L 133.141921 200.15959 
+L 136.336652 197.030103 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5f6b7a" x="191.34" y="183.221321" transform="rotate(-0 191.34 183.221321)">yes</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 286.2 170.256645 
+Q 286.2 186.217153 286.2 200.83602 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 288.2 196.83602 
+L 286.2 200.83602 
+L 284.2 196.83602 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5f6b7a" x="291.78" y="186.215081" transform="rotate(-0 291.78 186.215081)">no</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 239.559966 222.140201 
+Q 203.895303 222.140201 169.572281 222.140201 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 173.572281 224.140201 
+L 169.572281 222.140201 
+L 173.572281 220.140201 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 286.2 242.100672 
+Q 286.2 261.056758 286.2 278.671203 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 288.2 274.671203 
+L 286.2 278.671203 
+L 284.2 274.671203 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 332.732241 234.749752 
+Q 397.797252 256.56752 461.590231 277.958746 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 458.433617 274.790815 
+L 461.590231 277.958746 
+L 457.161918 278.583279 
+" style="fill: none; stroke: #5f6b7a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="7.2" y="15.558281" transform="rotate(-0 7.2 15.558281)">CALIBRA CODE adaptive verification rules (deterministic, not machine learning)</text>
+   </g>
+  </g>
+ </g>
+</svg>

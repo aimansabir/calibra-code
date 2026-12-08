@@ -1,0 +1,427 @@
+[
+ {
+  "id": "landmark-one-main",
+  "impact": "moderate",
+  "tags": [
+   "cat.semantics",
+   "best-practice"
+  ],
+  "description": "Ensure the document has a main landmark",
+  "help": "Document should have one main landmark",
+  "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+  "nodes": [
+   {
+    "any": [],
+    "all": [
+     {
+      "id": "page-has-main",
+      "data": null,
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Document does not have a main landmark"
+     }
+    ],
+    "none": [],
+    "impact": "moderate",
+    "html": "<html lang=\"en\">",
+    "target": [
+     "html"
+    ],
+    "failureSummary": "Fix all of the following:\n  Document does not have a main landmark"
+   }
+  ]
+ },
+ {
+  "id": "region",
+  "impact": "moderate",
+  "tags": [
+   "cat.keyboard",
+   "best-practice",
+   "RGAAv4",
+   "RGAA-9.2.1"
+  ],
+  "description": "Ensure all page content is contained by landmarks",
+  "help": "All page content should be contained by landmarks",
+  "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+  "nodes": [
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<h1>CALIBRA CODE · researcher</h1>",
+    "target": [
+     "h1"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<span>Research key (only needed when the server sets RESEARCH_KEY)</span>",
+    "target": [
+     "label:nth-child(1) > span:nth-child(1)"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<input autocomplete=\"current-password\" type=\"password\" value=\"local-eval-key-0123456789\" style=\"\">",
+    "target": [
+     "input"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<label class=\"field\"><span>Dataset</span><select><option value=\"study\">Study responses</option><option value=\"all\">All responses (including demonstrations)</option></select></label>",
+    "target": [
+     "label:nth-child(2)"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<p class=\"muted small\">Updated 1:55:14 PM, refreshes every 30 seconds.</p>",
+    "target": [
+     "form > .small.muted"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<section class=\"card\"><h2>Versions</h2><p>This server runs study version <strong>0.2.0</strong>, protocol <strong>1.0</strong>.</p></section>",
+    "target": [
+     "section:nth-child(4)"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<section class=\"card\"><h2>Participants</h2><p class=\"muted\">No participants yet.</p></section>",
+    "target": [
+     "section:nth-child(5)"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<section class=\"card\">",
+    "target": [
+     "section:nth-child(6)"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<section class=\"card\">",
+    "target": [
+     "section:nth-child(7)"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<section class=\"card\">",
+    "target": [
+     "section:nth-child(8)"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<h2>Export</h2>",
+    "target": [
+     "section:nth-child(9) > h2"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<span>participants</span>",
+    "target": [
+     "li:nth-child(1) > span"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<span>attempts</span>",
+    "target": [
+     "li:nth-child(2) > span"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<span>surveys</span>",
+    "target": [
+     "li:nth-child(3) > span"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<span>events</span>",
+    "target": [
+     "li:nth-child(4) > span"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<span>sessions</span>",
+    "target": [
+     "li:nth-child(5) > span"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<span>technical_issues</span>",
+    "target": [
+     "li:nth-child(6) > span"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<p class=\"muted small\">Demo sessions are left out. Run <code>npm run analyze</code> on the server to compute the condition comparisons.</p>",
+    "target": [
+     "section:nth-child(9) > .small.muted"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   }
+  ]
+ }
+]

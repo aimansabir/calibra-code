@@ -1,0 +1,11 @@
+id,issue,severity_0_4,source,frequency_or_scope,linked_quant_evidence,redesign_change,status
+U1,Decisive evidence hidden in collapsed panel below the fold,4,heuristic HE2; screenshots,"All wrong-AI tasks that pass visible tests (second-largest, count-peaks)","Overreliance 70% second-largest, 57% count-peaks vs 50% letter-grade (which fails visibly)",R2,Implemented on branch; unvalidated
+U2,Two test tables indistinguishable (your code vs patch),3,heuristic HE3; cognitive walkthrough,Every task,UNCERTAIN_TRUST/SHALLOW_CHECK themes: 'the tests I ran didn't show it',R1,Implemented; unvalidated
+U3,Check outcome not linked to decision,3,heuristic HE4; walkthrough,Always and adaptive tasks with checks,Wrong-AI CALIBRA tasks with correct check -> appropriate only 4/13,R3,Implemented; unvalidated
+U4,Adaptive behaviour unexplained,2,qualitative UNPREDICTABLE (4 participants),adaptive,-,R4,Implemented; unvalidated
+U5,Code editor lacks accessible name,3 (axe serious),axe aria-input-field-name,workspace,-,R5,Implemented; axe violation gone in redesigned run
+U6,Scroll region not keyboard-focusable,3 (axe serious),axe scrollable-region-focusable,workspace,-,-,Open
+U7,Content outside landmarks; missing main landmark,1 (axe moderate),"axe region, landmark-one-main","setup, researcher, all",-,-,Open
+U8,Silent accept->edit auto switch,2,code review; walkthrough,all,-,-,Open
+U9,No responsive layout,2,C_mobile screenshots,phones,-,-,Open (out of study scope)
+U10,"Evidence-check scoring defined by AI correctness, not by what the visible evidence shows",2 (measurement validity),code review src/study,medium support,verificationCorrect interpretation,-,Reported as limitation

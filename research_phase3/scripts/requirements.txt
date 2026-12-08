@@ -1,0 +1,7 @@
+# Versions used for the Phase 3 analysis (Python 3.13)
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+pillow==13.0.0
+# Node (deck): pptxgenjs (npm, installed outside the repo); UI capture uses the repo's Playwright
