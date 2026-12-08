@@ -38,6 +38,14 @@
   - 2 issues flagged and kept, as the plan's rule requires `exclude = TRUE` before a task is excluded.
 - **Incomplete participants (8).** Their last step indices were 3, 5, 7, 8, 12, 18, 18 and 20. They are reported in `data/participant_flow.csv` and excluded from paired tests, as planned.
 
+## Correction found during the restore dry run (8 Dec)
+
+`merge_inputs.py` originally read the CSVs with pandas defaults. These turn the literal text `None` into an empty cell. Three participants had answered `None` to a predict-the-output check (`verificationAnswer`), so the combined copy lost those three answers.
+
+- **Fix.** The script now treats only an empty cell as missing.
+- **Impact.** None of the results change: no analysis uses `verificationAnswer`, and the statistics tables are byte-identical after re-running.
+- **Scope.** No other cell in the six CSVs contains a pandas NA token.
+
 ## Notes on the 8-Dec sessions
 
 - **What they are.** Two sessions recorded by friends of the team on the live site.

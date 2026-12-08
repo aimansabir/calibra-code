@@ -37,7 +37,8 @@ def flatten(r):
 
 report = {}
 for name in ["participants", "sessions", "attempts", "events", "surveys", "technical_issues"]:
-    old = pd.read_csv(csv_dir / f"{name}.csv")
+    # Only an empty cell is missing: a participant answer like "None" must stay text.
+    old = pd.read_csv(csv_dir / f"{name}.csv", keep_default_na=False, na_values=[""])
     new = pd.DataFrame([flatten(r) for r in J.get(name, [])])
     clash = set(old.id) & set(new.id) if len(new) else set()
     assert not clash, f"{name}: ids present in both exports {clash}"
