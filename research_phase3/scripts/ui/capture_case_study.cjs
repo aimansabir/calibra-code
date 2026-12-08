@@ -205,6 +205,7 @@ async function glide(page, locator) {
     await page.getByRole('button', { name: 'Submit final code' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Submit' }).click();
     await page.waitForTimeout(900);
+    if (VIDEO && showcase) break;
   }
   await ctx.close();
   await browser.close();

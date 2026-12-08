@@ -93,21 +93,31 @@ tb = (2 * 11 - 6, 2 * 49, 2 * 311 + 6, 2 * 330)
 outline(d, tb, PURPLE, 10)
 marker(d, tb[2] + 20, tb[1] + 50, 2, PURPLE)
 save(full, "hci_workspace.jpg", q=88)
+def feedback_top(im):
+    """First row containing the green 'Correct.' feedback text."""
+    px = im.load()
+    for y in range(im.height // 2, im.height):
+        if sum(1 for x in range(0, im.width, 2) if px[x, y][1] > 110 and px[x, y][0] < 60 and px[x, y][2] < 110) > 3:
+            return y
+    raise SystemExit("feedback text not found")
+
+
 fb = load(O / "check_feedback.png")
-save(fb.crop((0, int(fb.height * 0.70), fb.width, fb.height)), "hci_feedback.png")
+fy = feedback_top(fb) - 34
+save(fb.crop((0, fy, fb.width, fb.height)), "hci_feedback.png")
 save(load(O / "decision_panel.png"), "hci_decision.png")
 
 # UI evaluation crops (original interface)
-save(load(O / "tests_tab.png").crop((0, 0, 1378, 420)), "u2_your_tests.png")
+save(load(O / "tests_tab.png").crop((0, 0, 1378, 478)), "u2_your_tests.png")
 save(load(O / "evidence_open.png").crop((0, 0, 808, 545)), "u2_patch_tests.png")
 save(load(O / "check_feedback.png"), "u3_feedback.png")
 
 # Redesign before / after (same scripted session on both builds)
-save(load(O / "tests_tab.png").crop((0, 0, 1378, 420)), "r1_before.png")
-save(load(N / "tests_tab.png").crop((0, 0, 1378, 440)), "r1_after.png")
+save(load(O / "tests_tab.png").crop((0, 0, 1378, 478)), "r1_before.png")
+save(load(N / "tests_tab.png").crop((0, 0, 1378, 520)), "r1_after.png")
 save(load(O / "evidence_open.png"), "r2_before.png")
 save(load(N / "evidence_open.png"), "r2_after.png")
 save(load(O / "decision_panel.png"), "r3_before.png")
 save(load(N / "decision_panel.png"), "r3_after.png")
-save(load(O / "check_before.png").crop((0, 0, 808, 330)), "r4_before.png")
+save(load(O / "check_before.png").crop((0, 0, 808, 300)), "r4_before.png")
 save(load(N / "check_before.png").crop((0, 0, 808, 400)), "r4_after.png")
