@@ -41,10 +41,10 @@ const WHY_CHECK: Record<string, string> = {
   predict_output: 'Predicting the result shows you what the suggested fix really does.',
 };
 
-const DECISIONS: { value: Decision; label: string; hint: string }[] = [
-  { value: 'accept', label: 'Accept', hint: 'Use the fix as it is' },
-  { value: 'edit', label: 'Edit', hint: 'Start from the fix' },
-  { value: 'reject', label: 'Reject', hint: 'Keep my own code' },
+const DECISIONS: { value: Decision; label: string; hint: string; icon: string }[] = [
+  { value: 'accept', label: 'Accept', hint: 'Use the AI suggestion as it is', icon: '✓' },
+  { value: 'edit', label: 'Edit', hint: 'Modify the AI suggestion before using it', icon: '✎' },
+  { value: 'reject', label: 'Reject', hint: 'Keep my own code and do not use the AI fix', icon: '✕' },
 ];
 
 const STAGES = ['Diagnose', 'Suggestion', 'Check', 'Decide', 'Submit'] as const;
@@ -120,6 +120,7 @@ export function WorkspaceV2({
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [checkAnswer, setCheckAnswer] = useState('');
+  const [evidenceModal, setEvidenceModal] = useState(false);
   const [confirm, setConfirm] = useState<null | { kind: 'decision'; decision: Decision } | { kind: 'reset' } | { kind: 'submit' }>(null);
   const lastEdit = useRef(0);
   const lastTestedCode = useRef<string | null>(null);
@@ -162,6 +163,18 @@ export function WorkspaceV2({
           ? 'Decide'
           : 'Submit';
   const stageIndex = STAGES.indexOf(stage);
+
+  useEffect(() => {
+    if (!evidenceModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setEvidenceModal(false);
+        log('evidence_close', { ui: 'v2' });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [evidenceModal]);
 
   const bodyRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -330,10 +343,13 @@ export function WorkspaceV2({
       <div>
         <section className="v2-panel v2-task" aria-label="Task">
           <div className="v2-task-head">
+            <span className="v2-task-icon" aria-hidden="true">
+              {'</>'}
+            </span>
+            <h1>{task.title}</h1>
             <span className="v2-task-tag">
               Task {taskNumber} of {taskTotal}
             </span>
-            <h1>{task.title}</h1>
           </div>
           <p className="v2-objective">{task.objective}</p>
           <details onToggle={(e) => log((e.target as HTMLDetailsElement).open ? 'task_details_open' : 'task_details_close')}>
@@ -369,7 +385,10 @@ export function WorkspaceV2({
 
         <section className="v2-panel v2-code" aria-label="Code">
           <div className="v2-code-bar">
-            <span className="file">main.py</span>
+            <span className="file">
+              <span className="file-dot" aria-hidden="true" />
+              main.py
+            </span>
             <button onClick={runCode} disabled={running != null || runner !== 'ready'} title="Ctrl+Enter in the editor">
               {running === 'code' ? 'Running…' : '▶ Run'}
             </button>
@@ -431,7 +450,7 @@ export function WorkspaceV2({
                         <tr key={r.name + r.call}>
                           <td><code>{r.call}</code></td>
                           <td><code>{r.expected}</code></td>
-                          <td><code>{r.actual ?? (r.error ? 'error' : '')}</code></td>
+                          <td><code>{r.actual ?? ''}</code></td>
                           <td>{r.passed ? <span className="v2-chip ok">pass</span> : <span className="v2-chip bad">fail</span>}</td>
                         </tr>
                       ))}
@@ -452,7 +471,26 @@ export function WorkspaceV2({
       {/* Right: one guided assistant column */}
       <aside className="v2-panel v2-assist" aria-label="AI assistant">
         <div className="v2-assist-head">
-          <h2>AI assistant</h2>
+          <div className="v2-assist-title-row">
+            <h2>
+              <span className="v2-assist-badge" aria-hidden="true">
+                AI
+              </span>
+              AI assistant
+            </h2>
+            {task.hasAi &&
+              (checkPending ? (
+                <span className="v2-chip warn">⚠ Needs check</span>
+              ) : evidenceConcern && advice?.showEvidence ? (
+                <span className="v2-chip bad">! Check evidence</span>
+              ) : draft.decision ? (
+                <span className="v2-chip ok">✓ Ready to submit</span>
+              ) : advice ? (
+                <span className="v2-chip purple">Ready to decide</span>
+              ) : (
+                <span className="v2-chip neutral">Diagnose first</span>
+              ))}
+          </div>
           {task.hasAi && (
             <ol className="v2-stages" aria-label="Steps for this task">
               {STAGES.filter((s) => s !== 'Check' || advice?.check).map((s) => {
@@ -533,61 +571,48 @@ export function WorkspaceV2({
           {advice?.showEvidence && (
             <section className={`v2-evidence ${evidenceConcern ? 'alert' : ''}`} aria-label="Evidence about the AI fix">
               <div className="v2-evidence-head">
-                <h3>Evidence about the AI fix</h3>
-              </div>
-              <div className="v2-evidence-rows">
-                <div className="v2-evidence-row">
-                  <span className="label">Visible tests</span>
-                  {advice.patchTests ? (
-                    <span className={`v2-chip ${patchFails ? 'bad' : 'ok'}`}>
-                      {patchFails ? '✗' : '✓'} the fix passes {advice.patchTests.length - patchFails} of {advice.patchTests.length}
-                    </span>
-                  ) : (
-                    <span className="v2-chip neutral">loading…</span>
-                  )}
-                </div>
-                <div className="v2-evidence-row">
-                  <span className="label">Code checker</span>
-                  {warnings.length ? (
-                    <span className="v2-chip warn">⚠ {warnings.map((w) => `line ${w.line}: ${w.message}`).join('; ')}</span>
-                  ) : (
-                    <span className="v2-chip ok">✓ no warnings</span>
-                  )}
-                </div>
-                <p className="v2-muted">Hidden tests also check edge cases, so passing the visible tests is not proof.</p>
+                <h3>Evidence</h3>
+                {advice.patchTests ? (
+                  <span className={`v2-chip ${patchFails ? 'bad' : 'ok'}`}>
+                    {patchFails ? '✗' : '✓'} {advice.patchTests.length - patchFails} / {advice.patchTests.length} tests passed
+                  </span>
+                ) : (
+                  <span className="v2-chip neutral">loading tests…</span>
+                )}
               </div>
               {advice.patchTests && (
-                <details
-                  onToggle={(e) => {
-                    const open = (e.target as HTMLDetailsElement).open;
-                    if (open) bump('evidenceViews');
-                    log(open ? 'evidence_open' : 'evidence_close', { ui: 'v2' });
-                  }}
-                >
-                  <summary>See each test for the AI fix</summary>
-                  <table>
-                    <caption>The AI fix (not your code) on the visible tests</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Call</th>
-                        <th scope="col">Expected</th>
-                        <th scope="col">Got</th>
-                        <th scope="col">Result</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {advice.patchTests.map((r) => (
-                        <tr key={r.name + r.call}>
-                          <td><code>{r.call}</code></td>
-                          <td><code>{r.expected}</code></td>
-                          <td><code>{r.actual ?? ''}</code></td>
-                          <td>{r.passed ? <span className="v2-chip ok">pass</span> : <span className="v2-chip bad">fail</span>}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </details>
+                <div className="v2-ev-tests" aria-label="Visible test results for the AI fix">
+                  {advice.patchTests.map((r) => (
+                    <div key={r.name + r.call} className="v2-ev-test-row">
+                      <code>{r.call}</code>
+                      {r.passed ? <span className="v2-chip ok">✓ Pass</span> : <span className="v2-chip bad">✗ Fail</span>}
+                    </div>
+                  ))}
+                </div>
               )}
+              <div className={`v2-ev-checker ${warnings.length ? 'warn' : 'ok'}`}>
+                <span>{warnings.length ? '⚠' : '✓'}</span>
+                <div>
+                  <strong>Code Checker:</strong>{' '}
+                  {warnings.length ? warnings.map((w) => `Line ${w.line}: ${w.message}`).join('; ') : 'No warnings found'}
+                </div>
+              </div>
+              <div className="v2-ev-actions">
+                <span className="v2-muted">Hidden edge-case tests also run at submit.</span>
+                {advice.patchTests && (
+                  <button
+                    type="button"
+                    className="v2-link"
+                    onClick={() => {
+                      bump('evidenceViews');
+                      log('evidence_open', { ui: 'v2' });
+                      setEvidenceModal(true);
+                    }}
+                  >
+                    Inspect details →
+                  </button>
+                )}
+              </div>
             </section>
           )}
 
@@ -634,8 +659,14 @@ export function WorkspaceV2({
               <div className="v2-decisions" role="group" aria-label="Decision about the AI suggestion">
                 {DECISIONS.map((d) => (
                   <button key={d.value} aria-pressed={draft.decision === d.value} disabled={!canDecide} onClick={() => chooseDecision(d.value)}>
-                    <strong>{d.label}</strong>
-                    <span>{d.hint}</span>
+                    <span className={`v2-dec-icon ${d.value}`} aria-hidden="true">
+                      {d.icon}
+                    </span>
+                    <span className="v2-dec-copy">
+                      <strong>{d.label}</strong>
+                      <span className="v2-dec-hint">{d.hint}</span>
+                    </span>
+                    <span className="v2-dec-radio" aria-hidden="true" />
                   </button>
                 ))}
               </div>
@@ -682,6 +713,80 @@ export function WorkspaceV2({
         {confirm?.kind === 'reset' && <p>This undoes your changes since the code was last replaced.</p>}
         {confirm?.kind === 'decision' && <p>You have changed the code in the editor. This option replaces those changes.</p>}
       </ConfirmDialog>
+
+      {evidenceModal && advice?.showEvidence && (
+        <div
+          className="v2-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="v2-ev-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setEvidenceModal(false);
+              log('evidence_close', { ui: 'v2' });
+            }
+          }}
+        >
+          <div className="v2-modal">
+            <div className="v2-modal-head">
+              <h2 id="v2-ev-modal-title">Evidence for AI Suggestion</h2>
+              <button
+                type="button"
+                className="v2-ghost"
+                aria-label="Close evidence details"
+                onClick={() => {
+                  setEvidenceModal(false);
+                  log('evidence_close', { ui: 'v2' });
+                }}
+              >
+                ✕ Close
+              </button>
+            </div>
+            <div className="v2-modal-body">
+              {advice.patchTests && (
+                <div>
+                  <div className="v2-evidence-head" style={{ marginBottom: 8 }}>
+                    <h3>Visible Test Results (AI Fix)</h3>
+                    <span className={`v2-chip ${patchFails ? 'bad' : 'ok'}`}>
+                      {advice.patchTests.length - patchFails} / {advice.patchTests.length} passed
+                    </span>
+                  </div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Call</th>
+                        <th scope="col">Expected</th>
+                        <th scope="col">Got</th>
+                        <th scope="col">Result</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {advice.patchTests.map((r) => (
+                        <tr key={r.name + r.call}>
+                          <td><code>{r.call}</code></td>
+                          <td><code>{r.expected}</code></td>
+                          <td><code>{r.actual ?? ''}</code></td>
+                          <td>{r.passed ? <span className="v2-chip ok">✓ Pass</span> : <span className="v2-chip bad">✗ Fail</span>}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <div className={`v2-ev-checker ${warnings.length ? 'warn' : 'ok'}`}>
+                <span>{warnings.length ? '⚠' : '✓'}</span>
+                <div>
+                  <strong>Code Checker (Static Analysis):</strong>{' '}
+                  {warnings.length ? warnings.map((w) => `Line ${w.line}: ${w.message}`).join('; ') : 'No static analysis warnings found on the suggested fix.'}
+                </div>
+              </div>
+              <p className="v2-muted">
+                Note: Hidden tests check additional edge cases when you submit, so passing visible tests alone does not guarantee the AI suggestion is completely correct.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

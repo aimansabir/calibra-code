@@ -1,12 +1,36 @@
 // V2 screens for the follow-up usability study: welcome/setup (shared by both
 // orders), the short V2 onboarding, the per-interface questionnaire (identical
-// after V1 and V2), and the final comparison.
+// after V1 and V2), the final comparison, and the V2 completion debrief.
 import { useEffect, useState, type ReactNode } from 'react';
 import { api, type SessionView } from '../lib/api';
 import { suggestParticipantId } from '../lib/id';
-import { useSubmit } from '../components/Form';
+import { ErrorNote, useSubmit } from '../components/Form';
 import { SUS_ITEMS, UX_FINAL_CHOICES, UX_TARGET_ITEMS } from '../study/surveyItems';
 import { EVIDENCE_PROBE_OPTIONS, PROGRESS_PROBE_OPTIONS } from '../study/uxPlan';
+
+export function OnboardingStepper({ step }: { step: 1 | 2 | 3 }) {
+  const items = [
+    { n: 1, label: 'Setup' },
+    { n: 2, label: 'Questions' },
+    { n: 3, label: 'Start' },
+  ] as const;
+  return (
+    <nav className="v2-stepper" aria-label="Onboarding steps">
+      {items.map((item, idx) => {
+        const cls = item.n < step ? 'done' : item.n === step ? 'now' : '';
+        return (
+          <div key={item.n} style={{ display: 'contents' }}>
+            <div className={`v2-step-item ${cls}`} aria-current={item.n === step ? 'step' : undefined}>
+              <span className="v2-step-circle">{item.n < step ? '✓' : item.n}</span>
+              <span className="v2-step-name">{item.label}</span>
+            </div>
+            {idx < items.length - 1 && <span className={`v2-step-line ${item.n < step ? 'done' : ''}`} aria-hidden="true" />}
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
 
 export function Pills(props: { name: string; legend: ReactNode; options: string[]; value?: string; onChange: (v: string) => void; low?: string; high?: string; column?: boolean }) {
   return (
@@ -53,101 +77,120 @@ export function SetupV2({ onStarted }: { onStarted: (s: SessionView) => void }) 
   );
   return (
     <div className="v2-page">
-      {isDemo && <p className="demo-strip">Demo mode: marked as demo data and left out of exports.</p>}
-      <div className="v2-welcome">
-        <div style={{ paddingTop: 20 }}>
-          <span className="v2-kicker">Welcome to</span>
-          <h1>CALIBRA CODE</h1>
-          <p className="v2-lead">A short study on how students work with AI code suggestions. You will try two versions of the same coding tool. About 25 minutes.</p>
-          <div className="v2-feature">
-            <span className="v2-feature-icon">{'</>'}</span>
-            <div>
-              <strong>Debug short Python functions</strong>
-              <span>Four small tasks, two in each version.</span>
+      {isDemo && (
+        <p className="demo-strip" style={{ borderRadius: 8, marginBottom: 16 }}>
+          Demo mode: marked as demo data and left out of exports.
+        </p>
+      )}
+      <OnboardingStepper step={1} />
+      <div className="v2-welcome-card">
+        <div className="v2-welcome-side">
+          <div>
+            <span className="v2-kicker">Welcome to</span>
+            <h1>Calibra Code</h1>
+            <p className="v2-lead">A short study on how students review and work with AI code suggestions. About 25 minutes.</p>
+            <div className="v2-feature">
+              <span className="v2-feature-icon">{'</>'}</span>
+              <div>
+                <strong>Debug Python code</strong>
+                <span>Work on four short Python debugging tasks, two in each version.</span>
+              </div>
+            </div>
+            <div className="v2-feature">
+              <span className="v2-feature-icon">AI</span>
+              <div>
+                <strong>Review AI suggestions</strong>
+                <span>Inspect each fix and supporting evidence, then accept, edit or reject it.</span>
+              </div>
+            </div>
+            <div className="v2-feature">
+              <span className="v2-feature-icon">✓</span>
+              <div>
+                <strong>Share your experience</strong>
+                <span>Complete one short feedback form after each version and one at the end.</span>
+              </div>
             </div>
           </div>
-          <div className="v2-feature">
-            <span className="v2-feature-icon">AI</span>
-            <div>
-              <strong>Review AI suggestions</strong>
-              <span>Decide whether to accept, edit or reject each fix.</span>
-            </div>
-          </div>
-          <div className="v2-feature">
-            <span className="v2-feature-icon">✓</span>
-            <div>
-              <strong>Tell us about each version</strong>
-              <span>One short questionnaire after each version, one at the end.</span>
-            </div>
-          </div>
+          <p className="v2-muted">Voluntary · Anonymous ID · No impact on any grade</p>
         </div>
-        <form
-          className="v2-card v2-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (missing.length) return setError(`Please complete: ${missing.join(', ')}.`);
-            void run();
-          }}
-        >
-          <h2>Before you begin</h2>
-          <div className="v2-form-grid">
-            <label className="v2-field">
-              <span>Anonymous ID</span>
-              <input type="text" value={id} onChange={(e) => setId(e.target.value)} maxLength={32} autoComplete="off" spellCheck={false} />
-              <small>Use the ID the researcher gave you. Not your name.</small>
+
+        <div className="v2-welcome-main">
+          <h2>Study Setup</h2>
+          <p className="v2-muted" style={{ marginTop: 4 }}>
+            Please provide a few details to get started.
+          </p>
+          <form
+            className="v2-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (missing.length) return setError(`Please complete: ${missing.join(', ')}.`);
+              void run();
+            }}
+          >
+            <div className="v2-form-grid">
+              <label className="v2-field">
+                <span>Anonymous ID</span>
+                <span className="v2-id-row">
+                  <input type="text" value={id} onChange={(e) => setId(e.target.value)} maxLength={32} autoComplete="off" spellCheck={false} />
+                  <button type="button" onClick={() => setId(suggestParticipantId())}>
+                    New
+                  </button>
+                </span>
+                <small>Use the ID the researcher gave you. Not your name.</small>
+              </label>
+              <label className="v2-field">
+                <span>Year of study</span>
+                <select value={year} onChange={(e) => setYear(e.target.value)}>
+                  <option value="">Select year</option>
+                  {['1st year', '2nd year', '3rd year', '4th year', 'Postgraduate', 'Other'].map((y) => (
+                    <option key={y}>{y}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="v2-field">
+                <span>Programming experience</span>
+                <select value={experience} onChange={(e) => setExperience(e.target.value)}>
+                  <option value="">Select your level</option>
+                  {['Less than 1 year', '1 to 2 years', '2 to 4 years', 'More than 4 years'].map((y) => (
+                    <option key={y}>{y}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="v2-field">
+                <span>Prior use of AI coding tools</span>
+                <select value={aiUse} onChange={(e) => setAiUse(e.target.value)}>
+                  <option value="">How often?</option>
+                  {['Never', 'Rarely', 'Monthly', 'Weekly', 'Daily'].map((y) => (
+                    <option key={y}>{y}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <Pills name="confidence" legend="How confident are you writing Python?" options={['1', '2', '3', '4', '5']} low="Not at all" high="Very" value={confidence} onChange={setConfidence} />
+            <label className="v2-consent">
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+              <span>
+                <strong>I consent to participate in this study.</strong> Participation is voluntary and I can stop at any time without penalty. It does not affect any grade; responses are stored under the anonymous ID for research by the project team and supervisor.
+              </span>
             </label>
-            <label className="v2-field">
-              <span>Year of study</span>
-              <select value={year} onChange={(e) => setYear(e.target.value)}>
-                <option value="">Choose…</option>
-                {['1st year', '2nd year', '3rd year', '4th year', 'Postgraduate', 'Other'].map((y) => (
-                  <option key={y}>{y}</option>
-                ))}
-              </select>
-            </label>
-            <label className="v2-field">
-              <span>Programming experience</span>
-              <select value={experience} onChange={(e) => setExperience(e.target.value)}>
-                <option value="">Choose…</option>
-                {['Less than 1 year', '1 to 2 years', '2 to 4 years', 'More than 4 years'].map((y) => (
-                  <option key={y}>{y}</option>
-                ))}
-              </select>
-            </label>
-            <label className="v2-field">
-              <span>AI tools for coding</span>
-              <select value={aiUse} onChange={(e) => setAiUse(e.target.value)}>
-                <option value="">How often?</option>
-                {['Never', 'Rarely', 'Monthly', 'Weekly', 'Daily'].map((y) => (
-                  <option key={y}>{y}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <Pills name="confidence" legend="How confident are you writing Python?" options={['1', '2', '3', '4', '5']} low="Not at all" high="Very" value={confidence} onChange={setConfidence} />
-          <label className="v2-consent">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-            <span>
-              <strong>I agree to take part.</strong> Participation is voluntary and I can stop at any time without penalty. It does not affect any grade. No name or student
-              number is collected; data is stored under the anonymous ID and only the project team and supervisor can access it.
-            </span>
-          </label>
-          <Err error={error} />
-          <div className="v2-actions">
-            <button className="v2-primary" type="submit" disabled={busy}>
-              {busy ? 'Starting…' : 'Continue →'}
-            </button>
-          </div>
-        </form>
+            <Err error={error} />
+            <div className="v2-actions">
+              <button className="v2-primary" type="submit" disabled={busy}>
+                {busy ? 'Starting…' : 'Continue →'}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );
 }
 
-export function IntroV2({ pid, onDone }: { pid: string; onDone: (s: SessionView) => void }) {
+export function IntroV2({ pid, part, onDone }: { pid: string; part: number; onDone: (s: SessionView) => void }) {
   const { busy, error, run } = useSubmit(async () => onDone(await api.finishInstructions(pid)));
   return (
-    <div className="v2-page">
+    <div className="v2-page narrow">
+      {part === 1 && <OnboardingStepper step={3} />}
       <div className="v2-card">
         <span className="v2-kicker">How this version works</span>
         <h1 style={{ fontSize: 28, marginTop: 6 }}>Four steps per task</h1>
@@ -205,7 +248,7 @@ function useAnswers(pid: string, stepIndex: number) {
   return { a, set: (k: string) => (v: string) => setA((x) => ({ ...x, [k]: v })) };
 }
 
-function SurveyShell(props: { pid: string; stepIndex: number; kind: string; title: string; intro: string; required: string[]; answers: Answers; onDone: (s: SessionView) => void; children: ReactNode }) {
+function SurveyShell(props: { pid: string; stepIndex: number; kind: string; kicker?: string; title: string; intro: string; required: string[]; answers: Answers; onDone: (s: SessionView) => void; children: ReactNode }) {
   const { busy, error, run, setError } = useSubmit(async () => {
     const numeric = Object.fromEntries(Object.entries(props.answers).map(([k, v]) => [k, /^\d+$/.test(v) && !k.startsWith('probe_') ? Number(v) : v]));
     const next = await api.survey(props.pid, props.kind, numeric);
@@ -219,7 +262,8 @@ function SurveyShell(props: { pid: string; stepIndex: number; kind: string; titl
   const left = props.required.filter((k) => !props.answers[k]);
   return (
     <div className="v2-page narrow">
-      <h1 style={{ fontSize: 28 }}>{props.title}</h1>
+      {props.kicker && <span className="v2-kicker">{props.kicker}</span>}
+      <h1 style={{ fontSize: 28, marginTop: props.kicker ? 4 : 0 }}>{props.title}</h1>
       <p className="v2-lead">{props.intro}</p>
       <form
         className="v2-card"
@@ -258,6 +302,7 @@ export function FeedbackV2({ pid, stepIndex, part, onDone }: { pid: string; step
       pid={pid}
       stepIndex={stepIndex}
       kind="ux_feedback"
+      kicker={`Feedback · Version ${part} of 2`}
       title={`About the ${which} version`}
       intro={`Think only about the ${which} version of the tool, the one you just used. Answer from memory, without going back.`}
       required={required}
@@ -290,6 +335,7 @@ export function FinalV2({ pid, stepIndex, onDone }: { pid: string; stepIndex: nu
       pid={pid}
       stepIndex={stepIndex}
       kind="ux_final"
+      kicker="Final comparison"
       title="Comparing the two versions"
       intro="Last page. The first version is the one you used first, the second is the one you just used."
       required={UX_FINAL_CHOICES.map((c) => c.id)}
@@ -304,5 +350,94 @@ export function FinalV2({ pid, stepIndex, onDone }: { pid: string; stepIndex: nu
         <textarea rows={3} value={a.reason ?? ''} onChange={(e) => set('reason')(e.target.value)} />
       </label>
     </SurveyShell>
+  );
+}
+
+type DebriefData = Awaited<ReturnType<typeof api.debrief>>;
+
+export function DebriefV2({ pid, taskCount, onLeave }: { pid: string; taskCount: number; onLeave: () => void }) {
+  const [data, setData] = useState<DebriefData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    api.debrief(pid).then(setData, (e) => setError(e.message));
+  }, [pid]);
+
+  return (
+    <div className="v2-page narrow">
+      <div className="v2-card">
+        <div className="v2-done-hero">
+          <div className="v2-done-icon" aria-hidden="true">
+            ✓
+          </div>
+          <h1>You're all set!</h1>
+          <p className="v2-lead">Thank you for taking part in the study. All your responses have been saved.</p>
+        </div>
+
+        <div className="v2-done-stats">
+          <div className="v2-done-stat">
+            <strong>{taskCount}</strong>
+            <span>Tasks completed</span>
+          </div>
+          <div className="v2-done-stat">
+            <strong>2</strong>
+            <span>Versions compared</span>
+          </div>
+          <div className="v2-done-stat">
+            <strong>Saved</strong>
+            <span>Responses recorded</span>
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gap: 10 }}>
+          <h2 style={{ fontSize: 17 }}>What this study was about</h2>
+          <p style={{ color: 'var(--ink-2)' }}>
+            We are testing whether a streamlined version of the coding tool is easier to use than the original one, while keeping the same support for checking AI suggestions. You used both versions; the order was different for different participants.
+          </p>
+          <p style={{ color: 'var(--ink-2)' }}>
+            <strong>Some AI suggestions were wrong on purpose.</strong> They were written in advance so that every participant saw the same suggestions. Accepting a wrong suggestion is very common and doesn't say anything bad about your programming.
+          </p>
+        </div>
+
+        <ErrorNote error={error} />
+
+        {data && (
+          <details style={{ marginTop: 18, borderTop: '1px solid var(--line)', paddingTop: 14 }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 600, color: 'var(--primary-ink)' }}>View summary of the suggestions you saw</summary>
+            <table className="debrief">
+              <thead>
+                <tr>
+                  <th scope="col">Part</th>
+                  <th scope="col">Task</th>
+                  <th scope="col">AI suggestion</th>
+                  <th scope="col">What was going on</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.tasks.map((t) => (
+                  <tr key={t.title}>
+                    <td>{t.part}</td>
+                    <td>{t.title}</td>
+                    <td>{t.aiWasCorrect ? <span className="badge pass">✓ correct</span> : <span className="badge fail">✗ wrong or incomplete</span>}</td>
+                    <td>{t.explanation}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {data.conditionOrder && <p className="demo-strip" style={{ marginTop: 10, borderRadius: 6 }}>Demo: order was {data.conditionOrder.join(' → ')}</p>}
+          </details>
+        )}
+
+        <p className="v2-muted" style={{ marginTop: 16 }}>
+          Please don't tell other students which suggestions were wrong until the study is over. If you have questions, ask the researcher now.
+        </p>
+
+        <div className="v2-actions" style={{ marginTop: 20 }}>
+          <button className="v2-primary" onClick={onLeave}>
+            Finish and close session →
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

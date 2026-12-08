@@ -8,7 +8,7 @@ import { Workspace } from './screens/Workspace';
 import { PostTask, PostCondition, FinalSurvey } from './screens/Surveys';
 import { Debrief } from './screens/Debrief';
 import { WorkspaceV2 } from './v2/WorkspaceV2';
-import { FeedbackV2, FinalV2, IntroV2, SetupV2 } from './v2/ScreensV2';
+import { DebriefV2, FeedbackV2, FinalV2, IntroV2, OnboardingStepper, SetupV2 } from './v2/ScreensV2';
 import './v2/v2.css';
 
 const uxStudy = new URLSearchParams(location.search).get('study') === 'ux';
@@ -153,7 +153,7 @@ export function App() {
   if ((!session || !step) && uxStudy) {
     return (
       <div className="v2">
-        <V2Header />
+        <V2Header studyBadge />
         <SetupV2
           onStarted={(s) => {
             if (s.token) storeSession({ participantId: s.participantId, token: s.token });
@@ -191,7 +191,7 @@ export function App() {
     let v2;
     switch (step.kind) {
       case 'ux_intro':
-        v2 = <IntroV2 pid={pid} onDone={update} />;
+        v2 = <IntroV2 pid={pid} part={step.part} onDone={update} />;
         break;
       case 'task':
         v2 = session.task ? (
@@ -205,13 +205,20 @@ export function App() {
         v2 = <FinalV2 pid={pid} stepIndex={session.stepIndex} onDone={update} />;
         break;
       case 'proficiency':
-        v2 = <Proficiency pid={pid} onDone={update} />;
+        v2 = (
+          <>
+            <div style={{ paddingTop: 32, marginBottom: -12 }}>
+              <OnboardingStepper step={2} />
+            </div>
+            <Proficiency pid={pid} onDone={update} />
+          </>
+        );
         break;
       case 'debrief':
         v2 = (
-          <Debrief
+          <DebriefV2
             pid={pid}
-            ux={session.study === 'ux'}
+            taskCount={taskSteps.length}
             onLeave={() => {
               void flushEvents();
               storeSession(null);
@@ -230,6 +237,7 @@ export function App() {
           Skip to main content
         </a>
         <V2Header
+          studyBadge={session.study === 'ux'}
           progress={
             session.study === 'ux' && step.kind !== 'debrief'
               ? { done: doneTasks, current: step.kind === 'task' ? taskNumber : null, total: taskSteps.length, label: stepLabel(step, session.steps) }
@@ -364,9 +372,11 @@ export function App() {
 function V2Header({
   progress,
   status,
+  studyBadge,
 }: {
   progress?: { done: number; current: number | null; total: number; label: string };
   status?: { runner: string; saved: boolean; offline: boolean; pid: string };
+  studyBadge?: boolean;
 }) {
   return (
     <header className="v2-header">
@@ -391,7 +401,7 @@ function V2Header({
           </>
         )}
       </div>
-      {status && (
+      {status ? (
         <span className="v2-status">
           <span role="status">
             <span className={`v2-dot ${status.runner === 'ready' ? '' : status.runner === 'loading' ? 'warn' : 'bad'}`} />
@@ -400,6 +410,8 @@ function V2Header({
           <span aria-live="polite">{status.offline ? 'Offline' : status.saved ? 'Saved' : 'Saving…'}</span>
           <span>ID {status.pid}</span>
         </span>
+      ) : (
+        studyBadge && <span className="v2-study-pill">Study</span>
       )}
     </header>
   );
