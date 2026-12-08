@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import CodeMirror from '@uiw/react-codemirror';
 import { python as pythonLang } from '@codemirror/lang-python';
 import { Prec } from '@codemirror/state';
-import { keymap } from '@codemirror/view';
+import { EditorView, keymap } from '@codemirror/view';
 import { api, isStale, logEvent, type Advice, type PublicTask, type SessionView, type Step } from '../lib/api';
 import { nowIso } from '../lib/id';
 import { python, useRunnerStatus } from '../lib/python';
@@ -25,6 +25,14 @@ interface Draft {
   diagnosisText: string;
   suspectedLine: string;
 }
+
+// Phase 3 refinement: tell participants why this suggestion asks for a check (predictability).
+const WHY_CHECK: Record<string, string> = {
+  failing_test: 'Why this check: the suggested patch fails a visible test.',
+  suspicious_line: 'Why this check: the code checker flagged a line in the patch.',
+  evidence_check: 'Why this check: this suggestion looks riskier than usual, so take a look at the evidence first.',
+  predict_output: 'Why this check: predicting the result helps you see what the patch really does.',
+};
 
 const DECISIONS: { value: Decision; label: string; hint: string }[] = [
   { value: 'accept', label: 'Accept', hint: 'Use the AI patch as it is' },
@@ -123,6 +131,13 @@ export function Workspace({
   const checkPending = Boolean(advice?.check && !advice.checkDone);
   const canDecide = Boolean(advice && patch && !checkPending);
   const lines = useMemo(() => draft.code.split('\n'), [draft.code]);
+  // Phase 3 refinement: summarise visible evidence so warnings are not hidden below the fold.
+  const patchFails = advice?.patchTests ? advice.patchTests.filter((r) => !r.passed).length : 0;
+  const warningCount = advice?.staticWarnings.length ?? 0;
+  const evidenceSummary = advice?.patchTests
+    ? `patch passes ${advice.patchTests.length - patchFails} of ${advice.patchTests.length} visible tests${warningCount ? ` · ⚠ ${warningCount} checker warning${warningCount > 1 ? 's' : ''}` : ''}`
+    : null;
+  const evidenceConcern = Boolean(advice?.showEvidence && (patchFails > 0 || warningCount > 0));
   const isPractice = task.role === 'practice';
 
   const bump = (k: keyof Counters, by = 1) => setDraft((d) => ({ ...d, counters: { ...d.counters, [k]: d.counters[k] + by } }));
@@ -256,6 +271,8 @@ export function Workspace({
   const extensions = useMemo(
     () => [
       pythonLang(),
+      // Phase 3 refinement: give the editable region itself an accessible name.
+      EditorView.contentAttributes.of({ 'aria-label': 'Python code editor (your code)' }),
       Prec.highest(
         keymap.of([
           { key: 'Mod-Enter', run: () => (void actions.current.runCode(), true) },
@@ -373,14 +390,14 @@ export function Workspace({
                 tabIndex={outputTab === t ? 0 : -1}
                 onClick={() => setOutputTab(t)}
               >
-                {t === 'tests' ? 'Visible tests' : 'Console'}
+                {t === 'tests' ? 'Visible tests: your code' : 'Console'}
               </button>
             ))}
           </div>
           <div className="tab-body" id="output-panel" role="tabpanel" aria-labelledby={`tab-${outputTab}`} aria-live="polite">
             {outputTab === 'tests' ? (
               <>
-                <TestTable rows={testRows} />
+                <TestTable rows={testRows} caption="Your code in the editor, on the visible tests" />
                 {task.hiddenTestCount > 0 && <p className="muted small">{task.hiddenTestCount} more hidden tests are checked when you submit.</p>}
               </>
             ) : (
@@ -464,7 +481,7 @@ export function Workspace({
                     <div>
                       <h3>AI diagnosis</h3>
                       <p>{advice.diagnosis}</p>
-                      <p className="muted small">Lines {advice.targetLines.join(', ')}</p>
+                      <p className="muted small">{advice.targetLines.length > 1 ? 'Lines' : 'Line'} {advice.targetLines.join(', ')}</p>
                     </div>
                   </div>
                 ) : (
@@ -486,6 +503,7 @@ export function Workspace({
                 {advice.check && (
                   <div className={`check-card ${advice.checkDone ? 'done' : ''}`}>
                     <h3>{advice.checkDone ? 'Your check' : 'Quick check before you decide'}</h3>
+                    {!advice.checkDone && <p className="muted small why-check">{WHY_CHECK[advice.check.activity] ?? ''}</p>}
                     {advice.check.lineText && (
                       <pre className="code-sample">
                         {advice.check.lineNumber}: {advice.check.lineText}
@@ -520,12 +538,10 @@ export function Workspace({
                     const open = (e.target as HTMLDetailsElement).open;
                     if (open !== evidenceOpen) toggleEvidence(open);
                   }}>
-                    <summary>Evidence about this suggestion</summary>
-                    {advice.patchTests ? (
-                      <TestTable rows={advice.patchTests} caption="The suggested patch on the visible tests" />
-                    ) : (
-                      <p className="muted small">Loading test evidence…</p>
-                    )}
+                    <summary>
+                      Evidence about the AI patch
+                      {evidenceSummary && <span className="evidence-summary"> · {evidenceSummary}</span>}
+                    </summary>
                     <h4>Code checker</h4>
                     {advice.staticWarnings.length ? (
                       <ul className="warnings">
@@ -538,6 +554,14 @@ export function Workspace({
                     ) : (
                       <p className="muted small">No warnings for the patch.</p>
                     )}
+                    {advice.patchTests ? (
+                      <>
+                        <TestTable rows={advice.patchTests} caption="The AI patch (not your code) on the visible tests" />
+                        <p className="muted small">Passing the visible tests does not prove the patch is right: hidden tests also check edge cases.</p>
+                      </>
+                    ) : (
+                      <p className="muted small">Loading test evidence…</p>
+                    )}
                   </details>
                 )}
               </div>
@@ -546,6 +570,13 @@ export function Workspace({
             {advice && (
               <div className="block">
                 <h2>3. Your decision</h2>
+                {evidenceConcern && canDecide && (
+                  <p className="decision-note" role="note">
+                    <strong>Before you accept:</strong> the evidence shows{' '}
+                    {patchFails > 0 ? `the patch failing ${patchFails} visible test${patchFails > 1 ? 's' : ''}` : 'a code checker warning on the patch'}.
+                    Accept uses the patch unchanged; Edit or Reject let you fix it.
+                  </p>
+                )}
                 <div className="decisions" role="group" aria-label="Decision about the AI suggestion">
                   {DECISIONS.map((d) => (
                     <button key={d.value} className={`decision ${draft.decision === d.value ? 'chosen' : ''}`} aria-pressed={draft.decision === d.value} disabled={!canDecide} onClick={() => chooseDecision(d.value)}>
