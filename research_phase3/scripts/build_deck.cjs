@@ -254,6 +254,16 @@ s.addNotes("To sum up: adaptive verification gave lower workload than verifying 
 
 // ---------- Backup ----------
 pres.addSection({ title: "Backup" });
+s = content("Demo: strong support on a risky suggestion (28 s video)", "Backup");
+s.addMedia({ type: "video", path: path.join(R, "presentation", "calibra_demo.mp4"), cover: "data:image/png;base64," + require("fs").readFileSync(path.join(R, "presentation", "calibra_demo_poster.png")).toString("base64"), x: 0.5, y: 1.35, w: 8.4, h: 8.4 * 900 / 1440, objectName: "demo video" });
+bullets(s, [
+  "Real interface, beginner profile, CALIBRA condition. The task is the \u201csecond largest value\u201d bug.",
+  "Risk score 5 (code-checker warning, unsure diagnosis, task difficulty, beginner): the patch is withheld.",
+  "The patch passes all 3 visible tests, yet the code checker flags line 6: a wrong fix that passes a quick look.",
+  "Recorded on a local server in demo mode, not the study server; the captions are added overlays.",
+], { x: 9.15, y: 1.35, w: 3.75, h: 5.2, fontSize: 14 });
+s.addNotes("Use this if the live demo fails or time is short: click the video to play. It is a recording of the unmodified study interface running locally in demo mode; no participant data is shown. Point out that the AI patch passes every visible test, but the code checker flags a duplicate-value bug, which is exactly the 'passes a quick look' problem from slide 2.");
+
 s = content("Backup: sensitivity analyses", "Backup");
 const rows = [
   ["Analysis", "n", "Overreliance p", "Appropriate p", "Correct p", "TLX CALIBRA−Always (Holm p)"],
