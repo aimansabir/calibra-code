@@ -7,6 +7,11 @@ import { Instructions } from './screens/Instructions';
 import { Workspace } from './screens/Workspace';
 import { PostTask, PostCondition, FinalSurvey } from './screens/Surveys';
 import { Debrief } from './screens/Debrief';
+import { WorkspaceV2 } from './v2/WorkspaceV2';
+import { FeedbackV2, FinalV2, IntroV2, SetupV2 } from './v2/ScreensV2';
+import './v2/v2.css';
+
+const uxStudy = new URLSearchParams(location.search).get('study') === 'ux';
 
 function stepLabel(step: Step, steps: Step[]) {
   const parts = new Set(steps.flatMap((s) => ('part' in s && s.part ? [s.part] : []))).size;
@@ -14,7 +19,7 @@ function stepLabel(step: Step, steps: Step[]) {
     case 'proficiency':
       return 'Python questions';
     case 'instructions':
-      return 'How it works';
+      return step.part ? `Version ${step.part} · How it works` : 'How it works';
     case 'task':
       if (step.role === 'practice') return 'Practice task';
       if (step.role === 'transfer') return 'Final task';
@@ -24,6 +29,12 @@ function stepLabel(step: Step, steps: Step[]) {
     case 'post_condition':
       return `Part ${step.part} of ${parts} · Questions about this part`;
     case 'final':
+      return 'Final questions';
+    case 'ux_intro':
+      return `Version ${step.part} · How it works`;
+    case 'ux_feedback':
+      return `Version ${step.part} · Questions`;
+    case 'ux_final':
       return 'Final questions';
     case 'debrief':
       return 'Finished';
@@ -56,6 +67,28 @@ export function App() {
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => onSaveState(setSave), []);
+
+  // Follow-up usability study: record every pointer press (control label only, never
+  // typed text) so unnecessary interactions can be counted. pointerdown also fires on
+  // disabled buttons, which is exactly the kind of dead click we want to see.
+  useEffect(() => {
+    if (session?.study !== 'ux') return;
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (!t || !session) return;
+      const el = t.closest('button, a, summary, label, input, select, textarea, [role="tab"], .cm-editor');
+      const st = session.steps[session.stepIndex];
+      const label = el ? (el.classList.contains('cm-editor') ? 'editor' : (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 40)) : '';
+      logEvent({ participantId: session.participantId, stepIndex: session.stepIndex, taskId: 'taskId' in st ? st.taskId : null }, 'ui_press', {
+        ui: st.ui ?? null,
+        control: el ? el.tagName.toLowerCase() : null,
+        label,
+        disabled: Boolean(el && ((el as HTMLButtonElement).disabled || el.closest('fieldset:disabled'))),
+      });
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
+  }, [session?.participantId, session?.stepIndex, session?.study]);
 
   const load = useCallback(async (message?: string) => {
     const stored = storedSession();
@@ -117,6 +150,20 @@ export function App() {
       </Centered>
     );
 
+  if ((!session || !step) && uxStudy) {
+    return (
+      <div className="v2">
+        <V2Header />
+        <SetupV2
+          onStarted={(s) => {
+            if (s.token) storeSession({ participantId: s.participantId, token: s.token });
+            update(s);
+          }}
+        />
+      </div>
+    );
+  }
+
   if (!session || !step) {
     return (
       <Setup
@@ -133,13 +180,96 @@ export function App() {
   const taskPos = session.steps.slice(0, session.stepIndex + 1).filter((s) => s.kind === 'task').length;
   const offline = !online || save.state === 'offline';
 
+  // In the follow-up study only the interface under test changes: V1 instructions, tasks and
+  // per-task questions. Shared steps (quiz, per-version questionnaire, final, debrief) always use one style.
+  const v1Kinds = ['instructions', 'task', 'post_task'];
+  const ui = session.study === 'ux' ? (step.ui === 'v1' && v1Kinds.includes(step.kind) ? 'v1' : 'v2') : 'v1';
+  const taskSteps = session.steps.filter((s) => s.kind === 'task');
+  const taskNumber = session.steps.slice(0, session.stepIndex + 1).filter((s) => s.kind === 'task').length;
+
+  if (ui === 'v2') {
+    let v2;
+    switch (step.kind) {
+      case 'ux_intro':
+        v2 = <IntroV2 pid={pid} onDone={update} />;
+        break;
+      case 'task':
+        v2 = session.task ? (
+          <WorkspaceV2 key={session.task.id} pid={pid} stepIndex={session.stepIndex} step={step} task={session.task} taskNumber={taskNumber} taskTotal={taskSteps.length} onDone={update} />
+        ) : null;
+        break;
+      case 'ux_feedback':
+        v2 = <FeedbackV2 key={step.part} pid={pid} stepIndex={session.stepIndex} part={step.part} onDone={update} />;
+        break;
+      case 'ux_final':
+        v2 = <FinalV2 pid={pid} stepIndex={session.stepIndex} onDone={update} />;
+        break;
+      case 'proficiency':
+        v2 = <Proficiency pid={pid} onDone={update} />;
+        break;
+      case 'debrief':
+        v2 = (
+          <Debrief
+            pid={pid}
+            ux={session.study === 'ux'}
+            onLeave={() => {
+              void flushEvents();
+              storeSession(null);
+              setSession(null);
+            }}
+          />
+        );
+        break;
+      default:
+        v2 = null;
+    }
+    const doneTasks = step.kind === 'task' ? taskNumber - 1 : taskNumber;
+    return (
+      <div className="v2">
+        <a className="skip-link" href="#main">
+          Skip to main content
+        </a>
+        <V2Header
+          progress={
+            session.study === 'ux' && step.kind !== 'debrief'
+              ? { done: doneTasks, current: step.kind === 'task' ? taskNumber : null, total: taskSteps.length, label: stepLabel(step, session.steps) }
+              : undefined
+          }
+          status={{ runner, saved: !offline && save.state === 'saved', offline, pid }}
+        />
+        {session.isDemo && session.demo && (
+          <div className="demo-strip" role="note">
+            Demo mode, not study data · interface order: {(session.demo.uiOrder ?? []).join(' → ')} · proficiency: {session.demo.proficiency ?? '–'}
+          </div>
+        )}
+        {offline && (
+          <div className="v2-flash" style={{ background: '#fbecec', color: '#7d1f1d', borderColor: '#e9b4b2' }} role="status">
+            Can't reach the study server. Your work stays in this browser; tell the researcher if this doesn't clear up.
+            <button onClick={() => void flushEvents()}>Try again</button>
+          </div>
+        )}
+        {flash && (
+          <div className="v2-flash" role="status">
+            <span aria-hidden="true">✓</span> {flash}
+            <button className="v2-ghost" onClick={() => setFlash(null)} aria-label="Dismiss message">
+              ×
+            </button>
+          </div>
+        )}
+        <main id="main" ref={mainRef} tabIndex={-1}>
+          {v2}
+        </main>
+      </div>
+    );
+  }
+
   let screen;
   switch (step.kind) {
     case 'proficiency':
       screen = <Proficiency pid={pid} onDone={update} />;
       break;
     case 'instructions':
-      screen = <Instructions pid={pid} onDone={update} />;
+      screen = <Instructions pid={pid} onDone={update} ux={session.study === 'ux'} />;
       break;
     case 'task':
       screen = session.task ? <Workspace key={session.task.id} pid={pid} stepIndex={session.stepIndex} step={step} task={session.task} onDone={update} /> : null;
@@ -228,6 +358,50 @@ export function App() {
         {screen}
       </main>
     </div>
+  );
+}
+
+function V2Header({
+  progress,
+  status,
+}: {
+  progress?: { done: number; current: number | null; total: number; label: string };
+  status?: { runner: string; saved: boolean; offline: boolean; pid: string };
+}) {
+  return (
+    <header className="v2-header">
+      <span className="v2-logo">
+        <span className="v2-logo-mark" aria-hidden="true">
+          {'</>'}
+        </span>
+        CALIBRA CODE
+      </span>
+      <div className="v2-session">
+        {progress && (
+          <>
+            <span className="v2-session-label">
+              <strong>{progress.current ? `Task ${progress.current} of ${progress.total}` : progress.label}</strong>
+              {progress.current ? ` · ${progress.done} done` : ''}
+            </span>
+            <span className="v2-segments" role="img" aria-label={`${progress.done} of ${progress.total} tasks done`}>
+              {Array.from({ length: progress.total }, (_, i) => (
+                <span key={i} className={i < progress.done ? 'done' : i + 1 === progress.current ? 'now' : ''} />
+              ))}
+            </span>
+          </>
+        )}
+      </div>
+      {status && (
+        <span className="v2-status">
+          <span role="status">
+            <span className={`v2-dot ${status.runner === 'ready' ? '' : status.runner === 'loading' ? 'warn' : 'bad'}`} />
+            {status.runner === 'ready' ? 'Python ready' : status.runner === 'loading' ? 'Python loading…' : 'Python unavailable'}
+          </span>
+          <span aria-live="polite">{status.offline ? 'Offline' : status.saved ? 'Saved' : 'Saving…'}</span>
+          <span>ID {status.pid}</span>
+        </span>
+      )}
+    </header>
   );
 }
 

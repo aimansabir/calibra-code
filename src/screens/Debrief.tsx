@@ -4,7 +4,7 @@ import { ErrorNote } from '../components/Form';
 
 type DebriefData = Awaited<ReturnType<typeof api.debrief>>;
 
-export function Debrief({ pid, onLeave }: { pid: string; onLeave: () => void }) {
+export function Debrief({ pid, onLeave, ux = false }: { pid: string; onLeave: () => void; ux?: boolean }) {
   const [data, setData] = useState<DebriefData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,11 +18,18 @@ export function Debrief({ pid, onLeave }: { pid: string; onLeave: () => void }) 
       <div className="card">
         <p className="lead">All your answers are saved. Thank you for taking part.</p>
         <h2>What this study was about</h2>
-        <p>
-          We are studying how a coding interface can help students decide when to trust AI suggestions and when to question them. In the
-          three parts, the AI suggestions were shown in different ways: sometimes straight away, sometimes with a check before you could
-          decide, and sometimes with more or less support depending on the situation.
-        </p>
+        {ux ? (
+          <p>
+            We are testing whether a redesigned version of the coding tool is easier to use than the original one, while keeping the same
+            support for checking AI suggestions. You used both versions; the order was different for different participants.
+          </p>
+        ) : (
+          <p>
+            We are studying how a coding interface can help students decide when to trust AI suggestions and when to question them. In the
+            three parts, the AI suggestions were shown in different ways: sometimes straight away, sometimes with a check before you could
+            decide, and sometimes with more or less support depending on the situation.
+          </p>
+        )}
         <p>
           <strong>Some AI suggestions were wrong on purpose.</strong> They were written in advance so that every participant saw the same
           suggestions. Accepting a wrong suggestion is very common and doesn't say anything bad about your programming.

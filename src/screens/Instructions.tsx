@@ -1,7 +1,7 @@
 import { api, type SessionView } from '../lib/api';
 import { ErrorNote, useSubmit } from '../components/Form';
 
-export function Instructions({ pid, onDone }: { pid: string; onDone: (s: SessionView) => void }) {
+export function Instructions({ pid, onDone, ux = false }: { pid: string; onDone: (s: SessionView) => void; ux?: boolean }) {
   const { busy, error, run } = useSubmit(async () => onDone(await api.finishInstructions(pid)));
   return (
     <div className="page narrow">
@@ -29,14 +29,24 @@ export function Instructions({ pid, onDone }: { pid: string; onDone: (s: Session
             <strong>Submit.</strong> Your final code is checked against the visible tests and some extra hidden tests.
           </li>
         </ol>
-        <p>
-          <strong>The AI is not always right.</strong> Treat it like a classmate's suggestion: often helpful, sometimes wrong. The tasks
-          come in three parts with a few questions after each part, then one final task without AI.
-        </p>
-        <p>Next is a practice task so you can try everything out. It isn't counted.</p>
+        {ux ? (
+          // Follow-up study: same V1 instructions, with the session description made accurate.
+          <p>
+            <strong>The AI is not always right.</strong> Treat it like a classmate's suggestion: often helpful, sometimes wrong. In this
+            version there are two tasks, with a few questions after each task and after the version.
+          </p>
+        ) : (
+          <>
+            <p>
+              <strong>The AI is not always right.</strong> Treat it like a classmate's suggestion: often helpful, sometimes wrong. The tasks
+              come in three parts with a few questions after each part, then one final task without AI.
+            </p>
+            <p>Next is a practice task so you can try everything out. It isn't counted.</p>
+          </>
+        )}
         <ErrorNote error={error} />
         <button className="primary" onClick={run} disabled={busy}>
-          {busy ? 'Loading…' : 'Start the practice task'}
+          {busy ? 'Loading…' : ux ? 'Start the first task' : 'Start the practice task'}
         </button>
       </div>
     </div>

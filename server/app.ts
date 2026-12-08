@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { Grader } from './grader';
 import { Researcher } from './researcher';
 import { COLLECTIONS, Store, toCsv, type ExportCollection } from './store';
-import { Study, StudyError } from './study';
+import { Study, StudyError, SURVEY_KINDS } from './study';
 import { versions } from './version';
 
 // Spread the nested objects into their own columns so the CSVs open cleanly in R, SPSS or Excel.
@@ -110,8 +110,8 @@ export function createApp(opts: { dataDir: string; researchKey?: string; staticD
   app.post('/api/sessions/:id/tasks/:taskId/submit', session((req, id) => study.submit(id, String(req.params.taskId), req.body ?? {})));
   app.post('/api/sessions/:id/surveys/:kind', session((req, id) => {
     const kind = String(req.params.kind);
-    if (kind !== 'post_task' && kind !== 'post_condition' && kind !== 'final') throw new StudyError(404, 'Unknown survey.');
-    return study.submitSurvey(id, kind, req.body?.responses ?? {});
+    if (!(SURVEY_KINDS as string[]).includes(kind)) throw new StudyError(404, 'Unknown survey.');
+    return study.submitSurvey(id, kind as (typeof SURVEY_KINDS)[number], req.body?.responses ?? {});
   }));
   // Events carry their own step, so they don't need to wait behind a submission.
   app.post('/api/sessions/:id/events', session((req, id) => ({ saved: study.logEvents(id, Array.isArray(req.body) ? req.body : []) }), { serial: false }));

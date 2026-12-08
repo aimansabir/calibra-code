@@ -2,14 +2,19 @@ import { newId, nowIso } from './id';
 
 // Shapes the server sends to the participant's browser. They only ever hold
 // what the current screen needs: no conditions, hidden tests or answer keys.
-export type Step =
+// `ui` is only set in the follow-up usability study (V1 vs V2).
+export type Step = (
   | { kind: 'proficiency' }
-  | { kind: 'instructions' }
+  | { kind: 'instructions'; part?: number }
   | { kind: 'task'; taskId: string; role: 'practice' | 'experimental' | 'transfer'; part: number | null; index: number }
   | { kind: 'post_task'; taskId: string; role: 'experimental' | 'transfer'; part: number | null }
   | { kind: 'post_condition'; part: number }
   | { kind: 'final' }
-  | { kind: 'debrief' };
+  | { kind: 'ux_intro'; part: number }
+  | { kind: 'ux_feedback'; part: number }
+  | { kind: 'ux_final' }
+  | { kind: 'debrief' }
+) & { ui?: 'v1' | 'v2' };
 
 export interface VisibleTest {
   name: string;
@@ -68,10 +73,11 @@ export interface PublicTask {
 export interface SessionView {
   participantId: string;
   isDemo: boolean;
+  study?: 'main' | 'ux';
   steps: Step[];
   stepIndex: number;
   task: PublicTask | null;
-  demo?: { conditionOrder: string[]; orderIndex: number; proficiency: string | null; stepCondition: string | null };
+  demo?: { conditionOrder: string[]; orderIndex: number; proficiency: string | null; stepCondition: string | null; uiOrder?: string[] | null };
   // Only in the registration response.
   token?: string;
 }

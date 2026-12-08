@@ -4,6 +4,8 @@ import { compareDiagnosis, supportFor } from '../src/study/adaptive';
 import { classifyReliance } from '../src/study/reliance';
 import { PROFICIENCY_QUESTIONS, rawTlx, scoreProficiency, susScore, AGENCY_ITEMS, POST_TASK_ITEMS, SUS_ITEMS, TLX_ITEMS } from '../src/study/questionnaires';
 import { getTask, TASKS, visibleTests } from '../src/study/tasks';
+import { UX_FINAL_CHOICES, UX_TARGET_ITEMS } from '../src/study/surveyItems';
+import { EVIDENCE_PROBE_OPTIONS, EVIDENCE_TRUTH, PROGRESS_PROBE_OPTIONS, UX_ORDERS, UX_TASK_SETS, type Ui } from '../src/study/uxPlan';
 import type {
   AdaptiveSignals,
   Condition,
@@ -35,14 +37,19 @@ export class StudyError extends Error {
 const hashToken = (token: string) => createHash('sha256').update(token).digest();
 
 // What the browser is told about each step. Conditions are left out on purpose.
-export type Step =
+// `ui` is only set in the follow-up usability study, where it says which interface renders the step.
+export type Step = (
   | { kind: 'proficiency' }
-  | { kind: 'instructions' }
+  | { kind: 'instructions'; part?: number }
   | { kind: 'task'; taskId: string; role: 'practice' | 'experimental' | 'transfer'; part: number | null; index: number }
   | { kind: 'post_task'; taskId: string; role: 'experimental' | 'transfer'; part: number | null }
   | { kind: 'post_condition'; part: number }
   | { kind: 'final' }
-  | { kind: 'debrief' };
+  | { kind: 'ux_intro'; part: number }
+  | { kind: 'ux_feedback'; part: number }
+  | { kind: 'ux_final' }
+  | { kind: 'debrief' }
+) & { ui?: Ui };
 
 export type InternalStep = Step & { condition: Condition | null; block: number | null; indexInBlock: number };
 
@@ -86,6 +93,26 @@ export function buildSteps(plan: StudyPlan): InternalStep[] {
   steps.push({ kind: 'task', taskId: plan.transfer.taskId, role: 'transfer', part: null, index: 0, ...none });
   steps.push({ kind: 'post_task', taskId: plan.transfer.taskId, role: 'transfer', part: null, ...none });
   steps.push({ kind: 'final', ...none }, { kind: 'debrief', ...none });
+  return steps;
+}
+
+// Follow-up study: shared setup, then each interface with its own onboarding and two
+// tasks under the adaptive condition, then the same short questionnaire per interface.
+// V1 keeps its original per-task questions, because they are part of the V1 workflow.
+export function buildUxSteps(uxOrder: number): InternalStep[] {
+  const none = { condition: null, block: null, indexInBlock: 0 };
+  const steps: InternalStep[] = [{ kind: 'proficiency', ...none }];
+  UX_ORDERS[uxOrder % UX_ORDERS.length].forEach((ui, bi) => {
+    const part = bi + 1;
+    const at = { condition: 'adaptive' as Condition, block: bi };
+    steps.push(ui === 'v1' ? { kind: 'instructions', part, ui, ...at, indexInBlock: 0 } : { kind: 'ux_intro', part, ui, ...at, indexInBlock: 0 });
+    UX_TASK_SETS[bi].taskIds.forEach((taskId, ti) => {
+      steps.push({ kind: 'task', taskId, role: 'experimental', part, index: ti + 1, ui, ...at, indexInBlock: ti });
+      if (ui === 'v1') steps.push({ kind: 'post_task', taskId, role: 'experimental', part, ui, ...at, indexInBlock: ti });
+    });
+    steps.push({ kind: 'ux_feedback', part, ui, ...at, indexInBlock: 0 });
+  });
+  steps.push({ kind: 'ux_final', ...none }, { kind: 'debrief', ...none });
   return steps;
 }
 
@@ -155,7 +182,25 @@ function checkFor(activity: VerificationActivity, task: TaskDef): CheckDef | nul
 
 // The browser already asks for every required answer. This stops a stale tab
 // or a hand-made request from storing a half-filled questionnaire.
-function surveyProblem(kind: 'post_task' | 'post_condition' | 'final', st: InternalStep, r: Record<string, unknown>) {
+type SurveyKind = 'post_task' | 'post_condition' | 'final' | 'ux_feedback' | 'ux_final';
+export const SURVEY_KINDS: SurveyKind[] = ['post_task', 'post_condition', 'final', 'ux_feedback', 'ux_final'];
+
+function surveyProblem(kind: SurveyKind, st: InternalStep, r: Record<string, unknown>) {
+  if (kind === 'ux_feedback') {
+    const ids = [...SUS_ITEMS.map((i) => i.id), ...UX_TARGET_ITEMS.map((i) => i.id)];
+    const missing = [...ids, 'probe_progress', 'probe_evidence'].filter((k) => r[k] == null || r[k] === '').length;
+    if (missing) return `Please answer every question (${missing} left).`;
+    const bad =
+      SUS_ITEMS.some((i) => !(Number(r[i.id]) >= 1 && Number(r[i.id]) <= 5)) ||
+      UX_TARGET_ITEMS.some((i) => !(Number(r[i.id]) >= 1 && Number(r[i.id]) <= 7)) ||
+      !PROGRESS_PROBE_OPTIONS.includes(String(r.probe_progress)) ||
+      !EVIDENCE_PROBE_OPTIONS.includes(String(r.probe_evidence));
+    return bad ? 'Some answers are outside the scale. Please check them and try again.' : null;
+  }
+  if (kind === 'ux_final') {
+    const missing = UX_FINAL_CHOICES.filter((c) => !/^(First|Second) interface$/.test(String(r[c.id] ?? ''))).length;
+    return missing ? `Please answer every question (${missing} left).` : null;
+  }
   const items: { id: string; min: number; max: number }[] = [];
   if (kind === 'post_task') {
     const transfer = 'role' in st && st.role === 'transfer';
@@ -194,7 +239,7 @@ export class Study {
 
   // ---- sessions ----
 
-  register(input: Partial<Participant> & { orderOverride?: number }) {
+  register(input: Partial<Participant> & { orderOverride?: number; study?: string }) {
     const id = String(input.id ?? '').trim();
     if (!/^[A-Za-z0-9_-]{3,32}$/.test(id)) throw new StudyError(400, 'Use 3 to 32 letters, numbers, dashes or underscores for the participant ID.');
     if (!input.consent) throw new StudyError(400, 'Consent is required to take part.');
@@ -202,6 +247,7 @@ export class Study {
     const existing = this.store.read('participants').find((r) => r.id === id);
     if (existing && !(existing.isDemo && isDemo)) throw new StudyError(409, 'This participant ID is already in use. Please use a different one.');
 
+    if (input.study === 'ux') return this.registerUx(id, isDemo, input);
     let orderIndex = Number.isInteger(input.orderOverride) ? ((input.orderOverride! % 6) + 6) % 6 : undefined;
     if (orderIndex == null) {
       // Least used order so far, so dropouts don't unbalance the design. Demo sessions don't count.
@@ -223,9 +269,42 @@ export class Study {
       conditionOrder: plan.conditionOrder,
       ...versions(),
     };
-    const session: Session = { id, participant, steps: buildSteps(plan), stepIndex: 0, current: null };
+    return this.start({ ...participant, pairByCondition: plan.pairByCondition } as Participant, buildSteps(plan));
+  }
+
+  private registerUx(id: string, isDemo: boolean, input: Partial<Participant> & { orderOverride?: number }) {
+    let uxOrder = Number.isInteger(input.orderOverride) ? Math.abs(input.orderOverride!) % UX_ORDERS.length : undefined;
+    if (uxOrder == null) {
+      const counts = UX_ORDERS.map(() => 0);
+      for (const r of this.store.read('participants')) if (!r.isDemo && r.study === 'ux' && typeof r.uxOrder === 'number') counts[r.uxOrder as number]++;
+      uxOrder = counts.indexOf(Math.min(...counts));
+    }
+    const participant = {
+      id,
+      createdAt: new Date().toISOString(),
+      isDemo,
+      study: 'ux',
+      uxOrder,
+      uiOrder: UX_ORDERS[uxOrder],
+      taskSets: UX_TASK_SETS.map((t) => t.name),
+      yearOfStudy: String(input.yearOfStudy ?? ''),
+      experience: String(input.experience ?? ''),
+      pythonConfidence: Number(input.pythonConfidence ?? 0),
+      aiToolUse: String(input.aiToolUse ?? ''),
+      consent: true,
+      // Kept for code that expects these; every block runs the adaptive condition.
+      orderIndex: uxOrder,
+      conditionOrder: ['adaptive', 'adaptive'],
+      ...versions(),
+    } as Participant;
+    return this.start(participant, buildUxSteps(uxOrder));
+  }
+
+  private start(participant: Participant, steps: InternalStep[]) {
+    const id = participant.id;
+    const session: Session = { id, participant, steps, stepIndex: 0, current: null };
     this.sessions.set(id, session);
-    this.store.append('participants', [{ ...participant, pairByCondition: plan.pairByCondition }]);
+    this.store.append('participants', [participant as unknown as Record<string, unknown>]);
     this.persist(session);
     // Only a hash is stored, in a collection that is never exported.
     const token = randomBytes(32).toString('base64url');
@@ -279,7 +358,7 @@ export class Study {
     const session: Session = {
       id,
       participant: p,
-      steps: buildSteps(buildPlan(p.orderIndex, TASKS)),
+      steps: p.study === 'ux' ? buildUxSteps(p.uxOrder ?? p.orderIndex) : buildSteps(buildPlan(p.orderIndex, TASKS)),
       stepIndex: saved?.stepIndex ?? 0,
       current: saved?.current ?? null,
     };
@@ -315,6 +394,7 @@ export class Study {
     const view: Record<string, unknown> = {
       participantId: session.id,
       isDemo: session.participant.isDemo,
+      study: session.participant.study === 'ux' ? 'ux' : 'main',
       steps: session.steps.map(publicStep),
       stepIndex: session.stepIndex,
       task: step.kind === 'task' ? this.taskView(session) : null,
@@ -325,6 +405,7 @@ export class Study {
         orderIndex: session.participant.orderIndex,
         proficiency: session.participant.proficiency ?? null,
         stepCondition: step.condition,
+        uiOrder: session.participant.uiOrder ?? null,
       };
     }
     return view;
@@ -344,7 +425,7 @@ export class Study {
 
   finishInstructions(id: string) {
     const s = this.get(id);
-    this.expect(s, 'instructions');
+    this.expect(s, this.step(s).kind === 'ux_intro' ? 'ux_intro' : 'instructions');
     this.advance(s);
     return this.view(s);
   }
@@ -577,6 +658,7 @@ export class Study {
       testRunsAfterAdvice: num(c.testRunsAfterAdvice),
       evidenceViews: num(c.evidenceViews),
       edits: num(c.edits),
+      ...(s.participant.study === 'ux' ? { study: 'ux', ui: st.ui ?? null } : {}),
       ...versions(),
     };
     this.store.append('attempts', [attempt]);
@@ -587,7 +669,7 @@ export class Study {
 
   // ---- surveys ----
 
-  submitSurvey(id: string, kind: 'post_task' | 'post_condition' | 'final', responses: Record<string, number | string>) {
+  submitSurvey(id: string, kind: SurveyKind, responses: Record<string, number | string>) {
     const s = this.get(id);
     const st = this.expect(s, kind);
     responses = responses && typeof responses === 'object' ? responses : {};
@@ -600,6 +682,21 @@ export class Study {
       const agency = AGENCY_ITEMS.map((i) => Number(responses[i.id])).filter((v) => Number.isFinite(v));
       if (agency.length) scores.agencyMean = Math.round((agency.reduce((a, b) => a + b, 0) / agency.length) * 100) / 100;
       if (Object.values(scores).some((v) => !Number.isFinite(v))) throw new StudyError(400, 'Please answer every question.');
+    }
+    if (kind === 'ux_feedback') {
+      scores.sus = susScore(responses);
+      // Objective probes, scored against what really happened in this block.
+      const remaining = s.steps.slice(s.stepIndex + 1).filter((x) => x.kind === 'task').length;
+      const lastTask = [...s.steps.slice(0, s.stepIndex)].reverse().find((x) => x.kind === 'task') as Extract<InternalStep, { kind: 'task' }> | undefined;
+      const truth = lastTask ? EVIDENCE_TRUTH[lastTask.taskId] : undefined;
+      scores.probeProgressCorrect = Number(String(responses.probe_progress) === String(remaining));
+      scores.probeEvidenceCorrect = Number(truth != null && responses.probe_evidence === truth);
+      responses = { ...responses, probe_progress_truth: remaining, probe_evidence_truth: truth ?? '', probe_evidence_task: lastTask?.taskId ?? '' };
+    }
+    if (kind === 'ux_final') {
+      responses = { ...responses };
+      const order = s.participant.uiOrder ?? [];
+      for (const c of UX_FINAL_CHOICES) responses[`${c.id}_ui`] = String(responses[c.id]).startsWith('First') ? order[0] : order[1];
     }
     if (kind === 'final') {
       // Participants answer in terms of "Part 2"; store which condition that was too.
@@ -618,6 +715,7 @@ export class Study {
         condition: st.condition,
         block: st.block,
         taskId: 'taskId' in st ? st.taskId : null,
+        ...(s.participant.study === 'ux' ? { study: 'ux', ui: st.ui ?? null } : {}),
         responses,
         scores,
         submittedAt: new Date().toISOString(),
@@ -652,6 +750,7 @@ export class Study {
         block: st.block,
         indexInBlock: st.indexInBlock,
         attribution,
+        ...(s.participant.study === 'ux' ? { study: 'ux', ui: st.ui ?? null } : {}),
         receivedAtStepIndex: s.stepIndex,
         payload: e.payload ?? {},
         ...versions(),

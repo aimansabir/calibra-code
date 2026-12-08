@@ -96,6 +96,10 @@ export interface Participant {
   proficiencyAnswers?: Record<string, string>;
   orderIndex?: number;
   conditionOrder?: Condition[];
+  // Follow-up usability study only.
+  study?: 'main' | 'ux';
+  uxOrder?: number;
+  uiOrder?: ('v1' | 'v2')[];
   completedAt?: string;
   studyVersion?: string;
   protocolVersion?: string;
