@@ -71,7 +71,8 @@ if ($Tunnel) {
     Write-Warning 'cloudflared is not installed. Install it with:  winget install --id Cloudflare.cloudflared   then run this script again with -Tunnel.'
   } else {
     $log = Join-Path $env:TEMP 'calibra-ux-tunnel.log'
-    $tunnelProc = Start-Process cloudflared -ArgumentList @('tunnel', '--no-autoupdate', '--url', "http://localhost:$Port") -RedirectStandardError $log -PassThru -WindowStyle Hidden
+    # IPv4 + HTTP/2: on some networks the default QUIC/IPv6 edge connection drops intermittently.
+    $tunnelProc = Start-Process cloudflared -ArgumentList @('tunnel', '--no-autoupdate', '--edge-ip-version', '4', '--protocol', 'http2', '--url', "http://localhost:$Port") -RedirectStandardError $log -PassThru -WindowStyle Hidden
     Write-Host 'Starting a public HTTPS tunnel...'
     for ($i = 0; $i -lt 30; $i++) {
       Start-Sleep -Seconds 1
