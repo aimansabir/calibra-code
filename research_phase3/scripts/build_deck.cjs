@@ -30,8 +30,8 @@ pres.defineSlideMaster({
   title: "TITLE_DARK",
   background: { color: C.text2 },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.0, w: 11.7, h: 1.8, fontSize: 44, bold: true, color: C.background1, valign: "bottom", align: "left" }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 4.0, w: 11.7, h: 2.2, fontSize: 20, color: C.background2, valign: "top", align: "left" }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.4, w: 6.6, h: 2.4, fontSize: 38, bold: true, color: C.background1, valign: "bottom", align: "left" }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 4.0, w: 6.6, h: 2.2, fontSize: 18, color: C.background2, valign: "top", align: "left" }, text: "" } },
   ],
 });
 pres.defineSlideMaster({
@@ -78,6 +78,8 @@ s.addText([
   { text: "Phase 3 results: a within-subjects study with 24 students", options: { breakLine: true } },
   { text: "HCI Final Project · IBA Karachi · 9 December 2026", options: { fontSize: 16 } },
 ], { placeholder: "body" });
+s.addImage({ path: path.join(R, "presentation", "hero_workspace.png"), x: 7.55, y: 1.55, w: 5.3, h: 5.3 / (2160 / 1035), altText: "Screenshot of CALIBRA CODE: strong support withholds the AI patch until the student answers a check", shadow: { type: "outer", blur: 8, offset: 3, angle: 90, color: "000000", opacity: 0.35 } });
+txt(s, "The real study interface: on a risky suggestion, the patch stays hidden until the student checks it.", { x: 7.55, y: 4.25, w: 5.3, h: 0.7, fontSize: 13, italic: true, color: C.background2, margin: 0 });
 s.addNotes("Introduce the team and the one-line idea. CALIBRA CODE is a Python debugging workspace that asks for extra checking of an AI suggestion only when the suggestion looks risky. Today: what we built, how we tested it with 24 students, what held up and what did not, and what the UI evaluation says we should change. (~20 s)");
 
 // ---------- 2 Problem ----------
@@ -86,11 +88,12 @@ bullets(s, [
   "AI coding assistants are often wrong in ways that pass a quick look (Pearce et al. 2022; Perry et al. 2023).",
   "Overreliance means accepting a wrong suggestion; underreliance means rejecting a right one (Parasuraman & Riley 1997; Lee & See 2004).",
   "Forcing a check on every suggestion reduces overreliance but users dislike it and it costs effort (Buçinca et al. 2021).",
-], { x: 0.5, y: 1.5, w: 6.6, h: 4.5 });
+], { x: 0.5, y: 1.5, w: 6.6, h: 3.0 });
+stat(s, 0.5, 4.75, 6.6, "61%", "of wrong AI fixes were accepted or kept, on average, when the patch was simply shown (Direct AI condition, our data, n = 22)", RED);
 card(s, 7.6, 1.6, 5.2, 4.2, C.background2, "research question card");
 txt(s, "Research question", { x: 7.9, y: 1.85, w: 4.6, h: 0.4, fontSize: 14, bold: true, color: PURPLE, margin: 0 });
 txt(s, "Can an adaptive interface ask for verification only when it is needed, and so keep reliance appropriate without the workload of checking everything?", { x: 7.9, y: 2.35, w: 4.6, h: 3.2, fontSize: 22, fontFace: THEME.headFontFace, color: C.text2, margin: 0 });
-s.addNotes("The problem: AI code suggestions are often wrong in subtle ways and people accept them anyway. Prior work shows cognitive forcing (making people check) reduces overreliance, but people dislike it and it adds work. Our question is whether we can get the benefit with less of the cost, by asking for checks only when the suggestion looks risky. (~45 s)");
+s.addNotes("The problem: AI code suggestions are often wrong in subtle ways and people accept them anyway. Prior work shows cognitive forcing (making people check) reduces overreliance, but people dislike it and it adds work. Our question is whether we can get the benefit with less of the cost, by asking for checks only when the suggestion looks risky. Point to the 61% card: in our own Direct AI condition students on average accepted or kept 61% of wrong fixes (per-student mean, n = 22). (~45 s)");
 
 // ---------- 3 System ----------
 s = content("Three interfaces: same tasks, different verification", "Introduction");
@@ -117,13 +120,18 @@ stat(s, 0.5, 1.45, 2.85, "32 → 24", "registered → completed all three parts"
 stat(s, 3.6, 1.45, 2.85, "142", "experimental tasks analysed (2 excluded for technical failure)", PURPLE);
 stat(s, 6.7, 1.45, 2.85, "6", "counterbalanced condition orders (two Latin squares)", PURPLE);
 stat(s, 9.8, 1.45, 3.0, "9 / 8 / 7", "beginner / intermediate / experienced (6-item quiz)", PURPLE);
+const steps = [["Consent", "+ background"], ["Python quiz", "6 items"], ["Practice", "1 task"], ["Part 1", "2 tasks + TLX/SUS"], ["Part 2", "2 tasks + TLX/SUS"], ["Part 3", "2 tasks + TLX/SUS"], ["Transfer", "no AI"], ["Final", "preferences, debrief"]];
+steps.forEach(([h, d], i) => {
+  const x = 0.5 + i * 1.56, part = h.startsWith("Part");
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 3.3, w: 1.4, h: 1.05, rectRadius: 0.1, fill: { color: part ? PURPLE : C.background2 }, line: { color: part ? PURPLE : C.background2 }, objectName: "step " + h });
+  txt(s, [{ text: h, options: { bold: true, breakLine: true } }, { text: d, options: { fontSize: 11 } }], { x: x + 0.05, y: 3.35, w: 1.3, h: 0.95, fontSize: 14, align: "center", valign: "middle", color: part ? C.background1 : C.text1, margin: 0 });
+  if (i < steps.length - 1) s.addShape(pres.shapes.CHEVRON, { x: x + 1.425, y: 3.71, w: 0.11, h: 0.24, fill: { color: SLATE }, line: { color: SLATE }, objectName: "arrow " + i });
+});
 bullets(s, [
-  "6 debugging tasks in 3 difficulty-matched pairs: in every condition one AI suggestion is right and one is wrong.",
-  "Pre-written AI advice with known correctness; no live model, so all students saw identical advice.",
-  "Per task: decision, reliance, hidden-test correctness, time. Per part: Raw NASA-TLX, SUS, agency/trust.",
-  "Friedman + Holm-corrected Wilcoxon, bootstrap 95% CIs, 4 sensitivity analyses; all scripted and reproducible.",
-], { x: 0.5, y: 3.35, w: 12.3, h: 3.4 });
-s.addNotes("Within-subjects design: each student did two tasks in each interface, in one of six counterbalanced orders. Each pair of tasks has one correct and one wrong AI suggestion at matched difficulty, so no condition got easier tasks. 32 registered, 24 completed; incomplete participants are excluded from paired tests as pre-registered, and two tasks with logged technical failures were dropped. Analysis follows the plan written in Phase 1: Friedman, then Wilcoxon with Holm correction, plus bootstrap confidence intervals. (~60 s)");
+  "3 difficulty-matched task pairs: in every part one AI suggestion is right and one is wrong; pre-written advice, so everyone saw the same AI.",
+  "Analysis planned before data collection (Friedman + Holm-corrected Wilcoxon); Phase 3 adds bootstrap 95% CIs and 4 labelled sensitivity analyses. Every number is scripted.",
+], { x: 0.5, y: 4.75, w: 12.3, h: 2.0 });
+s.addNotes("Within-subjects design: each student did two tasks in each interface, in one of six counterbalanced orders. Each pair of tasks has one correct and one wrong AI suggestion at matched difficulty, so no condition got easier tasks. 32 registered, 24 completed; incomplete participants are excluded from paired tests as pre-registered, and two tasks with logged technical failures were dropped. Analysis follows the plan written in Phase 1: Friedman, then Wilcoxon with Holm correction. Bootstrap CIs and the four sensitivity analyses are Phase 3 additions and are labelled as such. Walk the timeline left to right in one breath. (~60 s)");
 
 // ---------- 5 H1/H3 ----------
 pres.addSection({ title: "Results" });
@@ -241,6 +249,7 @@ txt(s, [
   { text: "Next", options: { bold: true, breakLine: true } },
   { text: "Close the check-to-decision gap (R1–R3) and test it with new participants.", options: {} },
 ], { x: 9.0, y: 2.0, w: 3.8, h: 4.2, fontSize: 15, color: C.background2, margin: 0 });
+txt(s, "Code, data analysis, figures and this deck: github.com/aimansabir/calibra-code", { x: 0.8, y: 6.55, w: 11.7, h: 0.45, fontSize: 14, color: C.background2, margin: 0 });
 s.addNotes("To sum up: adaptive verification gave lower workload than verifying everything, and students preferred it, but it did not reduce overreliance and did not improve correctness. Support went to the right places; the problem is that finding a problem did not turn into a better decision. Limitations: small sample, two tasks per condition, and data handling issues we disclose in the report. Next step is to close the check-to-decision gap and test the redesign with new participants. Thank you. (~45 s)");
 
 // ---------- Backup ----------

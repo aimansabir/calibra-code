@@ -10,6 +10,7 @@ Good afternoon. We are presenting CALIBRA CODE, a Python debugging workspace tha
 ### Slide 2: Problem [0:20 → 1:05]
 AI coding assistants are often wrong in ways that pass a quick look. Earlier studies found insecure or incorrect Copilot code, and found that people using an assistant were *more* confident in worse code. The risk is overreliance: accepting a wrong suggestion. The opposite, underreliance, is rejecting a right one.
 One known fix is a cognitive forcing function: make people check before they decide. Buçinca and colleagues showed this reduces overreliance, but people dislike it and it costs effort.
+And we saw it ourselves: when the patch was simply shown, students on average accepted or kept 61% of the wrong fixes.
 So our question: can an interface ask for verification only when it is needed, and keep reliance appropriate without the workload of checking everything?
 
 ### Slide 3: System [1:05 → 2:05]
@@ -22,7 +23,7 @@ The rules are fixed and explainable. It is not a machine-learning model.
 This was a within-subjects experiment. Each student did two debugging tasks in each interface, in one of six counterbalanced orders.
 Each pair of tasks has one correct and one wrong AI suggestion at the same difficulty, so no interface got easier tasks. The advice was pre-written, so everyone saw identical suggestions.
 32 students registered and 24 completed all three parts. As planned in Phase 1, only completers enter the paired tests, and two tasks with logged technical failures were removed, leaving 142 tasks. The sample has 9 beginners, 8 intermediate and 7 experienced students.
-We measured reliance, hidden-test correctness and time per task, and NASA-TLX workload and SUS after each part. The analysis follows our pre-registered plan: Friedman tests, then Holm-corrected Wilcoxon tests, with bootstrap confidence intervals and four sensitivity analyses.
+We measured reliance, hidden-test correctness and time per task, and NASA-TLX workload and SUS after each part. The timeline shows one session: consent, a short Python quiz, a practice task, the three parts, a no-AI transfer task and final preferences. The main tests were planned before data collection: Friedman, then Holm-corrected Wilcoxon. In Phase 3 we added bootstrap confidence intervals and four sensitivity analyses, clearly labelled as additions.
 
 ### Slide 5: H1 and H3 [3:05 → 4:00]
 The main behavioural result is a null result. Overreliance on wrong suggestions was 61% in Direct, 50% in Always Verify and 65% in CALIBRA CODE, with no significant difference (p = .55). So **H1 is not supported**: CALIBRA did not reduce overreliance compared with Direct AI.

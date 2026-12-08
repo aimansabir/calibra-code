@@ -5,9 +5,9 @@ The same notes are embedded in the .pptx (Presenter View). This file adds a **"d
 | # | Slide | Key point | Must-say number | Do NOT say |
 |---|---|---|---|---|
 | 1 | Title | One-line idea | – | "a system that prevents overreliance" |
-| 2 | Problem | Overreliance; forcing functions cost effort | – | that we replicated Pearce/Perry |
+| 2 | Problem | Overreliance; forcing functions cost effort | 61% (Direct, per-student mean) | that we replicated Pearce/Perry; "61% of all fixes" |
 | 3 | System | Fixed, explainable rules; strong support withholds the patch | strong if visible test fails or score ≥ 4 | "AI decides" / "machine learning" |
-| 4 | Method | Within-subjects, counterbalanced, matched pairs | 32 → 24; 142 tasks; 6 orders | "representative sample" |
+| 4 | Method | Within-subjects, counterbalanced, matched pairs | 32 → 24; 142 tasks; 6 orders | "representative sample"; "pre-registered bootstrap/sensitivity" |
 | 5 | H1/H3 | Null result | 61 / 50 / 65 %, p = .55 | "CALIBRA reduced overreliance" |
 | 6 | H2 | Workload reduction vs Always Verify | −7.7 [−12.0, −3.8], Holm p = .003 | "CALIBRA is faster" / "lower than Direct" |
 | 7 | Preferences | Preferred overall, Direct least effort | 13/24, χ² p = .021 | "SUS significantly higher" |
