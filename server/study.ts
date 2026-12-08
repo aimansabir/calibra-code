@@ -4,8 +4,8 @@ import { compareDiagnosis, supportFor } from '../src/study/adaptive';
 import { classifyReliance } from '../src/study/reliance';
 import { PROFICIENCY_QUESTIONS, rawTlx, scoreProficiency, susScore, AGENCY_ITEMS, POST_TASK_ITEMS, SUS_ITEMS, TLX_ITEMS } from '../src/study/questionnaires';
 import { getTask, TASKS, visibleTests } from '../src/study/tasks';
-import { UX_FINAL_CHOICES, UX_TARGET_ITEMS } from '../src/study/surveyItems';
-import { EVIDENCE_PROBE_OPTIONS, EVIDENCE_TRUTH, PROGRESS_PROBE_OPTIONS, UX_ORDERS, UX_TASK_SETS, type Ui } from '../src/study/uxPlan';
+import { UX_FINAL_CHOICES, UX_PREFERENCE_OPTIONS, UX_TARGET_ITEMS } from '../src/study/surveyItems';
+import { EVIDENCE_PROBE_OPTIONS, EVIDENCE_TRUTH, PROGRESS_PROBE_OPTIONS, TEST_OWNERSHIP_OPTIONS, TEST_OWNERSHIP_TRUTH, UX_ORDERS, UX_TASK_SETS, type Ui } from '../src/study/uxPlan';
 import type {
   AdaptiveSignals,
   Condition,
@@ -72,6 +72,23 @@ interface Session {
   steps: InternalStep[];
   stepIndex: number;
   current: CurrentTask | null;
+  stepStartedAt?: string;
+}
+
+const VALID_DECISIONS = new Set<Decision>(['accept', 'edit', 'reject']);
+
+function parseIsoMs(v: unknown): number | null {
+  if (typeof v !== 'string' || !v) return null;
+  const ms = Date.parse(v);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function validatedDurationMs(startMs: number | null, endMs: number | null, maxMs?: number | null): number | null {
+  if (startMs == null || endMs == null) return null;
+  const diff = endMs - startMs;
+  if (!Number.isFinite(diff) || diff < 0) return null;
+  if (maxMs != null && diff > maxMs) return null;
+  return diff;
 }
 
 export function buildSteps(plan: StudyPlan): InternalStep[] {
@@ -188,17 +205,19 @@ export const SURVEY_KINDS: SurveyKind[] = ['post_task', 'post_condition', 'final
 function surveyProblem(kind: SurveyKind, st: InternalStep, r: Record<string, unknown>) {
   if (kind === 'ux_feedback') {
     const ids = [...SUS_ITEMS.map((i) => i.id), ...UX_TARGET_ITEMS.map((i) => i.id)];
-    const missing = [...ids, 'probe_progress', 'probe_evidence'].filter((k) => r[k] == null || r[k] === '').length;
+    const missing = [...ids, 'probe_progress', 'probe_evidence', 'probe_test_ownership'].filter((k) => r[k] == null || r[k] === '').length;
     if (missing) return `Please answer every question (${missing} left).`;
     const bad =
       SUS_ITEMS.some((i) => !(Number(r[i.id]) >= 1 && Number(r[i.id]) <= 5)) ||
       UX_TARGET_ITEMS.some((i) => !(Number(r[i.id]) >= 1 && Number(r[i.id]) <= 7)) ||
       !PROGRESS_PROBE_OPTIONS.includes(String(r.probe_progress)) ||
-      !EVIDENCE_PROBE_OPTIONS.includes(String(r.probe_evidence));
+      !EVIDENCE_PROBE_OPTIONS.includes(String(r.probe_evidence)) ||
+      !TEST_OWNERSHIP_OPTIONS.includes(String(r.probe_test_ownership));
     return bad ? 'Some answers are outside the scale. Please check them and try again.' : null;
   }
   if (kind === 'ux_final') {
-    const missing = UX_FINAL_CHOICES.filter((c) => !/^(First|Second) interface$/.test(String(r[c.id] ?? ''))).length;
+    const allowed = new Set<string>(UX_PREFERENCE_OPTIONS);
+    const missing = UX_FINAL_CHOICES.filter((c) => !allowed.has(String(r[c.id] ?? ''))).length;
     return missing ? `Please answer every question (${missing} left).` : null;
   }
   const items: { id: string; min: number; max: number }[] = [];
@@ -287,6 +306,7 @@ export class Study {
       uxOrder,
       uiOrder: UX_ORDERS[uxOrder],
       taskSets: UX_TASK_SETS.map((t) => t.name),
+      priorCalibraUse: String(input.priorCalibraUse ?? ''),
       yearOfStudy: String(input.yearOfStudy ?? ''),
       experience: String(input.experience ?? ''),
       pythonConfidence: Number(input.pythonConfidence ?? 0),
@@ -302,10 +322,11 @@ export class Study {
 
   private start(participant: Participant, steps: InternalStep[]) {
     const id = participant.id;
-    const session: Session = { id, participant, steps, stepIndex: 0, current: null };
+    const session: Session = { id, participant, steps, stepIndex: 0, current: null, stepStartedAt: participant.createdAt };
     this.sessions.set(id, session);
     this.store.append('participants', [participant as unknown as Record<string, unknown>]);
     this.persist(session);
+    this.logStepStart(session);
     // Only a hash is stored, in a collection that is never exported.
     const token = randomBytes(32).toString('base64url');
     const tokenHash = hashToken(token);
@@ -345,7 +366,7 @@ export class Study {
   }
 
   private persist(s: Session) {
-    this.store.append('sessions', [{ id: s.id, participantId: s.id, isDemo: s.participant.isDemo, stepIndex: s.stepIndex, current: s.current, ...versions() }]);
+    this.store.append('sessions', [{ id: s.id, participantId: s.id, isDemo: s.participant.isDemo, stepIndex: s.stepIndex, current: s.current, stepStartedAt: s.stepStartedAt ?? null, ...versions() }]);
   }
 
   // After a server restart, rebuild the session from what was saved.
@@ -354,13 +375,16 @@ export class Study {
     if (cached) return cached;
     const p = this.store.read('participants').find((r) => r.id === id) as unknown as Participant | undefined;
     if (!p || typeof p.orderIndex !== 'number') throw new StudyError(404, 'No study session with this ID.');
-    const saved = this.store.read('sessions').find((r) => r.id === id) as { stepIndex?: number; current?: CurrentTask | null } | undefined;
+    const saved = this.store.read('sessions').find((r) => r.id === id) as { stepIndex?: number; current?: CurrentTask | null; stepStartedAt?: string | null } | undefined;
     const session: Session = {
       id,
       participant: p,
       steps: p.study === 'ux' ? buildUxSteps(p.uxOrder ?? p.orderIndex) : buildSteps(buildPlan(p.orderIndex, TASKS)),
       stepIndex: saved?.stepIndex ?? 0,
       current: saved?.current ?? null,
+      // Sessions saved before step times were recorded have none; survey timing then
+      // falls back to the browser's own start time instead of the registration time.
+      stepStartedAt: saved?.stepStartedAt ?? (saved ? undefined : p.createdAt),
     };
     this.sessions.set(id, session);
     return session;
@@ -381,11 +405,45 @@ export class Study {
   private advance(s: Session) {
     s.stepIndex = Math.min(s.stepIndex + 1, s.steps.length - 1);
     s.current = null;
+    const now = new Date().toISOString();
+    s.stepStartedAt = now;
     if (this.step(s).kind === 'debrief' && !s.participant.completedAt) {
-      s.participant.completedAt = new Date().toISOString();
+      s.participant.completedAt = now;
       this.store.append('participants', [{ id: s.id, completedAt: s.participant.completedAt }]);
     }
     this.persist(s);
+    this.logStepStart(s);
+  }
+
+  // Follow-up study only: a server-clock record of when each step began. Session rows are
+  // collapsed to the latest copy in exports, so these events are what lets the analysis
+  // measure whole-workflow time per interface with the same boundaries for V1 and V2.
+  private logStepStart(s: Session) {
+    if (s.participant.study !== 'ux') return;
+    const st = this.step(s);
+    this.store.append('events', [
+      {
+        id: newId('evt_'),
+        participantId: s.id,
+        isDemo: s.participant.isDemo,
+        type: 'step_start',
+        source: 'server',
+        at: s.stepStartedAt ?? new Date().toISOString(),
+        stepIndex: s.stepIndex,
+        stepKind: st.kind,
+        taskId: 'taskId' in st ? st.taskId : null,
+        role: 'role' in st ? st.role : null,
+        condition: st.condition,
+        block: st.block,
+        indexInBlock: st.indexInBlock,
+        attribution: 'server',
+        study: 'ux',
+        ui: st.ui ?? null,
+        receivedAtStepIndex: s.stepIndex,
+        payload: {},
+        ...versions(),
+      },
+    ]);
   }
 
   view(s: Session | string) {
@@ -478,8 +536,12 @@ export class Study {
     return r;
   }
 
-  private lastAiAttempt(id: string) {
-    const rows = this.store.read('attempts').filter((a) => a.participantId === id && a.decision) as unknown as TaskAttempt[];
+  private lastAiAttempt(id: string, st: Extract<InternalStep, { kind: 'task' }>) {
+    // In the follow-up study, reset behavioral carryover at the V1/V2 interface boundary
+    // so performance or uncritical acceptance in the first version does not alter support in the second.
+    const rows = this.store
+      .read('attempts')
+      .filter((a) => a.participantId === id && a.decision && (st.ui == null || a.ui === st.ui)) as unknown as TaskAttempt[];
     return rows.sort((a, b) => a.submittedAt.localeCompare(b.submittedAt)).at(-1);
   }
 
@@ -493,7 +555,7 @@ export class Study {
       const text = String(body.diagnosisText ?? '').trim();
       if (text.length < 10) throw new StudyError(400, 'Write a short diagnosis (at least 10 characters) before asking for the AI suggestion.');
       const line = body.suspectedLine == null ? null : Number(body.suspectedLine);
-      const last = this.lastAiAttempt(id);
+      const last = this.lastAiAttempt(id, st);
       const patchResults = await this.patchTests(task);
       const passed = patchResults.filter((r) => r.passed).length;
       const { disagreement, uncertain } = compareDiagnosis(line, task.advice.targetLines);
@@ -595,6 +657,7 @@ export class Study {
       decisionHistory?: { decision: Decision; at: string }[];
       counters?: Partial<Record<'codeRuns' | 'testRuns' | 'testRunsAfterAdvice' | 'evidenceViews' | 'edits', number>>;
       adviceShownAt?: string | null;
+      clientNow?: string;
     },
   ) {
     const s = this.get(id);
@@ -613,9 +676,33 @@ export class Study {
     const hid = results.filter((r) => r.hidden);
     const finalCorrect = results.every((r) => r.passed);
     const now = new Date().toISOString();
+    const nowMs = Date.parse(now);
+    const startedMs = parseIsoMs(cur.startedAt);
+    const rawCompletionMs = startedMs != null ? nowMs - startedMs : 0;
+    const completionMs = Number.isFinite(rawCompletionMs) && rawCompletionMs >= 0 ? rawCompletionMs : 0;
+    const clientNowMs = parseIsoMs(body.clientNow);
+    const clockOffsetMs = clientNowMs != null ? nowMs - clientNowMs : 0;
+
     const c = body.counters ?? {};
     const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
-    const history = Array.isArray(body.decisionHistory) ? body.decisionHistory : [];
+    const rawHistory = Array.isArray(body.decisionHistory) ? body.decisionHistory : [];
+    const validHistory = rawHistory
+      .filter((h): h is { decision: Decision; at: string } => Boolean(h && VALID_DECISIONS.has(h.decision) && parseIsoMs(h.at) != null))
+      .map((h) => ({ decision: h.decision, at: h.at, ms: (parseIsoMs(h.at) as number) + clockOffsetMs }))
+      .sort((a, b) => a.ms - b.ms);
+
+    const firstValid = validHistory[0] ?? null;
+    const lastValid = validHistory.at(-1) ?? null;
+    const clampServerIso = (ms: number | null) => {
+      if (ms == null || startedMs == null) return null;
+      const clamped = Math.min(Math.max(ms, startedMs), nowMs);
+      return new Date(clamped).toISOString();
+    };
+    const firstDecisionAt = hasAi && firstValid ? clampServerIso(firstValid.ms) : null;
+    const finalDecisionAt = hasAi && lastValid ? clampServerIso(lastValid.ms) : null;
+    const firstDecisionMs = validatedDurationMs(startedMs, parseIsoMs(firstDecisionAt), completionMs);
+    const finalDecisionMs = validatedDurationMs(startedMs, parseIsoMs(finalDecisionAt), completionMs);
+    const history = rawHistory;
 
     const attempt: TaskAttempt = {
       id: newId('att_'),
@@ -635,8 +722,12 @@ export class Study {
       verificationStartedAt: cur.support && cur.support.activity !== 'none' ? cur.diagnosisAt : null,
       verificationDoneAt: cur.verificationDoneAt,
       decisionAt: history.at(-1)?.at ?? null,
+      firstDecisionAt,
+      finalDecisionAt,
+      firstDecisionMs,
+      finalDecisionMs,
       submittedAt: now,
-      completionMs: Date.parse(now) - Date.parse(cur.startedAt),
+      completionMs,
       diagnosisText: cur.diagnosisText,
       suspectedLine: cur.suspectedLine,
       signals: cur.signals,
@@ -669,7 +760,7 @@ export class Study {
 
   // ---- surveys ----
 
-  submitSurvey(id: string, kind: SurveyKind, responses: Record<string, number | string>) {
+  submitSurvey(id: string, kind: SurveyKind, responses: Record<string, number | string>, meta: { startedAt?: string; clientNow?: string } = {}) {
     const s = this.get(id);
     const st = this.expect(s, kind);
     responses = responses && typeof responses === 'object' ? responses : {};
@@ -691,12 +782,22 @@ export class Study {
       const truth = lastTask ? EVIDENCE_TRUTH[lastTask.taskId] : undefined;
       scores.probeProgressCorrect = Number(String(responses.probe_progress) === String(remaining));
       scores.probeEvidenceCorrect = Number(truth != null && responses.probe_evidence === truth);
-      responses = { ...responses, probe_progress_truth: remaining, probe_evidence_truth: truth ?? '', probe_evidence_task: lastTask?.taskId ?? '' };
+      scores.probeTestOwnershipCorrect = Number(responses.probe_test_ownership === TEST_OWNERSHIP_TRUTH);
+      responses = {
+        ...responses,
+        probe_progress_truth: remaining,
+        probe_evidence_truth: truth ?? '',
+        probe_evidence_task: lastTask?.taskId ?? '',
+        probe_test_ownership_truth: TEST_OWNERSHIP_TRUTH,
+      };
     }
     if (kind === 'ux_final') {
       responses = { ...responses };
       const order = s.participant.uiOrder ?? [];
-      for (const c of UX_FINAL_CHOICES) responses[`${c.id}_ui`] = String(responses[c.id]).startsWith('First') ? order[0] : order[1];
+      for (const c of UX_FINAL_CHOICES) {
+        const val = String(responses[c.id] ?? '');
+        responses[`${c.id}_ui`] = val.startsWith('First') ? order[0] : val.startsWith('Second') ? order[1] : 'neutral';
+      }
     }
     if (kind === 'final') {
       // Participants answer in terms of "Part 2"; store which condition that was too.
@@ -706,6 +807,16 @@ export class Study {
         if (k.startsWith('prefer_') && m) responses[`${k}_condition`] = s.participant.conditionOrder?.[Number(m[1]) - 1] ?? '';
       }
     }
+    const submittedAt = new Date().toISOString();
+    const submittedMs = Date.parse(submittedAt);
+    const serverStartMs = parseIsoMs(s.stepStartedAt);
+    const clientNowMs = parseIsoMs(meta.clientNow);
+    const clientStartMs = parseIsoMs(meta.startedAt);
+    const offsetMs = clientNowMs != null ? submittedMs - clientNowMs : 0;
+    const adjustedClientStartMs = clientStartMs != null ? clientStartMs + offsetMs : null;
+    const startMs = serverStartMs ?? adjustedClientStartMs;
+    const startedAt = startMs != null && startMs <= submittedMs ? new Date(startMs).toISOString() : null;
+    const completionMs = validatedDurationMs(parseIsoMs(startedAt), submittedMs);
     this.store.append('surveys', [
       {
         id: newId('srv_'),
@@ -718,7 +829,9 @@ export class Study {
         ...(s.participant.study === 'ux' ? { study: 'ux', ui: st.ui ?? null } : {}),
         responses,
         scores,
-        submittedAt: new Date().toISOString(),
+        startedAt,
+        submittedAt,
+        completionMs,
         ...versions(),
       },
     ]);

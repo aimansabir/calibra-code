@@ -757,8 +757,3 @@ main h1:focus-visible {
 .exports li span {
   min-width: 10rem;
 }
-
-/* ---- Phase 3 refinements (unvalidated redesign, not used in the study) ---- */
-.evidence-summary { font-weight: 400; color: var(--muted); }
-.decision-note { margin: 0 0 10px; padding: 8px 10px; border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--ink); font-size: 0.9rem; }
-.why-check { margin-top: -4px; }

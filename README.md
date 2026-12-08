@@ -70,3 +70,16 @@ docs/           experimental plan
 **Running code.** Participants' Run code and Run tests use Pyodide in a Web Worker. A timer outside the worker kills it after 5 seconds and starts a fresh one, so a loop that never ends can't freeze the page. Final grading (visible + hidden tests) happens on the server in a separate Node process started with `--permission`: it can only read the Pyodide files and the harness, can't spawn processes or workers, gets an empty `jsglobals`, and is killed and restarted after 8 seconds.
 
 **Adding a task.** Add a folder to `tasks/` with the same files as the others. `npm test` checks that the solution passes every test, the patch behaves as its `patchVisible` and `correctness` say, and the prediction answers are right.
+
+## Follow-up usability study (V1 vs V2)
+
+A separate, small formative study compares the original participant-tested interface (V1, unchanged from `main`) with the CALIBRA CODE V2 redesign. It runs on its own server and data folder and never touches the original study's data or results.
+
+- Run it: [docs/followup/running_the_study.md](docs/followup/running_the_study.md) (`scripts\ux-start.ps1`, port 3100, `STUDY_MODE=ux`, data in `ux-data/`)
+- Protocol and measurement definitions: [docs/followup/protocol.md](docs/followup/protocol.md)
+- Moderator script, observer sheet, interview guide, recruitment message: [docs/followup/moderation_kit.md](docs/followup/moderation_kit.md)
+- Design rationale, traceability matrix, heuristics, walkthrough, accessibility: [docs/followup/hci_design_rationale.md](docs/followup/hci_design_rationale.md)
+- Analysis: `python analysis/ux_followup.py ux-data ux-results [observer.csv]`; slides: `python analysis/build_followup_slides.py ux-results docs/followup/screenshots out.pptx`
+- Tests: `e2e/ux.spec.ts` (both interface orders end to end), `tests/uxPlan.test.ts`; screenshots and axe scans: `CAPTURE=1 npx playwright test e2e/capture.spec.ts`
+
+Follow-up responses, exports, backups, observer sheets and results are gitignored and must never be committed.

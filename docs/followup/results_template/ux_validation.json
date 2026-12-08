@@ -1,0 +1,18 @@
+{
+  "source": "data_dir",
+  "raw_problems": [],
+  "resent_rows_collapsed": {
+    "participants": 0,
+    "attempts": 0,
+    "surveys": 0,
+    "events": 0
+  },
+  "logical_duplicates": [],
+  "missing_records": [],
+  "allocation_problems": [],
+  "range_problems": [],
+  "timing_problems": [],
+  "attribution_problems": [],
+  "sus_mismatches": [],
+  "notes": []
+}

@@ -1,12 +1,12 @@
 // V2 screens for the follow-up usability study: welcome/setup (shared by both
 // orders), the short V2 onboarding, the per-interface questionnaire (identical
 // after V1 and V2), the final comparison, and the V2 completion debrief.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, type SessionView } from '../lib/api';
-import { suggestParticipantId } from '../lib/id';
+import { nowIso, suggestParticipantId } from '../lib/id';
 import { ErrorNote, useSubmit } from '../components/Form';
-import { SUS_ITEMS, UX_FINAL_CHOICES, UX_TARGET_ITEMS } from '../study/surveyItems';
-import { EVIDENCE_PROBE_OPTIONS, PROGRESS_PROBE_OPTIONS } from '../study/uxPlan';
+import { SUS_ITEMS, UX_FINAL_CHOICES, UX_PREFERENCE_OPTIONS, UX_TARGET_ITEMS } from '../study/surveyItems';
+import { EVIDENCE_PROBE_OPTIONS, PRIOR_CALIBRA_OPTIONS, PROGRESS_PROBE_OPTIONS, TEST_OWNERSHIP_OPTIONS } from '../study/uxPlan';
 
 export function OnboardingStepper({ step }: { step: 1 | 2 | 3 }) {
   const items = [
@@ -32,21 +32,43 @@ export function OnboardingStepper({ step }: { step: 1 | 2 | 3 }) {
   );
 }
 
-export function Pills(props: { name: string; legend: ReactNode; options: string[]; value?: string; onChange: (v: string) => void; low?: string; high?: string; column?: boolean }) {
+export function Pills(props: { name: string; legend: ReactNode; options: string[]; value?: string; onChange: (v: string) => void; low?: string; high?: string; column?: boolean; compact?: boolean }) {
+  // compact: statement and scale on one row; the anchors are shown once per section
+  // (ScaleHeader) and are kept in the legend for screen readers.
   return (
-    <fieldset className="v2-q">
-      <legend>{props.legend}</legend>
+    <fieldset className={`v2-q ${props.compact ? 'row' : ''}`}>
+      <legend>
+        {props.legend}
+        {props.compact && props.low && (
+          <span className="sr-only">
+            {' '}
+            ({props.options[0]} = {props.low.toLowerCase()}, {props.options.at(-1)} = {props.high?.toLowerCase()})
+          </span>
+        )}
+      </legend>
       <div className="v2-scale" style={props.column ? { flexDirection: 'column', alignItems: 'stretch' } : undefined}>
-        {props.low && <span className="anchor">{props.low}</span>}
+        {props.low && !props.compact && <span className="anchor">{props.low}</span>}
         {props.options.map((o) => (
           <label key={o} className="v2-pill">
             <input type="radio" name={props.name} value={o} checked={props.value === o} onChange={() => props.onChange(o)} />
             <span style={props.column ? { justifyContent: 'start', borderRadius: 8 } : undefined}>{o}</span>
           </label>
         ))}
-        {props.high && <span className="anchor">{props.high}</span>}
+        {props.high && !props.compact && <span className="anchor">{props.high}</span>}
       </div>
     </fieldset>
+  );
+}
+
+function ScaleHeader({ title, points, low, high }: { title: string; points: number; low: string; high: string }) {
+  return (
+    <div className="v2-scale-head">
+      <h2 className="v2-section-title">{title}</h2>
+      <span className="v2-scale-anchors" aria-hidden="true" style={{ width: points * 42 }}>
+        <span>← {low}</span>
+        <span>{high} →</span>
+      </span>
+    </div>
   );
 }
 
@@ -68,11 +90,31 @@ export function SetupV2({ onStarted }: { onStarted: (s: SessionView) => void }) 
   const [experience, setExperience] = useState('');
   const [confidence, setConfidence] = useState<string>();
   const [aiUse, setAiUse] = useState('');
+  const [priorCalibraUse, setPriorCalibraUse] = useState('');
   const [consent, setConsent] = useState(false);
-  const missing = [!id.trim() && 'ID', !year && 'year of study', !experience && 'experience', !confidence && 'Python confidence', !aiUse && 'AI tool use', !consent && 'consent'].filter(Boolean);
+  const missing = [
+    !id.trim() && 'ID',
+    !year && 'year of study',
+    !experience && 'experience',
+    !confidence && 'Python confidence',
+    !aiUse && 'AI tool use',
+    !priorCalibraUse && 'prior Calibra Code use',
+    !consent && 'consent',
+  ].filter(Boolean);
   const { busy, error, run, setError } = useSubmit(async () =>
     onStarted(
-      await api.register({ id: id.trim(), isDemo, orderOverride, study: 'ux', yearOfStudy: year, experience, pythonConfidence: Number(confidence), aiToolUse: aiUse, consent }),
+      await api.register({
+        id: id.trim(),
+        isDemo,
+        orderOverride,
+        study: 'ux',
+        yearOfStudy: year,
+        experience,
+        pythonConfidence: Number(confidence),
+        aiToolUse: aiUse,
+        priorCalibraUse,
+        consent,
+      }),
     ),
   );
   return (
@@ -128,16 +170,16 @@ export function SetupV2({ onStarted }: { onStarted: (s: SessionView) => void }) 
             }}
           >
             <div className="v2-form-grid">
-              <label className="v2-field">
-                <span>Anonymous ID</span>
+              <div className="v2-field">
+                <label htmlFor="v2-pid">Anonymous participant ID</label>
                 <span className="v2-id-row">
-                  <input type="text" value={id} onChange={(e) => setId(e.target.value)} maxLength={32} autoComplete="off" spellCheck={false} />
-                  <button type="button" onClick={() => setId(suggestParticipantId())}>
+                  <input id="v2-pid" type="text" value={id} onChange={(e) => setId(e.target.value)} maxLength={32} autoComplete="off" spellCheck={false} aria-describedby="v2-pid-help" />
+                  <button type="button" onClick={() => setId(suggestParticipantId())} aria-label="Generate a new anonymous ID">
                     New
                   </button>
                 </span>
-                <small>Use the ID the researcher gave you. Not your name.</small>
-              </label>
+                <small id="v2-pid-help">Keep this ID, or use the one the researcher gave you. Never your name or student number.</small>
+              </div>
               <label className="v2-field">
                 <span>Year of study</span>
                 <select value={year} onChange={(e) => setYear(e.target.value)}>
@@ -167,6 +209,7 @@ export function SetupV2({ onStarted }: { onStarted: (s: SessionView) => void }) 
               </label>
             </div>
             <Pills name="confidence" legend="How confident are you writing Python?" options={['1', '2', '3', '4', '5']} low="Not at all" high="Very" value={confidence} onChange={setConfidence} />
+            <Pills name="priorCalibraUse" legend="Have you used CALIBRA CODE before today?" options={[...PRIOR_CALIBRA_OPTIONS]} value={priorCalibraUse} onChange={setPriorCalibraUse} />
             <label className="v2-consent">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               <span>
@@ -249,9 +292,10 @@ function useAnswers(pid: string, stepIndex: number) {
 }
 
 function SurveyShell(props: { pid: string; stepIndex: number; kind: string; kicker?: string; title: string; intro: string; required: string[]; answers: Answers; onDone: (s: SessionView) => void; children: ReactNode }) {
+  const startedAt = useRef(nowIso());
   const { busy, error, run, setError } = useSubmit(async () => {
     const numeric = Object.fromEntries(Object.entries(props.answers).map(([k, v]) => [k, /^\d+$/.test(v) && !k.startsWith('probe_') ? Number(v) : v]));
-    const next = await api.survey(props.pid, props.kind, numeric);
+    const next = await api.survey(props.pid, props.kind, numeric, { startedAt: startedAt.current });
     try {
       localStorage.removeItem(key(props.pid, props.stepIndex));
     } catch {
@@ -295,7 +339,7 @@ function SurveyShell(props: { pid: string; stepIndex: number; kind: string; kick
 
 export function FeedbackV2({ pid, stepIndex, part, onDone }: { pid: string; stepIndex: number; part: number; onDone: (s: SessionView) => void }) {
   const { a, set } = useAnswers(pid, stepIndex);
-  const required = ['probe_progress', 'probe_evidence', ...UX_TARGET_ITEMS.map((i) => i.id), ...SUS_ITEMS.map((i) => i.id)];
+  const required = ['probe_progress', 'probe_evidence', 'probe_test_ownership', ...UX_TARGET_ITEMS.map((i) => i.id), ...SUS_ITEMS.map((i) => i.id)];
   const which = part === 1 ? 'first' : 'second';
   return (
     <SurveyShell
@@ -304,21 +348,22 @@ export function FeedbackV2({ pid, stepIndex, part, onDone }: { pid: string; step
       kind="ux_feedback"
       kicker={`Feedback · Version ${part} of 2`}
       title={`About the ${which} version`}
-      intro={`Think only about the ${which} version of the tool, the one you just used. Answer from memory, without going back.`}
+      intro={`Think only about the ${which} version of the tool, the one you just used.`}
       required={required}
       answers={a}
       onDone={onDone}
     >
-      <h2 className="v2-section-title" style={{ marginTop: 0 }}>Two quick questions from memory</h2>
-      <Pills name="probe_progress" legend="How many coding tasks do you have left in this session after this questionnaire?" options={PROGRESS_PROBE_OPTIONS} value={a.probe_progress} onChange={set('probe_progress')} />
-      <Pills name="probe_evidence" legend="In the last task you did, what did the evidence show about the AI's suggested fix?" options={EVIDENCE_PROBE_OPTIONS} value={a.probe_evidence} onChange={set('probe_evidence')} column />
-      <h2 className="v2-section-title">Your experience with this version</h2>
+      <h2 className="v2-section-title" style={{ marginTop: 0 }}>Three quick checks on what you saw</h2>
+      <Pills name="probe_progress" legend="Based on the progress display in this session, how many coding tasks remain after this questionnaire?" options={PROGRESS_PROBE_OPTIONS} value={a.probe_progress} onChange={set('probe_progress')} />
+      <Pills name="probe_evidence" legend="In the last task you did, what did the visible evidence show about the AI's suggested fix?" options={EVIDENCE_PROBE_OPTIONS} value={a.probe_evidence} onChange={set('probe_evidence')} column />
+      <Pills name="probe_test_ownership" legend="In this version, which code did each set of visible test results check?" options={TEST_OWNERSHIP_OPTIONS} value={a.probe_test_ownership} onChange={set('probe_test_ownership')} column />
+      <ScaleHeader title="Your experience with this version" points={7} low="Strongly disagree" high="Strongly agree" />
       {UX_TARGET_ITEMS.map((i) => (
-        <Pills key={i.id} name={i.id} legend={i.text} options={['1', '2', '3', '4', '5', '6', '7']} low="Strongly disagree" high="Strongly agree" value={a[i.id]} onChange={set(i.id)} />
+        <Pills key={i.id} compact name={i.id} legend={i.text} options={['1', '2', '3', '4', '5', '6', '7']} low="Strongly disagree" high="Strongly agree" value={a[i.id]} onChange={set(i.id)} />
       ))}
-      <h2 className="v2-section-title">Standard usability questions (SUS)</h2>
+      <ScaleHeader title="Standard usability questions (SUS)" points={5} low="Strongly disagree" high="Strongly agree" />
       {SUS_ITEMS.map((i, n) => (
-        <Pills key={i.id} name={i.id} legend={`${n + 1}. ${i.text.replace('this interface', 'this version').replace('the interface', 'this version')}`} options={['1', '2', '3', '4', '5']} low="Strongly disagree" high="Strongly agree" value={a[i.id]} onChange={set(i.id)} />
+        <Pills key={i.id} compact name={i.id} legend={`${n + 1}. ${i.text}`} options={['1', '2', '3', '4', '5']} low="Strongly disagree" high="Strongly agree" value={a[i.id]} onChange={set(i.id)} />
       ))}
       <label className="v2-field" style={{ marginTop: 14 }}>
         <span>Anything that confused you or got in the way in this version? (optional)</span>
@@ -343,10 +388,10 @@ export function FinalV2({ pid, stepIndex, onDone }: { pid: string; stepIndex: nu
       onDone={onDone}
     >
       {UX_FINAL_CHOICES.map((c) => (
-        <Pills key={c.id} name={c.id} legend={c.text} options={['First interface', 'Second interface']} value={a[c.id]} onChange={set(c.id)} />
+        <Pills key={c.id} name={c.id} legend={c.text} options={[...UX_PREFERENCE_OPTIONS]} value={a[c.id]} onChange={set(c.id)} />
       ))}
       <label className="v2-field" style={{ marginTop: 14 }}>
-        <span>What made the difference for you? (optional)</span>
+        <span>Why? (optional)</span>
         <textarea rows={3} value={a.reason ?? ''} onChange={(e) => set('reason')(e.target.value)} />
       </label>
     </SurveyShell>

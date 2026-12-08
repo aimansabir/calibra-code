@@ -10,6 +10,7 @@ export interface Config {
   researchKey?: string;
   staticDir: string;
   production: boolean;
+  studyMode: 'both' | 'main' | 'ux';
 }
 
 export class ConfigError extends Error {
@@ -41,8 +42,14 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     else warnings.push(msg);
   }
 
+  const studyMode = (env.STUDY_MODE || 'both') as Config['studyMode'];
+  if (!['both', 'main', 'ux'].includes(studyMode)) problems.push(`STUDY_MODE must be both, main or ux (got "${env.STUDY_MODE}").`);
+
   const dataDir = env.DATA_DIR || 'data';
-  try {
+  // The follow-up study must never write into the original study's data folder (not even a write check).
+  const clash = studyMode === 'ux' && resolve(dataDir) === resolve('data');
+  if (clash) problems.push("STUDY_MODE=ux needs its own DATA_DIR (for example ux-data), never the original study's data folder.");
+  if (!clash) try {
     mkdirSync(dataDir, { recursive: true });
     accessSync(dataDir, constants.W_OK);
     const probe = join(dataDir, `.write-check-${process.pid}`);
@@ -68,5 +75,5 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   }
 
   if (problems.length) throw new ConfigError(problems);
-  return { config: { port, dataDir, researchKey, staticDir, production }, warnings };
+  return { config: { port, dataDir, researchKey, staticDir, production, studyMode }, warnings };
 }

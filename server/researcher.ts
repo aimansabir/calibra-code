@@ -41,6 +41,8 @@ function missingData(steps: InternalStep[], stepIndex: number, p: Row, attempts:
     if (st.kind === 'post_task' && !surveys.some((r) => r.kind === 'post_task' && r.taskId === st.taskId)) warnings.push(`Post-task survey missing for ${st.taskId}`);
     if (st.kind === 'post_condition' && !surveys.some((r) => r.kind === 'post_condition' && r.block === st.block)) warnings.push(`Survey missing for part ${st.part}`);
     if (st.kind === 'final' && !surveys.some((r) => r.kind === 'final')) warnings.push('Final survey missing');
+    if (st.kind === 'ux_feedback' && !surveys.some((r) => r.kind === 'ux_feedback' && r.block === st.block)) warnings.push(`UX feedback missing for part ${st.part}`);
+    if (st.kind === 'ux_final' && !surveys.some((r) => r.kind === 'ux_final')) warnings.push('UX final comparison missing');
   });
   return warnings;
 }
@@ -93,6 +95,8 @@ export class Researcher {
         {
           id: p.id,
           isDemo: Boolean(p.isDemo),
+          study: p.study === 'ux' ? 'ux' : 'main',
+          uiOrder: p.uiOrder ?? null,
           createdAt: p.createdAt,
           completedAt: p.completedAt ?? null,
           orderIndex: p.orderIndex,
@@ -120,16 +124,27 @@ export class Researcher {
       versionCounts.set(k, (versionCounts.get(k) ?? 0) + 1);
     }
 
+    const mainParticipants = participants.filter((p) => p.study !== 'ux');
+    const uxParticipants = participants.filter((p) => p.study === 'ux');
+
     return {
       generatedAt: new Date(now).toISOString(),
       server: versions(),
       participants: participants.length,
       completed: count(participants, (p) => p.completedAt),
       attempts: attempts.length,
+      ux: {
+        participants: uxParticipants.length,
+        completed: count(uxParticipants, (p) => p.completedAt),
+        orders: [
+          { order: ['v1', 'v2'], started: count(uxParticipants, (p) => p.uxOrder === 0), completed: count(uxParticipants, (p) => p.uxOrder === 0 && p.completedAt) },
+          { order: ['v2', 'v1'], started: count(uxParticipants, (p) => p.uxOrder === 1), completed: count(uxParticipants, (p) => p.uxOrder === 1 && p.completedAt) },
+        ],
+      },
       orders: ORDERS.map((order, i) => ({
         order,
-        started: count(participants, (p) => p.orderIndex === i),
-        completed: count(participants, (p) => p.orderIndex === i && p.completedAt),
+        started: count(mainParticipants, (p) => p.orderIndex === i),
+        completed: count(mainParticipants, (p) => p.orderIndex === i && p.completedAt),
       })),
       // Each pair should meet each condition equally often across groups of six.
       pairs: PAIRS.map((pair) => ({
@@ -138,8 +153,8 @@ export class Researcher {
           CONDITIONS.map((c) => [
             c,
             {
-              started: count(participants, (p) => p.pairByCondition?.[c] === pair),
-              completed: count(participants, (p) => p.pairByCondition?.[c] === pair && p.completedAt),
+              started: count(mainParticipants, (p) => p.pairByCondition?.[c] === pair),
+              completed: count(mainParticipants, (p) => p.pairByCondition?.[c] === pair && p.completedAt),
             },
           ]),
         ),

@@ -35,3 +35,16 @@ export const EVIDENCE_TRUTH: Record<string, string> = {
 };
 
 export const PROGRESS_PROBE_OPTIONS = ['0', '1', '2', '3', '4', "I don't know"];
+
+// Comprehension, not discoverability: does the participant know which test results
+// belong to their own code (under the editor) and which to the AI's fix (its evidence)?
+// The wording names no interface-specific labels, so it is the same question after V1 and V2.
+export const TEST_OWNERSHIP_OPTIONS = [
+  "Results under the editor checked my code; results in the AI suggestion's evidence checked the AI's fix",
+  "Both sets of results checked the AI's fix",
+  'Both sets of results checked my code',
+  "I'm not sure",
+];
+export const TEST_OWNERSHIP_TRUTH = TEST_OWNERSHIP_OPTIONS[0];
+
+export const PRIOR_CALIBRA_OPTIONS = ['No, first time', 'Yes, previously', 'Not sure'] as const;

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, type SessionView } from '../lib/api';
+import { nowIso } from '../lib/id';
 import { AGENCY_ITEMS, POST_TASK_ITEMS, SUS_ITEMS, TLX_ITEMS } from '../study/surveyItems';
 import { ChoiceGroup, ErrorNote, Likert, TlxSlider, useSubmit } from '../components/Form';
 
@@ -40,9 +41,10 @@ function SurveyForm(props: {
   onDone: (s: SessionView) => void;
   children: React.ReactNode;
 }) {
+  const startedAt = useRef(nowIso());
   const { busy, error, run, setError } = useSubmit(async () => {
     const numeric = Object.fromEntries(Object.entries(props.answers).map(([k, v]) => [k, typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v]));
-    const next = await api.survey(props.pid, props.kind, numeric);
+    const next = await api.survey(props.pid, props.kind, numeric, { startedAt: startedAt.current });
     try {
       localStorage.removeItem(answersKey(props.pid, props.stepIndex));
     } catch {

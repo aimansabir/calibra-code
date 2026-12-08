@@ -150,7 +150,7 @@ test('the researcher dashboard shows progress and records a technical issue', as
   await expect(page.getByRole('alert')).toContainText('Research key required');
   await page.getByLabel(/Research key/).fill('e2e-research-key-0123456789');
   await page.getByRole('button', { name: 'Load' }).click();
-  await page.getByLabel('Include demo sessions').check();
+  await page.getByLabel('Dataset').selectOption('all');
 
   const row = page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: new RegExp(id) }) });
   await expect(row).toContainText('practice task');

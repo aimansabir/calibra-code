@@ -10,3 +10,21 @@ analysis/out
 *.tsbuildinfo
 backups
 .env
+.env.*
+!.env.example
+ux-data/
+ux-results/
+*observer*.csv
+!docs/followup/observer_sheet_template.csv
+# Follow-up study: raw data, exports, participant-level results and notes never go in this public repo.
+*.jsonl
+ux-results*/
+ux-backups/
+research-exports/
+participant-results/
+interview-notes*
+*-private.*
+*.secret
+calibra-export*.json
+*.key
+*.pem

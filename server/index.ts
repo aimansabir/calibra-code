@@ -20,10 +20,11 @@ const app = createApp({
   // After `npm run build` the same process serves the study app.
   staticDir: config.staticDir,
   grader,
+  studyMode: config.studyMode,
 });
 
 const server = app.listen(config.port, () =>
-  console.log(`CALIBRA CODE ${STUDY_VERSION} (protocol ${PROTOCOL_VERSION}) on http://localhost:${config.port}, data in ${config.dataDir}`),
+  console.log(`CALIBRA CODE ${STUDY_VERSION} (protocol ${PROTOCOL_VERSION}) on http://localhost:${config.port}, data in ${config.dataDir}, study mode ${config.studyMode}`),
 );
 
 // Docker sends SIGTERM on stop. Every write is a synchronous append, so

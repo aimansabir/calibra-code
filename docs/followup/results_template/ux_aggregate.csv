@@ -1,0 +1,31 @@
+rq,key,label,direction,n_pairs,v1_median,v2_median,median_paired_difference_v2_minus_v1,favours_v2,favours_v1,v2_higher,v2_lower,same
+RQ1,ux_effort,Mental effort (1-7),lower,0,,,,0,0,0,0,0
+RQ1,ux_repetitive,Perceived repetitiveness (1-7),lower,0,,,,0,0,0,0,0
+RQ1,workflow_s,"Whole workflow per version, s (onboarding + tasks + in-version questionnaires)",lower,0,,,,0,0,0,0,0
+RQ1,debugging_s,"Debugging time, 2 tasks, s",lower,0,,,,0,0,0,0,0
+RQ1,inblock_questionnaire_s,"In-version questionnaire time, s (V1 per-task questions)",descriptive,0,,,,,,0,0,0
+RQ1,comparative_questionnaire_s,"Comparative questionnaire time, s (identical in both)",descriptive,0,,,,,,0,0,0
+RQ1,onboarding_s,"Onboarding page time, s",descriptive,0,,,,,,0,0,0
+RQ2,sus,SUS (0-100),higher,0,,,,0,0,0,0,0
+RQ2,ux_engaged,Engagement (1-7),higher,0,,,,0,0,0,0,0
+RQ2,ux_progress,Progress and next-action clarity (1-7),higher,0,,,,0,0,0,0,0
+RQ2,ux_evidence,"Evidence discoverability, rated (1-7)",higher,0,,,,0,0,0,0,0
+RQ2,progress_info_found,"Progress information found (probe, 0/1)",higher,0,,,,0,0,0,0,0
+RQ2,evidence_comprehension,"Evidence comprehension (probe, 0/1)",higher,0,,,,0,0,0,0,0
+RQ2,test_ownership_correct,Knew which tests checked own code vs AI fix (0/1),higher,0,,,,0,0,0,0,0
+RQ2,first_decision_s_mean,"Time to first AI decision, s (mean of tasks)",descriptive,0,,,,,,0,0,0
+RQ2,final_decision_s_mean,"Time to final AI decision, s (mean of tasks)",descriptive,0,,,,,,0,0,0
+RQ2,control_interactions,Control interactions during tasks,descriptive,0,,,,,,0,0,0
+RQ2,keyboard_interactions,Keyboard navigation/shortcut presses,descriptive,0,,,,,,0,0,0
+RQ2,potential_friction,Potential friction: disabled + non-interactive presses (supporting only),lower,0,,,,0,0,0,0,0
+RQ2,obs_help_requests,Help requests (observer),lower,0,,,,0,0,0,0,0
+RQ2,obs_confusion_moments,Confusion moments (observer),lower,0,,,,0,0,0,0,0
+RQ3,appropriate,Appropriate reliance (of 2),higher,0,,,,0,0,0,0,0
+RQ3,overreliance,Overreliance (of 2),lower,0,,,,0,0,0,0,0
+RQ3,underreliance,Underreliance (of 2),lower,0,,,,0,0,0,0,0
+RQ3,final_correct,Final code fully correct (of 2),higher,0,,,,0,0,0,0,0
+RQ3,required_verifications,Required verification activities,descriptive,0,,,,,,0,0,0
+RQ3,verification_accuracy,Verification answers correct (share),higher,0,,,,0,0,0,0,0
+RQ3,evidence_visible_without_action,Tasks with evidence visible without any action,descriptive,0,,,,,,0,0,0
+RQ3,evidence_detail_opens,Explicit evidence-detail openings (not a measure of inspection),descriptive,0,,,,,,0,0,0
+RQ3,test_runs_after_advice,Test runs after seeing the suggestion,descriptive,0,,,,,,0,0,0

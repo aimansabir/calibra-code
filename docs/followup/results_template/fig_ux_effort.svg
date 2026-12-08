@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="290" viewBox="0 0 750 290" font-family="Segoe UI, Inter, sans-serif">
+<rect width="750" height="290" fill="#ffffff"/>
+<text x="16" y="24" font-size="14" font-weight="700" fill="#1d1b26">Effort, repetitiveness, engagement (1–7)</text>
+<text x="125.0" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="#595769">Mental effort ↓ · n=0</text>
+<line x1="46" x2="230" y1="246.0" y2="246.0" stroke="#e4e2ec"/>
+<text x="40" y="250.0" text-anchor="end" font-size="10" fill="#595769">1</text>
+<line x1="46" x2="230" y1="154.0" y2="154.0" stroke="#e4e2ec"/>
+<text x="40" y="158.0" text-anchor="end" font-size="10" fill="#595769">4</text>
+<line x1="46" x2="230" y1="62.0" y2="62.0" stroke="#e4e2ec"/>
+<text x="40" y="66.0" text-anchor="end" font-size="10" fill="#595769">7</text>
+<text x="76" y="272" text-anchor="middle" font-size="12" fill="#5a6578" font-weight="600">V1</text>
+<text x="200" y="272" text-anchor="middle" font-size="12" fill="#7055cf" font-weight="700">V2</text>
+<text x="125.0" y="154.0" text-anchor="middle" font-size="12" fill="#595769">Awaiting participant data</text>
+<text x="375.0" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="#595769">Repetitive ↓ · n=0</text>
+<line x1="296" x2="480" y1="246.0" y2="246.0" stroke="#e4e2ec"/>
+<text x="290" y="250.0" text-anchor="end" font-size="10" fill="#595769">1</text>
+<line x1="296" x2="480" y1="154.0" y2="154.0" stroke="#e4e2ec"/>
+<text x="290" y="158.0" text-anchor="end" font-size="10" fill="#595769">4</text>
+<line x1="296" x2="480" y1="62.0" y2="62.0" stroke="#e4e2ec"/>
+<text x="290" y="66.0" text-anchor="end" font-size="10" fill="#595769">7</text>
+<text x="326" y="272" text-anchor="middle" font-size="12" fill="#5a6578" font-weight="600">V1</text>
+<text x="450" y="272" text-anchor="middle" font-size="12" fill="#7055cf" font-weight="700">V2</text>
+<text x="375.0" y="154.0" text-anchor="middle" font-size="12" fill="#595769">Awaiting participant data</text>
+<text x="625.0" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="#595769">Engaged ↑ · n=0</text>
+<line x1="546" x2="730" y1="246.0" y2="246.0" stroke="#e4e2ec"/>
+<text x="540" y="250.0" text-anchor="end" font-size="10" fill="#595769">1</text>
+<line x1="546" x2="730" y1="154.0" y2="154.0" stroke="#e4e2ec"/>
+<text x="540" y="158.0" text-anchor="end" font-size="10" fill="#595769">4</text>
+<line x1="546" x2="730" y1="62.0" y2="62.0" stroke="#e4e2ec"/>
+<text x="540" y="66.0" text-anchor="end" font-size="10" fill="#595769">7</text>
+<text x="576" y="272" text-anchor="middle" font-size="12" fill="#5a6578" font-weight="600">V1</text>
+<text x="700" y="272" text-anchor="middle" font-size="12" fill="#7055cf" font-weight="700">V2</text>
+<text x="625.0" y="154.0" text-anchor="middle" font-size="12" fill="#595769">Awaiting participant data</text>
+<text x="16" y="286" font-size="10" fill="#595769">Grey lines: one participant each. Black line: medians.</text></svg>

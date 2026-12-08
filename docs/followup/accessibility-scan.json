@@ -1,0 +1,436 @@
+{
+  "generatedAt": "2026-12-08T20:16:10.881Z",
+  "tool": "axe-core via @axe-core/playwright, tags wcag2a/aa + wcag21a/aa",
+  "scans": {
+    "v1_00_original_setup@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_00_original_setup": {
+      "violations": [],
+      "passes": 14
+    },
+    "v2_00_welcome_setup@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_00_welcome_setup@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_00_welcome_setup": {
+      "violations": [],
+      "passes": 21
+    },
+    "shared_01_proficiency@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "shared_01_proficiency": {
+      "violations": [],
+      "passes": 23
+    },
+    "v1_01_instructions@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_01_instructions": {
+      "violations": [],
+      "passes": 20
+    },
+    "v1_02_task1_a_diagnose@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_02_task1_a_diagnose@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": true
+    },
+    "v1_02_task1_a_diagnose": {
+      "violations": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "help": "ARIA input fields must have an accessible name",
+          "nodes": 1
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "help": "Scrollable region must have keyboard access",
+          "nodes": 1
+        }
+      ],
+      "passes": 30
+    },
+    "v1_02_task1_b_check@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_02_task1_b_check": {
+      "violations": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "help": "ARIA input fields must have an accessible name",
+          "nodes": 1
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "help": "Scrollable region must have keyboard access",
+          "nodes": 1
+        }
+      ],
+      "passes": 30
+    },
+    "v1_02_task1_c_evidence_decision@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_02_task1_c_evidence_decision": {
+      "violations": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "help": "ARIA input fields must have an accessible name",
+          "nodes": 1
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "help": "Scrollable region must have keyboard access",
+          "nodes": 1
+        }
+      ],
+      "passes": 30
+    },
+    "v1_02_task1_d_decision_scrolled@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_03_post_task_questions@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_03_post_task_questions": {
+      "violations": [],
+      "passes": 20
+    },
+    "v1_04_task2_a_diagnose@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_04_task2_a_diagnose@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": true
+    },
+    "v1_04_task2_a_diagnose": {
+      "violations": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "help": "ARIA input fields must have an accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 30
+    },
+    "v1_04_task2_b_check@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_04_task2_b_check": {
+      "violations": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "help": "ARIA input fields must have an accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 30
+    },
+    "v1_04_task2_c_evidence_decision@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v1_04_task2_c_evidence_decision": {
+      "violations": [
+        {
+          "id": "aria-input-field-name",
+          "impact": "serious",
+          "help": "ARIA input fields must have an accessible name",
+          "nodes": 1
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "help": "Scrollable region must have keyboard access",
+          "nodes": 1
+        }
+      ],
+      "passes": 30
+    },
+    "v1_04_task2_d_decision_scrolled@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "shared_05_version_questionnaire@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "shared_05_version_questionnaire": {
+      "violations": [],
+      "passes": 23
+    },
+    "v2_01_intro@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_01_intro": {
+      "violations": [],
+      "passes": 21
+    },
+    "v2_02_task3_a_diagnose@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_02_task3_a_diagnose@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_02_task3_a_diagnose": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_02_task3_b_check@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_02_task3_b_check": {
+      "violations": [],
+      "passes": 33
+    },
+    "v2_02_task3_c_evidence_decision@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_02_task3_c_evidence_decision": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_02_task3_d_evidence_details@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_02_task3_d_evidence_details": {
+      "violations": [],
+      "passes": 32
+    },
+    "v2_02_task3_e_ready_to_submit@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_02_task3_e_ready_to_submit": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_03_task_saved_confirmation": {
+      "violations": [],
+      "passes": 29
+    },
+    "v2_04_task4_a_diagnose@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_04_task4_a_diagnose@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_04_task4_a_diagnose": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_04_task4_b_check@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_04_task4_b_check": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_04_task4_c_evidence_decision@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_04_task4_c_evidence_decision": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_04_task4_d_evidence_details@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_04_task4_d_evidence_details": {
+      "violations": [],
+      "passes": 32
+    },
+    "v2_04_task4_e_ready_to_submit@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_04_task4_e_ready_to_submit": {
+      "violations": [],
+      "passes": 31
+    },
+    "shared_06_final_comparison@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "shared_06_final_comparison": {
+      "violations": [],
+      "passes": 23
+    },
+    "shared_07_debrief@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "shared_07_debrief": {
+      "violations": [],
+      "passes": 21
+    },
+    "v2_10_task1_same_as_v1_a_diagnose@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_10_task1_same_as_v1_a_diagnose@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_10_task1_same_as_v1_a_diagnose": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_10_task1_same_as_v1_b_check@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_10_task1_same_as_v1_b_check": {
+      "violations": [],
+      "passes": 33
+    },
+    "v2_10_task1_same_as_v1_c_evidence_decision@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_10_task1_same_as_v1_c_evidence_decision": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_10_task1_same_as_v1_d_evidence_details@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_10_task1_same_as_v1_d_evidence_details": {
+      "violations": [],
+      "passes": 32
+    },
+    "v2_10_task1_same_as_v1_e_ready_to_submit@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_10_task1_same_as_v1_e_ready_to_submit": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_11_task2_same_as_v1_a_diagnose@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_11_task2_same_as_v1_a_diagnose@390x844": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_11_task2_same_as_v1_a_diagnose": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_11_task2_same_as_v1_b_check@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_11_task2_same_as_v1_b_check": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_11_task2_same_as_v1_c_evidence_decision@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_11_task2_same_as_v1_c_evidence_decision": {
+      "violations": [],
+      "passes": 31
+    },
+    "v2_11_task2_same_as_v1_d_evidence_details@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_11_task2_same_as_v1_d_evidence_details": {
+      "violations": [],
+      "passes": 32
+    },
+    "v2_11_task2_same_as_v1_e_ready_to_submit@1366x768": {
+      "violations": [],
+      "passes": 0,
+      "horizontalOverflow": false
+    },
+    "v2_11_task2_same_as_v1_e_ready_to_submit": {
+      "violations": [],
+      "passes": 31
+    }
+  }
+}

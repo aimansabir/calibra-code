@@ -13,6 +13,22 @@ import './v2/v2.css';
 
 const uxStudy = new URLSearchParams(location.search).get('study') === 'ux';
 
+// A short, non-private name for a pressed control. Never reads what a participant
+// typed: text fields and the code editor are named by role, and a <label> that wraps
+// a text field is named by its caption only (its textContent would include the text).
+function controlLabel(el: Element): string {
+  if (el.classList.contains('cm-editor')) return 'editor';
+  if (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA') {
+    const type = el.getAttribute('type');
+    if (el.tagName === 'INPUT' && (type === 'radio' || type === 'checkbox')) return `${type}:${el.getAttribute('name') ?? ''}`;
+    return el.getAttribute('aria-label') || el.getAttribute('name') || el.tagName.toLowerCase();
+  }
+  if (el.tagName === 'LABEL' && el.querySelector('textarea, select, input:not([type=radio]):not([type=checkbox])')) {
+    return `field:${(el.querySelector('span')?.textContent ?? '').trim().slice(0, 40)}`;
+  }
+  return (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 40);
+}
+
 function stepLabel(step: Step, steps: Step[]) {
   const parts = new Set(steps.flatMap((s) => ('part' in s && s.part ? [s.part] : []))).size;
   switch (step.kind) {
@@ -68,9 +84,8 @@ export function App() {
 
   useEffect(() => onSaveState(setSave), []);
 
-  // Follow-up usability study: record every pointer press (control label only, never
-  // typed text) so unnecessary interactions can be counted. pointerdown also fires on
-  // disabled buttons, which is exactly the kind of dead click we want to see.
+  // Follow-up usability study: record control interactions, disabled-control attempts,
+  // non-interactive clicks, and keyboard navigation/shortcuts without ever capturing typed text.
   useEffect(() => {
     if (session?.study !== 'ux') return;
     const onDown = (e: PointerEvent) => {
@@ -78,16 +93,41 @@ export function App() {
       if (!t || !session) return;
       const el = t.closest('button, a, summary, label, input, select, textarea, [role="tab"], .cm-editor');
       const st = session.steps[session.stepIndex];
-      const label = el ? (el.classList.contains('cm-editor') ? 'editor' : (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 40)) : '';
+      const disabled = Boolean(el && ((el as HTMLButtonElement).disabled || el.closest('fieldset:disabled')));
+      const category = !el ? 'non_interactive_click' : disabled ? 'disabled_attempt' : 'control';
+      const label = el ? controlLabel(el) : '';
       logEvent({ participantId: session.participantId, stepIndex: session.stepIndex, taskId: 'taskId' in st ? st.taskId : null }, 'ui_press', {
         ui: st.ui ?? null,
+        category,
         control: el ? el.tagName.toLowerCase() : null,
         label,
-        disabled: Boolean(el && ((el as HTMLButtonElement).disabled || el.closest('fieldset:disabled'))),
+        disabled,
+      });
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (!t || !session) return;
+      const inEditorOrText = Boolean(t.closest('.cm-editor, textarea, input[type="text"], input:not([type])'));
+      const isShortcut = (e.ctrlKey || e.metaKey) && ['Enter', 'ArrowUp', 'ArrowDown'].includes(e.key);
+      const isNav = ['Tab', 'Escape', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' '].includes(e.key);
+      if (inEditorOrText && !isShortcut && e.key !== 'Escape' && e.key !== 'Tab') return;
+      if (!isShortcut && !isNav) return;
+      const st = session.steps[session.stepIndex];
+      const el = t.closest('button, a, summary, input, select, textarea, [role="tab"], .cm-editor');
+      logEvent({ participantId: session.participantId, stepIndex: session.stepIndex, taskId: 'taskId' in st ? st.taskId : null }, 'ui_key', {
+        ui: st.ui ?? null,
+        category: 'keyboard_nav',
+        key: e.key,
+        shortcut: isShortcut ? `${e.ctrlKey || e.metaKey ? 'Mod+' : ''}${e.shiftKey ? 'Shift+' : ''}${e.key}` : null,
+        control: el ? el.tagName.toLowerCase() : null,
       });
     };
     document.addEventListener('pointerdown', onDown, true);
-    return () => document.removeEventListener('pointerdown', onDown, true);
+    document.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true);
+      document.removeEventListener('keydown', onKey, true);
+    };
   }, [session?.participantId, session?.stepIndex, session?.study]);
 
   const load = useCallback(async (message?: string) => {
@@ -256,14 +296,7 @@ export function App() {
             <button onClick={() => void flushEvents()}>Try again</button>
           </div>
         )}
-        {flash && (
-          <div className="v2-flash" role="status">
-            <span aria-hidden="true">✓</span> {flash}
-            <button className="v2-ghost" onClick={() => setFlash(null)} aria-label="Dismiss message">
-              ×
-            </button>
-          </div>
-        )}
+        {flash && <Toast key={flash} text={flash} onClose={() => setFlash(null)} />}
         <main id="main" ref={mainRef} tabIndex={-1}>
           {v2}
         </main>
@@ -414,6 +447,23 @@ function V2Header({
         studyBadge && <span className="v2-study-pill">Study</span>
       )}
     </header>
+  );
+}
+
+// V2 confirmation: a compact notice that does not push the workspace down and hides
+// itself after a few seconds. role=status keeps it announced to screen readers.
+function Toast({ text, onClose }: { text: string; onClose: () => void }) {
+  useEffect(() => {
+    const t = window.setTimeout(onClose, 8000);
+    return () => window.clearTimeout(t);
+  }, [text]);
+  return (
+    <div className="v2-flash toast" role="status">
+      <span aria-hidden="true">✓</span> {text}
+      <button className="v2-ghost" onClick={onClose} aria-label="Dismiss message">
+        ×
+      </button>
+    </div>
   );
 }
 

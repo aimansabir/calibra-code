@@ -100,6 +100,8 @@ export interface Participant {
   study?: 'main' | 'ux';
   uxOrder?: number;
   uiOrder?: ('v1' | 'v2')[];
+  taskSets?: string[];
+  priorCalibraUse?: string;
   completedAt?: string;
   studyVersion?: string;
   protocolVersion?: string;
@@ -161,6 +163,10 @@ export interface TaskAttempt {
   verificationStartedAt: string | null;
   verificationDoneAt: string | null;
   decisionAt: string | null;
+  firstDecisionAt?: string | null;
+  finalDecisionAt?: string | null;
+  firstDecisionMs?: number | null;
+  finalDecisionMs?: number | null;
   submittedAt: string;
   completionMs: number;
   diagnosisText: string;
@@ -184,6 +190,8 @@ export interface TaskAttempt {
   testRunsAfterAdvice: number;
   evidenceViews: number;
   edits: number;
+  study?: 'main' | 'ux';
+  ui?: 'v1' | 'v2' | null;
   studyVersion?: string;
   protocolVersion?: string;
 }
@@ -192,13 +200,17 @@ export interface SurveyResponse {
   id: string;
   participantId: string;
   isDemo: boolean;
-  kind: 'post_task' | 'post_condition' | 'final';
+  kind: 'post_task' | 'post_condition' | 'final' | 'ux_feedback' | 'ux_final';
   condition: Condition | null;
   block: number | null;
   taskId: string | null;
+  study?: 'main' | 'ux';
+  ui?: 'v1' | 'v2' | null;
   responses: Record<string, number | string>;
   scores: Record<string, number>;
+  startedAt?: string | null;
   submittedAt: string;
+  completionMs?: number | null;
   studyVersion?: string;
   protocolVersion?: string;
 }

@@ -1,0 +1,3 @@
+participant,version,observed,help_requests,confusion_moments,hesitation_moments,evidence_difficulty,progress_issues,test_misunderstanding,repetitive_signs,technical_issues,notes
+P-EXAMPLE,v1,yes,0,1,2,1,0,0,1,0,"Example row only - delete before use. Short factual notes, no names."
+P-EXAMPLE,v2,yes,0,0,1,0,0,0,0,0,""

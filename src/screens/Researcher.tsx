@@ -8,6 +8,8 @@ type Issue = { id: string; participantId: string; taskId: string; role: string; 
 type ParticipantRow = {
   id: string;
   isDemo: boolean;
+  study?: 'main' | 'ux';
+  uiOrder?: ('v1' | 'v2')[] | null;
   createdAt: string;
   completedAt: string | null;
   orderIndex: number;
@@ -30,6 +32,11 @@ type Overview = {
   participants: number;
   completed: number;
   attempts: number;
+  ux?: {
+    participants: number;
+    completed: number;
+    orders: { order: string[]; started: number; completed: number }[];
+  };
   orders: { order: Cond[]; started: number; completed: number }[];
   pairs: { pair: string; byCondition: Record<Cond, { started: number; completed: number }> }[];
   versions: { version: string; participants: number }[];
@@ -62,7 +69,13 @@ function stepText(s: StepInfo) {
           ? 'post-part survey'
           : s.kind === 'final'
             ? 'final survey'
-            : s.kind;
+            : s.kind === 'ux_intro'
+              ? 'V2 intro'
+              : s.kind === 'ux_feedback'
+                ? 'version feedback'
+                : s.kind === 'ux_final'
+                  ? 'final comparison'
+                  : s.kind;
   return [where, what].filter(Boolean).join(' · ');
 }
 
@@ -312,6 +325,39 @@ export function Researcher() {
             </p>
           </section>
 
+          {data.ux && (
+            <section className="card">
+              <h2>Follow-up usability study (?study=ux)</h2>
+              <p className="muted small">
+                {data.ux.participants} started · {data.ux.completed} completed · target 3 per order
+              </p>
+              <table className="tests">
+                <thead>
+                  <tr>
+                    <th scope="col">Order</th>
+                    <th scope="col">Interface sequence</th>
+                    <th scope="col">Started</th>
+                    <th scope="col">Completed</th>
+                    <th scope="col">Pinned link</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.ux.orders.map((o, i) => (
+                    <tr key={i}>
+                      <td>{i + 1}</td>
+                      <td>{o.order.map((u) => u.toUpperCase()).join(' → ')}</td>
+                      <td>{o.started}</td>
+                      <td>{o.completed}</td>
+                      <td>
+                        <a href={`/?study=ux&order=${i + 1}`}>/?study=ux&order={i + 1}</a> · <a href={`/?study=ux&demo=1&order=${i + 1}`}>demo</a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+
           <section className="card">
             <h2>Order balance</h2>
             <table className="tests">
@@ -416,6 +462,7 @@ function ParticipantRows(props: { p: ParticipantRow; now: number; open: boolean;
         <th scope="row">
           {p.id}
           {p.isDemo && <span className="badge demo">demo</span>}
+          {p.study === 'ux' && <span className="badge">ux</span>}
           <div className="muted small">
             v{p.studyVersion ?? '?'} · protocol {p.protocolVersion ?? '?'}
             {p.proficiency && ` · ${p.proficiency}`}
@@ -423,7 +470,7 @@ function ParticipantRows(props: { p: ParticipantRow; now: number; open: boolean;
         </th>
         <td>
           {p.orderIndex + 1}
-          <div className="muted small">{p.conditionOrder.map((c) => NAMES[c]).join(' → ')}</div>
+          <div className="muted small">{p.study === 'ux' && p.uiOrder ? p.uiOrder.map((u) => u.toUpperCase()).join(' → ') : p.conditionOrder.map((c) => NAMES[c]).join(' → ')}</div>
         </td>
         <td>
           <progress max={100} value={pct} aria-label={`${p.id} progress`} aria-valuetext={`Step ${p.current.index + 1} of ${p.current.total}`} /> {p.current.index + 1}/

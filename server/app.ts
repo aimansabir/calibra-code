@@ -45,7 +45,13 @@ const sameSecret = (a: string, b: string) => {
   return timingSafeEqual(h(a), h(b));
 };
 
-export function createApp(opts: { dataDir: string; researchKey?: string; staticDir?: string; grader?: Grader }) {
+// studyMode 'ux' runs only the follow-up usability study (its own DATA_DIR), 'main' only the
+// original experiment, 'both' (default, unchanged behaviour) accepts either. It stops a
+// follow-up participant from ever being written into the original study's data and vice versa.
+export type StudyMode = 'both' | 'main' | 'ux';
+
+export function createApp(opts: { dataDir: string; researchKey?: string; staticDir?: string; grader?: Grader; studyMode?: StudyMode }) {
+  const studyMode: StudyMode = opts.studyMode ?? 'both';
   const store = new Store(opts.dataDir);
   const grader = opts.grader ?? new Grader();
   grader.start().catch((e) => console.error('grader failed to start:', e.message));
@@ -97,11 +103,17 @@ export function createApp(opts: { dataDir: string; researchKey?: string; staticD
     const storage = store.writable() ? 'ok' : 'not writable';
     if (grader.state === 'unavailable') grader.start().catch(() => {});
     const ok = storage === 'ok' && grader.state !== 'unavailable';
-    res.status(ok ? 200 : 503).json({ ok, storage, grader: grader.state, uptimeSec: Math.round((Date.now() - startedAt) / 1000), ...versions() });
+    res.status(ok ? 200 : 503).json({ ok, storage, grader: grader.state, studyMode, uptimeSec: Math.round((Date.now() - startedAt) / 1000), ...versions() });
   });
   app.get('/api/proficiency', handle(() => study.proficiencyQuestions()));
 
-  app.post('/api/sessions', handle((req) => study.register(req.body ?? {})));
+  app.post('/api/sessions', handle((req) => {
+    const body = req.body ?? {};
+    const wantsUx = body.study === 'ux';
+    if (studyMode === 'ux' && !wantsUx) throw new StudyError(400, 'This server only runs the follow-up study. Please open the study link you were given.');
+    if (studyMode === 'main' && wantsUx) throw new StudyError(400, 'The follow-up study is not available on this server.');
+    return study.register(body);
+  }));
   app.get('/api/sessions/:id', session((_req, id) => study.view(id)));
   app.post('/api/sessions/:id/proficiency', session((req, id) => study.submitProficiency(id, req.body?.answers)));
   app.post('/api/sessions/:id/instructions', session((_req, id) => study.finishInstructions(id)));
@@ -111,7 +123,10 @@ export function createApp(opts: { dataDir: string; researchKey?: string; staticD
   app.post('/api/sessions/:id/surveys/:kind', session((req, id) => {
     const kind = String(req.params.kind);
     if (!(SURVEY_KINDS as string[]).includes(kind)) throw new StudyError(404, 'Unknown survey.');
-    return study.submitSurvey(id, kind as (typeof SURVEY_KINDS)[number], req.body?.responses ?? {});
+    return study.submitSurvey(id, kind as (typeof SURVEY_KINDS)[number], req.body?.responses ?? {}, {
+      startedAt: typeof req.body?.startedAt === 'string' ? req.body.startedAt : undefined,
+      clientNow: typeof req.body?.clientNow === 'string' ? req.body.clientNow : undefined,
+    });
   }));
   // Events carry their own step, so they don't need to wait behind a submission.
   app.post('/api/sessions/:id/events', session((req, id) => ({ saved: study.logEvents(id, Array.isArray(req.body) ? req.body : []) }), { serial: false }));
@@ -145,6 +160,15 @@ export function createApp(opts: { dataDir: string; researchKey?: string; staticD
 
   if (opts.staticDir && existsSync(opts.staticDir)) {
     const dir = resolve(opts.staticDir);
+    // On a follow-up-only server the bare address is the participant link.
+    if (studyMode === 'ux') {
+      app.get('/', (req, res, next) => {
+        if (req.query.study === 'ux') return next();
+        const q = new URLSearchParams(req.query as Record<string, string>);
+        q.set('study', 'ux');
+        res.redirect(302, `/?${q.toString()}`);
+      });
+    }
     app.use(express.static(dir));
     app.get('/{*path}', (_req, res) => res.sendFile(join(dir, 'index.html')));
   }

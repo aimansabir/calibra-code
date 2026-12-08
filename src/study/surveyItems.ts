@@ -40,20 +40,21 @@ export const POST_TASK_ITEMS = [
 ];
 
 // ---- Follow-up usability study (V1 vs V2) ----
-// Same instrument after each interface. SUS is the validated core; the rest are
-// short targeted items for the problems the redesign set out to fix.
+// Same instrument after each interface. SUS is the validated core; the 5 targeted
+// items focus directly on effort, repetitiveness, engagement, progress/next-action,
+// and evidence discoverability without reproducing questionnaire fatigue.
 export const UX_TARGET_ITEMS = [
-  { id: 'ux_effort', text: 'Using this interface took a lot of mental effort.' },
-  { id: 'ux_repetitive', text: 'Working through the tasks felt repetitive.' },
-  { id: 'ux_engaged', text: 'I stayed engaged while working through the tasks.' },
-  { id: 'ux_progress', text: 'I always knew where I was in the session and what came next.' },
+  { id: 'ux_effort', text: 'Using this interface required a lot of mental effort.' },
+  { id: 'ux_repetitive', text: 'Working through the tasks felt unnecessarily repetitive.' },
+  { id: 'ux_engaged', text: 'I remained engaged throughout the tasks.' },
+  { id: 'ux_progress', text: 'I always understood my progress and what to do next.' },
   { id: 'ux_evidence', text: 'It was easy to find the evidence about the AI suggestion.' },
-  { id: 'ux_check_useful', text: 'When I was asked to check something, it felt like useful help rather than an interruption.' },
-  { id: 'ux_next_action', text: 'It was always clear what to do next.' },
 ];
 
 export const UX_FINAL_CHOICES = [
-  { id: 'ux_prefer_overall', text: 'Which interface would you rather use for your own coding?' },
-  { id: 'ux_prefer_evidence', text: 'In which interface was it easier to judge whether the AI suggestion was right?' },
-  { id: 'ux_prefer_effort', text: 'Which interface felt less tiring?' },
+  { id: 'ux_prefer_overall', text: 'Which version did you prefer overall?' },
+  { id: 'ux_prefer_evidence', text: 'Which version made it easier to evaluate AI suggestions?' },
+  { id: 'ux_prefer_effort', text: 'Which version felt less tiring?' },
 ];
+
+export const UX_PREFERENCE_OPTIONS = ['First version', 'Second version', 'No preference / neutral'] as const;

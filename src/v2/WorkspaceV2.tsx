@@ -51,10 +51,10 @@ const STAGES = ['Diagnose', 'Suggestion', 'Check', 'Decide', 'Submit'] as const;
 
 const draftKey = (pid: string, taskId: string) => `calibra.draft.${pid}.${taskId}`;
 
-function loadDraft(pid: string, task: PublicTask): Draft {
+function loadDraft(pid: string, task: PublicTask): Draft & { restored?: boolean } {
   try {
     const raw = localStorage.getItem(draftKey(pid, task.id));
-    if (raw) return JSON.parse(raw);
+    if (raw) return { ...JSON.parse(raw), restored: true };
   } catch {
     // fresh draft
   }
@@ -75,7 +75,7 @@ function Diff({ before, after }: { before: string; after: string }) {
   const groups = hunks(lineDiff(before, after));
   if (!groups.length) return <p className="v2-muted">The fix makes no changes.</p>;
   return (
-    <div className="v2-diff" role="table" aria-label="Suggested fix, changed lines">
+    <div className="v2-diff" role="table" aria-label="Suggested fix, changed lines" tabIndex={0}>
       {groups.map((g, gi) => (
         <div key={gi} className="hunk" role="rowgroup">
           {g.map((d, i) => (
@@ -110,7 +110,12 @@ export function WorkspaceV2({
   taskTotal: number;
   onDone: (s: SessionView, msg?: string) => void;
 }) {
-  const [draft, setDraft] = useState<Draft>(() => loadDraft(pid, task));
+  const initial = useMemo(() => loadDraft(pid, task), [pid, task.id]);
+  const [draft, setDraft] = useState<Draft>(() => {
+    const { restored: _, ...d } = initial;
+    return d;
+  });
+  const [draftStatus, setDraftStatus] = useState<string | null>(initial.restored ? 'Draft restored from this browser' : null);
   const runner = useRunnerStatus();
   const [advice, setAdvice] = useState<Advice | null>(task.advice);
   const [consoleOut, setConsoleOut] = useState<{ stdout: string; error: string | null } | null>(null);
@@ -124,6 +129,10 @@ export function WorkspaceV2({
   const [confirm, setConfirm] = useState<null | { kind: 'decision'; decision: Decision } | { kind: 'reset' } | { kind: 'submit' }>(null);
   const lastEdit = useRef(0);
   const lastTestedCode = useRef<string | null>(null);
+  const didMount = useRef(false);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const evidenceTriggerRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const log = (type: string, payload: Record<string, unknown> = {}) => logEvent({ participantId: pid, stepIndex, taskId: task.id }, type, payload);
 
@@ -134,6 +143,11 @@ export function WorkspaceV2({
   useEffect(() => {
     try {
       localStorage.setItem(draftKey(pid, task.id), JSON.stringify(draft));
+      if (didMount.current) {
+        setDraftStatus(`Draft saved in this browser at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+      } else {
+        didMount.current = true;
+      }
     } catch {
       // drafts are a convenience only
     }
@@ -164,12 +178,43 @@ export function WorkspaceV2({
           : 'Submit';
   const stageIndex = STAGES.indexOf(stage);
 
+  const closeEvidenceModal = () => {
+    setEvidenceModal(false);
+    log('evidence_close', { ui: 'v2' });
+    const restore = previousFocusRef.current ?? evidenceTriggerRef.current;
+    requestAnimationFrame(() => restore?.focus());
+  };
+
   useEffect(() => {
     if (!evidenceModal) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const modal = modalRef.current;
+    const getFocusable = () =>
+      modal
+        ? Array.from(modal.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        : [];
+    requestAnimationFrame(() => {
+      const items = getFocusable();
+      (items[0] ?? modal)?.focus();
+    });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setEvidenceModal(false);
-        log('evidence_close', { ui: 'v2' });
+        e.preventDefault();
+        closeEvidenceModal();
+        return;
+      }
+      if (e.key === 'Tab' && modal) {
+        const items = getFocusable();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
@@ -464,6 +509,10 @@ export function WorkspaceV2({
                 Python stopped working in this browser. <button className="v2-link" onClick={() => python().retry()}>Retry Python</button>
               </p>
             )}
+            <div className="v2-code-meta" aria-live="polite">
+              <span>Shortcuts: Ctrl+Enter run · Ctrl+Shift+Enter tests · Esc then Tab leaves editor</span>
+              {draftStatus && <span>{draftStatus}</span>}
+            </div>
           </div>
         </section>
       </div>
@@ -482,7 +531,7 @@ export function WorkspaceV2({
               (checkPending ? (
                 <span className="v2-chip warn">⚠ Needs check</span>
               ) : evidenceConcern && advice?.showEvidence ? (
-                <span className="v2-chip bad">! Check evidence</span>
+                <span className="v2-chip bad">Evidence flags an issue</span>
               ) : draft.decision ? (
                 <span className="v2-chip ok">✓ Ready to submit</span>
               ) : advice ? (
@@ -505,7 +554,7 @@ export function WorkspaceV2({
           )}
         </div>
 
-        <div className="v2-assist-body" ref={bodyRef}>
+        <div className="v2-assist-body" ref={bodyRef} tabIndex={0} role="region" aria-label="Assistant steps">
           {!task.hasAi && <p>Fix this one on your own, then submit.</p>}
 
           {task.hasAi && !advice && (
@@ -601,6 +650,7 @@ export function WorkspaceV2({
                 <span className="v2-muted">Hidden edge-case tests also run at submit.</span>
                 {advice.patchTests && (
                   <button
+                    ref={evidenceTriggerRef}
                     type="button"
                     className="v2-link"
                     onClick={() => {
@@ -624,7 +674,7 @@ export function WorkspaceV2({
               </h3>
               {checkPending && <p className="v2-why">Why this check: {WHY_CHECK[advice.check.activity] ?? ''}</p>}
               {advice.check.lineText && (
-                <pre className="v2-code-sample">
+                <pre className="v2-code-sample" tabIndex={0}>
                   {advice.check.lineNumber}: {advice.check.lineText}
                 </pre>
               )}
@@ -651,11 +701,6 @@ export function WorkspaceV2({
           {advice && (
             <div className={`v2-box ${stage === 'Decide' ? 'focus' : ''}`}>
               <h3>Your decision</h3>
-              {evidenceConcern && canDecide && (
-                <p className="v2-note" role="note">
-                  The evidence shows {patchFails > 0 ? `the fix failing ${patchFails} visible test${patchFails > 1 ? 's' : ''}` : 'a code checker warning'}. Accept uses the fix unchanged; Edit or Reject let you correct it.
-                </p>
-              )}
               <div className="v2-decisions" role="group" aria-label="Decision about the AI suggestion">
                 {DECISIONS.map((d) => (
                   <button key={d.value} aria-pressed={draft.decision === d.value} disabled={!canDecide} onClick={() => chooseDecision(d.value)}>
@@ -682,6 +727,9 @@ export function WorkspaceV2({
         </div>
 
         <div className="v2-assist-foot">
+          <span className="sr-only" role="status" aria-live="polite">
+            Current stage: {stage}
+          </span>
           {error && (
             <p className="v2-error" role="alert">
               {error}
@@ -721,28 +769,22 @@ export function WorkspaceV2({
           aria-modal="true"
           aria-labelledby="v2-ev-modal-title"
           onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setEvidenceModal(false);
-              log('evidence_close', { ui: 'v2' });
-            }
+            if (e.target === e.currentTarget) closeEvidenceModal();
           }}
         >
-          <div className="v2-modal">
+          <div className="v2-modal" ref={modalRef} tabIndex={-1}>
             <div className="v2-modal-head">
               <h2 id="v2-ev-modal-title">Evidence for AI Suggestion</h2>
               <button
                 type="button"
                 className="v2-ghost"
                 aria-label="Close evidence details"
-                onClick={() => {
-                  setEvidenceModal(false);
-                  log('evidence_close', { ui: 'v2' });
-                }}
+                onClick={closeEvidenceModal}
               >
                 ✕ Close
               </button>
             </div>
-            <div className="v2-modal-body">
+            <div className="v2-modal-body" tabIndex={0}>
               {advice.patchTests && (
                 <div>
                   <div className="v2-evidence-head" style={{ marginBottom: 8 }}>

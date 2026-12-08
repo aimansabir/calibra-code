@@ -173,8 +173,9 @@ export const api = {
     call<Advice>(id, `/tasks/${taskId}/diagnosis`, body),
   verify: (id: string, taskId: string, answer: string) => call<Advice>(id, `/tasks/${taskId}/verify`, { answer }),
   submit: (id: string, taskId: string, body: Record<string, unknown>) =>
-    call<{ visiblePassed: number; visibleTotal: number; session: SessionView }>(id, `/tasks/${taskId}/submit`, body),
-  survey: (id: string, kind: string, responses: Record<string, number | string>) => call<SessionView>(id, `/surveys/${kind}`, { responses }),
+    call<{ visiblePassed: number; visibleTotal: number; session: SessionView }>(id, `/tasks/${taskId}/submit`, { ...body, clientNow: nowIso() }),
+  survey: (id: string, kind: string, responses: Record<string, number | string>, meta: { startedAt?: string } = {}) =>
+    call<SessionView>(id, `/surveys/${kind}`, { responses, startedAt: meta.startedAt, clientNow: nowIso() }),
   debrief: (id: string) =>
     call<{ tasks: { title: string; part: number; aiWasCorrect: boolean; explanation: string; completed: boolean }[]; conditionOrder?: string[] }>(
       id,
