@@ -28,3 +28,5 @@ interview-notes*
 calibra-export*.json
 *.key
 *.pem
+__pycache__/
+*.pyc
