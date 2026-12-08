@@ -85,10 +85,10 @@ All times are server clock unless stated. Browser timestamps are converted with 
 | Debugging time | Sum over the version's two tasks of task open → submit. |
 | In-version questionnaire time | V1: sum of the two per-task questionnaires (open → submit). V2: 0 by design. |
 | Comparative questionnaire time | Open → submit of the identical per-version questionnaire. Reported separately, never added to workflow time. |
-| Time to first AI decision | Task open → **first** valid Accept/Edit/Reject in the decision history (`firstDecisionMs`). |
-| Time to final AI decision | Task open → **last** valid decision (`finalDecisionMs`). (The legacy field `decisionAt` keeps its original meaning, the last decision, and is not used for "first decision".) |
+| Time to first AI decision (approximate) | Task open → **first** valid Accept/Edit/Reject in the decision history (`firstDecisionMs`). The click time is a browser timestamp converted to the server clock, so it is approximate (network delay, clock drift); use for rough comparison only. |
+| Time to final AI decision (approximate) | Task open → **last** valid decision (`finalDecisionMs`), same caveat. (The legacy field `decisionAt` keeps its original meaning, the last decision, and is not used for "first decision".) |
 | Required verification activities | Tasks where the adaptive mechanism required a check (`support.activity ≠ none`). |
-| Verification correctness | The check answer matched the key (for the evidence check: matched what the evidence shows). |
+| Verification correctness | Original scoring, unchanged. Strong-support checks (failing test, suspicious line, prediction) are scored against their answer key. The **medium-support evidence check** ("supports / contradicts / mixed") is scored against the **hidden correctness of the AI suggestion**: "supports" is correct for a correct fix and "contradicts" for an incorrect one, even when the visible evidence alone looks clean (e.g. second-largest passes every visible test). This differs from the evidence-comprehension probe below, which is scored against the visible evidence only. |
 | Evidence visible without action | V2: always. V1: when support was above low (panel opened automatically). |
 | Evidence-detail openings | V1: user opening the evidence panel; V2: opening the details dialog. **Not** a measure of how much evidence was inspected: fewer openings in V2 are expected because the summary is already shown. |
 | Interactions | `ui_press` events by category: `control` (an enabled control), `disabled_attempt` (pressing a disabled control), `non_interactive_click` (text, code, empty space — often deliberate reading or selecting). `ui_key` events: navigation keys and shortcuts only; typed characters and field contents are never logged. |
@@ -97,7 +97,7 @@ All times are server clock unless stated. Browser timestamps are converted with 
 | Appropriate / over- / underreliance | Original classification, unchanged (`src/study/reliance.ts`). |
 | Final code correctness | Passed all visible and hidden tests. |
 | SUS | Recalculated from item responses in the analysis and checked against the stored score. |
-| Progress information found | Probe answer equals the true number of remaining tasks. The questionnaire screen shows the same session progress bar after both versions, so this measures **finding and reading progress information**, not memory. Scored identically for everyone. |
+| Progress information found | Probe answer equals the true number of remaining tasks. The questionnaire screen shows the same session progress bar after both versions, so this measures **progress-information discoverability** (finding and reading it), not memory. Scored identically for everyone. |
 | Evidence comprehension | Probe answer equals what the **visible** evidence showed for the version's last task (set X: failed a visible test; set Y: passed visible tests but the checker flagged a line) — not hidden correctness. Because the evidence type differs by set, it is read together with the by-set table. |
 | Evidence discoverability | The 1–7 "easy to find the evidence" rating. Kept separate from comprehension. |
 | Test ownership | Probe answer correctly says tests under the editor checked the participant's code and tests in the suggestion's evidence checked the AI fix. |
@@ -118,6 +118,7 @@ Remote, unmoderated sessions are allowed; their observer fields stay empty (miss
 - Demo sessions (`?demo=1`).
 - Sessions that do not reach the debrief (listed in the participant-flow report).
 - Individual tasks the researcher records as disrupted by a technical problem on the dashboard ("Record issue" → exclude), decided **before** looking at outcomes. Every exclusion is listed in `ux_exclusions.csv`.
+- **Comparable denominators.** Totals and counts assume two valid tasks per version (workflow and debugging time, in-version questionnaire time, reliance counts, final-correct count, verification and evidence counts, interactions). If an exclusion leaves a version with fewer than two valid tasks, those measures are marked **missing** for that version and the participant's pair is left out of those comparisons (the reported n drops). Questionnaire measures and per-task means/ratios (decision times, verification accuracy) are kept.
 
 No other exclusions. Implausible values are flagged in `ux_validation.json`, not silently dropped.
 

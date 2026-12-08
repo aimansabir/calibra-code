@@ -251,6 +251,12 @@ def ux_steps(order: list[str]) -> list[tuple[str, str | None]]:
     return steps
 
 
+# Measures whose value depends on how many valid tasks a version had.
+TASK_TOTALS = ['workflow_s', 'debugging_s', 'inblock_questionnaire_s', 'required_verifications', 'verification_correct',
+               'evidence_visible_without_action', 'evidence_detail_opens', 'test_runs_after_advice', 'control_interactions',
+               'disabled_attempts', 'non_interactive_clicks', 'keyboard_interactions', 'potential_friction',
+               'appropriate', 'overreliance', 'underreliance', 'mixed', 'final_correct']
+
 rows: list[dict] = []
 scoring_rows: list[dict] = []
 pref_rows: list[dict] = []
@@ -369,7 +375,8 @@ for pid, p in sorted(complete.items()):
         auto_visible = sum(1 for a in at if (a.get('support') or {}).get('showEvidence') and (ui == 'v2' or (a.get('support') or {}).get('level') != 'low'))
 
         # Interactions during this version's tasks, by category. Never contains typed text.
-        tev = [e for e in p_evt if e.get('ui') == ui and e.get('stepKind') == 'task']
+        valid_ids = {a.get('taskId') for a in at}
+        tev = [e for e in p_evt if e.get('ui') == ui and e.get('stepKind') == 'task' and e.get('taskId') in valid_ids]
         for e in tev:
             a = next((x for x in at_all if x.get('taskId') == e.get('taskId')), None)
             if a is not None and a.get('ui') != e.get('ui'):
@@ -382,7 +389,7 @@ for pid, p in sorted(complete.items()):
             v = (o.get(k) or '').strip()
             return v  # blank stays blank: unobserved is not zero
 
-        rows.append({
+        row = {
             'participant': pid, 'version': ui, 'position': pos, 'task_set': tset, 'order': '→'.join(order),
             'proficiency': p.get('proficiency', ''), 'prior_calibra_use': p.get('priorCalibraUse', ''),
             'tasks_analysed': len(at),
@@ -420,7 +427,17 @@ for pid, p in sorted(complete.items()):
             'obs_notes': obs_val('notes'),
             'observed': 'yes' if o else 'no',
             'comment': resp.get('comment', ''),
-        })
+        }
+        # Comparable denominators: totals and counts assume two valid tasks per version. If a
+        # technical exclusion (or a missing record) leaves fewer, those totals are marked missing
+        # for this version, so the pair drops out of that comparison instead of comparing 1 task
+        # with 2. Per-task means and ratios (decision times, verification accuracy) are kept.
+        row['complete_task_set'] = 'yes' if len(at) == 2 else 'no'
+        if len(at) != 2:
+            for k in TASK_TOTALS:
+                row[k] = ''
+            validation['notes'].append(f'{pid} {ui}: {len(at)} valid task(s); task-count-dependent totals marked missing for this version.')
+        rows.append(row)
 
 # ----------------------------------------------------------------------------- aggregates
 
@@ -437,11 +454,11 @@ MEASURES = [
     ('RQ2', 'ux_engaged', 'Engagement (1-7)', 'higher'),
     ('RQ2', 'ux_progress', 'Progress and next-action clarity (1-7)', 'higher'),
     ('RQ2', 'ux_evidence', 'Evidence discoverability, rated (1-7)', 'higher'),
-    ('RQ2', 'progress_info_found', 'Progress information found (probe, 0/1)', 'higher'),
+    ('RQ2', 'progress_info_found', 'Progress-information discoverability (probe, 0/1; not memory)', 'higher'),
     ('RQ2', 'evidence_comprehension', 'Evidence comprehension (probe, 0/1)', 'higher'),
     ('RQ2', 'test_ownership_correct', 'Knew which tests checked own code vs AI fix (0/1)', 'higher'),
-    ('RQ2', 'first_decision_s_mean', 'Time to first AI decision, s (mean of tasks)', None),
-    ('RQ2', 'final_decision_s_mean', 'Time to final AI decision, s (mean of tasks)', None),
+    ('RQ2', 'first_decision_s_mean', 'Time to first AI decision, s (approximate; mean of tasks)', None),
+    ('RQ2', 'final_decision_s_mean', 'Time to final AI decision, s (approximate; mean of tasks)', None),
     ('RQ2', 'control_interactions', 'Control interactions during tasks', None),
     ('RQ2', 'keyboard_interactions', 'Keyboard navigation/shortcut presses', None),
     ('RQ2', 'potential_friction', 'Potential friction: disabled + non-interactive presses (supporting only)', 'lower'),
@@ -452,7 +469,7 @@ MEASURES = [
     ('RQ3', 'underreliance', 'Underreliance (of 2)', 'lower'),
     ('RQ3', 'final_correct', 'Final code fully correct (of 2)', 'higher'),
     ('RQ3', 'required_verifications', 'Required verification activities', None),
-    ('RQ3', 'verification_accuracy', 'Verification answers correct (share)', 'higher'),
+    ('RQ3', 'verification_accuracy', 'Verification answers correct (share; original scoring)', 'higher'),
     ('RQ3', 'evidence_visible_without_action', 'Tasks with evidence visible without any action', None),
     ('RQ3', 'evidence_detail_opens', 'Explicit evidence-detail openings (not a measure of inspection)', None),
     ('RQ3', 'test_runs_after_advice', 'Test runs after seeing the suggestion', None),
@@ -615,6 +632,9 @@ L += [
     'Reading notes:',
     '- Workflow time runs from the version\'s onboarding page to the moment the identical comparative questionnaire opens (server clock). V1 includes its per-task questionnaires; V2 has none by design. Debugging time alone is reported separately so time saved by removing questionnaires is not read as faster debugging.',
     '- V2 shows an evidence summary automatically; V1 opens its evidence panel automatically only above low support. Fewer explicit evidence openings therefore do not mean less evidence was seen.',
+    '- Decision times are approximate: they come from browser timestamps converted to the server clock at submission and clamped to the task window; use them for rough comparison only.',
+    '- Verification correctness uses the original scoring. For the medium-support evidence check this is judged against the hidden correctness of the AI suggestion ("supports" for a correct fix, "contradicts" for an incorrect one), unlike the evidence-comprehension probe, which is scored against what the visible evidence showed.',
+    '- If a technical exclusion leaves a version with fewer than two valid tasks, the totals and counts for that version are marked missing and the pair is left out of those comparisons (n drops); per-task means and ratios are kept.',
     '- The progress probe is answered on a screen that shows the session progress bar after both versions, so it measures whether participants find and read progress information, not memory.',
     '- Evidence comprehension is scored against what the visible evidence showed for the last task of the version (set X: the fix failed a visible test; set Y: the fix passed visible tests but the code checker flagged a line), not against hidden correctness. Because the evidence type differs by task set, read it together with the by-task-set table.',
     '',

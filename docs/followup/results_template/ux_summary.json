@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T20:12:58.724627+00:00",
-  "source": "C:\\Users\\Bilal\\AppData\\Local\\Temp\\ux-empty",
+  "generatedAt": "2026-12-08T20:31:07.285267+00:00",
+  "source": "C:/Users/Bilal/AppData/Local/Temp/claude/e8804e888eb4720e/7630332f-9a15-4353-8ef6-d29052bfea30/scratchpad/empty",
   "include_demo": false,
   "participant_flow": {
     "follow_up_registered": 0,
@@ -173,7 +173,7 @@
     {
       "rq": "RQ2",
       "key": "progress_info_found",
-      "label": "Progress information found (probe, 0/1)",
+      "label": "Progress-information discoverability (probe, 0/1; not memory)",
       "direction": "higher",
       "n_pairs": 0,
       "v1_median": null,
@@ -218,7 +218,7 @@
     {
       "rq": "RQ2",
       "key": "first_decision_s_mean",
-      "label": "Time to first AI decision, s (mean of tasks)",
+      "label": "Time to first AI decision, s (approximate; mean of tasks)",
       "direction": "descriptive",
       "n_pairs": 0,
       "v1_median": null,
@@ -231,7 +231,7 @@
     {
       "rq": "RQ2",
       "key": "final_decision_s_mean",
-      "label": "Time to final AI decision, s (mean of tasks)",
+      "label": "Time to final AI decision, s (approximate; mean of tasks)",
       "direction": "descriptive",
       "n_pairs": 0,
       "v1_median": null,
@@ -388,7 +388,7 @@
     {
       "rq": "RQ3",
       "key": "verification_accuracy",
-      "label": "Verification answers correct (share)",
+      "label": "Verification answers correct (share; original scoring)",
       "direction": "higher",
       "n_pairs": 0,
       "v1_median": null,
