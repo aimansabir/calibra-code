@@ -500,7 +500,7 @@ export function WorkspaceV2({
             <div className="v2-box">
               <h3>AI suggestion</h3>
               {advice.demo && (
-                <p className="v2-muted">
+                <p className="v2-muted demo-strip">
                   demo: {advice.demo.level} · score {advice.demo.score ?? '–'} · {advice.demo.activity}
                 </p>
               )}
