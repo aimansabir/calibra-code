@@ -1,0 +1,19 @@
+# Separate follow-up service only. Free storage is temporary.
+# Export after each participant. Keep exports outside this repository.
+services:
+  - type: web
+    name: calibra-code-v2
+    runtime: docker
+    branch: phase-four-v2
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STUDY_MODE
+        value: ux
+      - key: DATA_DIR
+        value: /data/ux
+      - key: RESEARCH_KEY
+        generateValue: true
