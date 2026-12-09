@@ -160,3 +160,14 @@ Not done: screen-reader testing with NVDA/JAWS/VoiceOver and testing with disabl
 - V2 shows the evidence summary by default, which may itself change reliance; this is measured (RQ3), not assumed to be neutral.
 - Mobile layout is basic; the study targets laptops.
 - No expert heuristic evaluation by independent evaluators and no assistive-technology testing yet.
+
+## 11. Research behind the redesign
+
+Students reported losing their place midway through debugging. Nielsen's usability heuristics help explain why V2 shows both the current task and the stage within it. The distinction matters here. A student can know they are on task two and still be unsure whether to inspect the evidence or submit. The progress probe and requests for help give us two ways to check whether the cues work. Keeping the student's diagnosis beside the AI suggestion also supports recognition when making a decision [1].
+
+Debugging already requires students to keep track of code, predictions and test outcomes. Sweller's work on cognitive load during problem solving motivated our decision to keep the evidence summary visible and put the full table behind a control [2]. There is a tradeoff. Hiding details might make an important failing test easier to miss. We therefore interpret perceived effort alongside evidence comprehension and observed difficulty finding details. The original paper did not test this interface.
+
+Removing between-task forms directly addresses the students' reports of repetition. A count of the removed forms establishes what changed. Whether students stayed more engaged requires their own feedback. Because several features changed together, the follow-up evaluates the complete V2 experience.
+
+1. Nielsen, J. (1994). [Enhancing the explanatory power of usability heuristics](https://doi.org/10.1145/191666.191729). Proceedings of CHI ’94, 152–158.
+2. Sweller, J. (1988). [Cognitive load during problem solving: Effects on learning](https://doi.org/10.1207/s15516709cog1202_4). Cognitive Science, 12(2), 257–285.
